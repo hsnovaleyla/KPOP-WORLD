@@ -2,98 +2,336 @@
 import { useEffect, useState } from 'react'
 import { supabase } from '../supabaseClient'
 
-const question = (question, options, answer) => ({
-  question,
-  options,
-  answer
-})
+const languages = {
+  az: {
+    title: '🎮 K-pop Oyunları',
+    subtitle: 'Fan qrupunu seç və üç fərqli K-pop oyununu oyna.',
+    selectGroup: 'Fan qrupunu seç',
+    groupInfo: 'Oyunlarda iştirak etmək üçün fan qrupunun üzvü olmalısan.',
+    chooseGroup: '-- Fan qrupunu seç --',
+    chooseGame: 'Oyun seç',
+    weeklyPoints: 'Bu həftənin xalları',
+    eachGame: 'Hər oyun həftədə yalnız bir dəfə oynana bilər.',
+    play: 'Oyuna başla',
+    completed: 'Bu həftə tamamlanıb',
+    yourScore: 'Xalın',
+    question: 'Sual',
+    currentScore: 'Cari xal',
+    next: 'Növbəti sual',
+    finish: 'Oyunu bitir',
+    saving: 'Xallar yadda saxlanılır...',
+    gameCompleted: 'Oyun tamamlandı!',
+    backGames: '← Oyunlara qayıt',
+    login: 'K-pop oyunlarına daxil olmaq üçün hesabına giriş et.',
+    noGroups: 'Oyunlara daxil olmaq üçün əvvəlcə fan qrupuna qoşul.',
+    loading: 'Fan qrupları yüklənir...',
+    loadingPoints: 'Xallar yüklənir...',
+    loadError: 'Fan qruplarını yükləmək mümkün olmadı.',
+    scoreLoadError: 'Xalları yükləmək mümkün olmadı. Səhifəni yenilə.',
+    scoreSaveError: 'Xal yadda saxlanılmadı. Yenidən cəhd et.',
+    alreadyPlayed: 'Bu oyunu bu həftə artıq tamamlamısan.',
+    quizTitle: 'K-pop Quiz',
+    quizDescription: 'K-pop qrupları, mahnıları və üzvləri haqqında biliklərini yoxla.',
+    decodeTitle: 'K-pop Decode',
+    decodeDescription: 'Emojilərə və ipuclarına baxaraq düzgün qrupu tap.',
+    matchTitle: 'K-pop Match',
+    matchDescription: 'Üzvləri, mahnıları və fandomları uyğun qrupla əlaqələndir.',
+    quizSong: 'Bu mahnını hansı qrup ifa edir: {value}?',
+    quizMember: '{value} hansı qrupun üzvüdür?',
+    quizFandom: '{value} fandom adı hansı qrupa aiddir?',
+    quizYear: 'Bu qrup hansı ildə debüt edib: {value}?',
+    quizCompany: '{value} qrupu hansı şirkətlə əlaqəlidir?',
+    decodeSong: '🎵 {value} mahnısının ifaçısı olan qrupu tap.',
+    decodeMember: '👤 {value} üzvünün olduğu qrupu tap.',
+    decodeFandom: '💚 {value} fandomunun sevimli qrupunu tap.',
+    decodeEmoji: '{emoji} Bu ipuclarına əsasən qrupu tap: {value}',
+    matchMember: '👤 {value} üzvünü düzgün qrupla uyğunlaşdır.',
+    matchSong: '🎵 {value} mahnısını düzgün qrupla uyğunlaşdır.',
+    matchFandom: '💚 {value} fandomunu düzgün qrupla uyğunlaşdır.',
+    matchCompany: '🏢 {value} şirkəti ilə əlaqəli qrupu tap.',
+    matchYear: '📅 {value} ilində debüt edən qrupu tap.',
+    backHome: '← Geri',
+    points: 'xal',
+    outOf: 'üzərindən',
+    completedInfo: 'Bu həftə bu oyunu artıq tamamlamısan.',
+    weeklyMaximum: '300',
+    gameMaximum: '100',
+    noGroupAccess: 'Fan Groups bölməsindən bir qrupa qoşul.',
+    questionCount: 'Sual {current} / {total}'
+  },
 
-const games = [
+  en: {
+    title: '🎮 K-pop Games',
+    subtitle: 'Choose your fan group and enjoy three different K-pop games.',
+    selectGroup: 'Select Your Fan Group',
+    groupInfo: 'You must be a member of a fan group to play.',
+    chooseGroup: '-- Choose your fan group --',
+    chooseGame: 'Choose a Game',
+    weeklyPoints: "This week's points",
+    eachGame: 'Each game can be played only once per week.',
+    play: 'Play Game',
+    completed: 'Completed this week',
+    yourScore: 'Your score',
+    question: 'Question',
+    currentScore: 'Current score',
+    next: 'Next Question',
+    finish: 'Finish Game',
+    saving: 'Saving score...',
+    gameCompleted: 'Game Completed!',
+    backGames: '← Back to Games',
+    login: 'Please log in to access K-pop Games.',
+    noGroups: 'Join a fan group before accessing the games.',
+    loading: 'Loading your fan groups...',
+    loadingPoints: 'Loading your points...',
+    loadError: 'Could not load your fan groups. Please try again.',
+    scoreLoadError: 'Could not load your points. Please refresh the page.',
+    scoreSaveError: 'Your score could not be saved. Please try again.',
+    alreadyPlayed: 'You have already completed this game this week.',
+    quizTitle: 'K-pop Quiz',
+    quizDescription: 'Test your knowledge about K-pop groups, songs and members.',
+    decodeTitle: 'K-pop Decode',
+    decodeDescription: 'Use emojis and clues to identify the correct group.',
+    matchTitle: 'K-pop Match',
+    matchDescription: 'Match members, songs and fandoms with their groups.',
+    quizSong: 'Which group performs this song: {value}?',
+    quizMember: 'Which group is {value} a member of?',
+    quizFandom: 'Which group has the fandom name {value}?',
+    quizYear: 'In which year did this group debut: {value}?',
+    quizCompany: 'Which company is associated with {value}?',
+    decodeSong: '🎵 Find the group that performs {value}.',
+    decodeMember: '👤 Find the group that includes {value}.',
+    decodeFandom: '💚 Find the group whose fandom is {value}.',
+    decodeEmoji: '{emoji} Identify the group using these clues: {value}',
+    matchMember: '👤 Match member {value} with the correct group.',
+    matchSong: '🎵 Match song {value} with the correct group.',
+    matchFandom: '💚 Match fandom {value} with the correct group.',
+    matchCompany: '🏢 Find the group associated with {value}.',
+    matchYear: '📅 Find the group that debuted in {value}.',
+    backHome: '← Back',
+    points: 'points',
+    outOf: 'out of',
+    completedInfo: 'You have already completed this game this week.',
+    weeklyMaximum: '300',
+    gameMaximum: '100',
+    noGroupAccess: 'Join a group in the Fan Groups section.',
+    questionCount: 'Question {current} / {total}'
+  },
+
+  ru: {
+    title: '🎮 K-pop Игры',
+    subtitle: 'Выбери фан-группу и сыграй в три разные K-pop игры.',
+    selectGroup: 'Выбери фан-группу',
+    groupInfo: 'Чтобы играть, необходимо состоять в фан-группе.',
+    chooseGroup: '-- Выбери фан-группу --',
+    chooseGame: 'Выбери игру',
+    weeklyPoints: 'Баллы за эту неделю',
+    eachGame: 'В каждую игру можно играть только один раз в неделю.',
+    play: 'Играть',
+    completed: 'Завершено на этой неделе',
+    yourScore: 'Твой результат',
+    question: 'Вопрос',
+    currentScore: 'Текущие баллы',
+    next: 'Следующий вопрос',
+    finish: 'Завершить игру',
+    saving: 'Сохранение результата...',
+    gameCompleted: 'Игра завершена!',
+    backGames: '← Назад к играм',
+    login: 'Войди в аккаунт, чтобы открыть K-pop игры.',
+    noGroups: 'Сначала присоединись к фан-группе.',
+    loading: 'Загрузка фан-групп...',
+    loadingPoints: 'Загрузка баллов...',
+    loadError: 'Не удалось загрузить фан-группы.',
+    scoreLoadError: 'Не удалось загрузить баллы. Обнови страницу.',
+    scoreSaveError: 'Не удалось сохранить результат. Попробуй снова.',
+    alreadyPlayed: 'Ты уже завершил эту игру на этой неделе.',
+    quizTitle: 'K-pop Викторина',
+    quizDescription: 'Проверь знания о K-pop группах, песнях и участниках.',
+    decodeTitle: 'K-pop Decode',
+    decodeDescription: 'Угадай группу по эмодзи и подсказкам.',
+    matchTitle: 'K-pop Match',
+    matchDescription: 'Соедини участников, песни и фандомы с их группами.',
+    quizSong: 'Какая группа исполняет песню: {value}?',
+    quizMember: 'В какой группе состоит {value}?',
+    quizFandom: 'Какой группе принадлежит фандом {value}?',
+    quizYear: 'В каком году дебютировала группа: {value}?',
+    quizCompany: 'С какой компанией связана группа {value}?',
+    decodeSong: '🎵 Найди группу, исполняющую {value}.',
+    decodeMember: '👤 Найди группу, в которой состоит {value}.',
+    decodeFandom: '💚 Найди группу с фандомом {value}.',
+    decodeEmoji: '{emoji} Определи группу по подсказкам: {value}',
+    matchMember: '👤 Соедини участника {value} с правильной группой.',
+    matchSong: '🎵 Соедини песню {value} с правильной группой.',
+    matchFandom: '💚 Соедини фандом {value} с правильной группой.',
+    matchCompany: '🏢 Найди группу, связанную с компанией {value}.',
+    matchYear: '📅 Найди группу, дебютировавшую в {value} году.',
+    backHome: '← Назад',
+    points: 'баллов',
+    outOf: 'из',
+    completedInfo: 'Ты уже завершил эту игру на этой неделе.',
+    weeklyMaximum: '300',
+    gameMaximum: '100',
+    noGroupAccess: 'Присоединись к группе в разделе Fan Groups.',
+    questionCount: 'Вопрос {current} / {total}'
+  },
+
+  es: {
+    title: '🎮 Juegos K-pop',
+    subtitle: 'Elige tu grupo de fans y disfruta de tres juegos diferentes.',
+    selectGroup: 'Selecciona tu grupo de fans',
+    groupInfo: 'Debes ser miembro de un grupo de fans para jugar.',
+    chooseGroup: '-- Elige tu grupo de fans --',
+    chooseGame: 'Elige un juego',
+    weeklyPoints: 'Puntos de esta semana',
+    eachGame: 'Cada juego se puede jugar una sola vez por semana.',
+    play: 'Jugar',
+    completed: 'Completado esta semana',
+    yourScore: 'Tu puntuación',
+    question: 'Pregunta',
+    currentScore: 'Puntuación actual',
+    next: 'Siguiente pregunta',
+    finish: 'Terminar juego',
+    saving: 'Guardando puntuación...',
+    gameCompleted: '¡Juego completado!',
+    backGames: '← Volver a los juegos',
+    login: 'Inicia sesión para acceder a los juegos K-pop.',
+    noGroups: 'Únete a un grupo de fans antes de jugar.',
+    loading: 'Cargando grupos de fans...',
+    loadingPoints: 'Cargando puntos...',
+    loadError: 'No se pudieron cargar los grupos.',
+    scoreLoadError: 'No se pudieron cargar los puntos. Actualiza la página.',
+    scoreSaveError: 'No se pudo guardar tu puntuación. Inténtalo de nuevo.',
+    alreadyPlayed: 'Ya has completado este juego esta semana.',
+    quizTitle: 'K-pop Quiz',
+    quizDescription: 'Pon a prueba tus conocimientos sobre grupos, canciones y miembros.',
+    decodeTitle: 'K-pop Decode',
+    decodeDescription: 'Identifica el grupo usando emojis y pistas.',
+    matchTitle: 'K-pop Match',
+    matchDescription: 'Relaciona miembros, canciones y fandoms con sus grupos.',
+    quizSong: '¿Qué grupo interpreta esta canción: {value}?',
+    quizMember: '¿A qué grupo pertenece {value}?',
+    quizFandom: '¿Qué grupo tiene el fandom llamado {value}?',
+    quizYear: '¿En qué año debutó este grupo: {value}?',
+    quizCompany: '¿Con qué empresa está relacionado {value}?',
+    decodeSong: '🎵 Encuentra el grupo que interpreta {value}.',
+    decodeMember: '👤 Encuentra el grupo al que pertenece {value}.',
+    decodeFandom: '💚 Encuentra el grupo cuyo fandom es {value}.',
+    decodeEmoji: '{emoji} Identifica el grupo con estas pistas: {value}',
+    matchMember: '👤 Relaciona al miembro {value} con el grupo correcto.',
+    matchSong: '🎵 Relaciona la canción {value} con el grupo correcto.',
+    matchFandom: '💚 Relaciona el fandom {value} con el grupo correcto.',
+    matchCompany: '🏢 Encuentra el grupo relacionado con {value}.',
+    matchYear: '📅 Encuentra el grupo que debutó en {value}.',
+    backHome: '← Volver',
+    points: 'puntos',
+    outOf: 'de',
+    completedInfo: 'Ya has completado este juego esta semana.',
+    weeklyMaximum: '300',
+    gameMaximum: '100',
+    noGroupAccess: 'Únete a un grupo en la sección Fan Groups.',
+    questionCount: 'Pregunta {current} / {total}'
+  },
+
+  ko: {
+    title: '🎮 케이팝 게임',
+    subtitle: '팬 그룹을 선택하고 세 가지 케이팝 게임을 즐겨보세요.',
+    selectGroup: '팬 그룹 선택',
+    groupInfo: '게임을 하려면 팬 그룹의 회원이어야 합니다.',
+    chooseGroup: '-- 팬 그룹 선택 --',
+    chooseGame: '게임 선택',
+    weeklyPoints: '이번 주 점수',
+    eachGame: '각 게임은 일주일에 한 번만 플레이할 수 있습니다.',
+    play: '게임 시작',
+    completed: '이번 주 완료',
+    yourScore: '내 점수',
+    question: '문제',
+    currentScore: '현재 점수',
+    next: '다음 문제',
+    finish: '게임 완료',
+    saving: '점수 저장 중...',
+    gameCompleted: '게임 완료!',
+    backGames: '← 게임 목록으로',
+    login: '케이팝 게임을 이용하려면 로그인하세요.',
+    noGroups: '게임을 이용하려면 먼저 팬 그룹에 가입하세요.',
+    loading: '팬 그룹 불러오는 중...',
+    loadingPoints: '점수 불러오는 중...',
+    loadError: '팬 그룹을 불러오지 못했습니다.',
+    scoreLoadError: '점수를 불러오지 못했습니다. 페이지를 새로고침하세요.',
+    scoreSaveError: '점수를 저장하지 못했습니다. 다시 시도하세요.',
+    alreadyPlayed: '이번 주에 이미 이 게임을 완료했습니다.',
+    quizTitle: 'K-pop 퀴즈',
+    quizDescription: 'K-pop 그룹, 노래, 멤버에 관한 지식을 테스트하세요.',
+    decodeTitle: 'K-pop 디코드',
+    decodeDescription: '이모지와 힌트를 보고 그룹을 맞혀보세요.',
+    matchTitle: 'K-pop 매치',
+    matchDescription: '멤버, 노래, 팬덤을 해당 그룹과 연결하세요.',
+    quizSong: '이 노래를 부른 그룹은 어디인가요: {value}?',
+    quizMember: '{value}은(는) 어느 그룹의 멤버인가요?',
+    quizFandom: '{value}은(는) 어느 그룹의 팬덤 이름인가요?',
+    quizYear: '{value} 그룹은 몇 년에 데뷔했나요?',
+    quizCompany: '{value} 그룹과 관련된 회사는 어디인가요?',
+    decodeSong: '🎵 {value}을(를) 부른 그룹을 찾으세요.',
+    decodeMember: '👤 {value}이(가) 속한 그룹을 찾으세요.',
+    decodeFandom: '💚 {value} 팬덤의 그룹을 찾으세요.',
+    decodeEmoji: '{emoji} 힌트를 보고 그룹을 맞혀보세요: {value}',
+    matchMember: '👤 {value} 멤버를 올바른 그룹과 연결하세요.',
+    matchSong: '🎵 {value} 노래를 올바른 그룹과 연결하세요.',
+    matchFandom: '💚 {value} 팬덤을 올바른 그룹과 연결하세요.',
+    matchCompany: '🏢 {value} 회사와 관련된 그룹을 찾으세요.',
+    matchYear: '📅 {value}년에 데뷔한 그룹을 찾으세요.',
+    backHome: '← 뒤로',
+    points: '점',
+    outOf: '점 만점',
+    completedInfo: '이번 주에 이미 이 게임을 완료했습니다.',
+    weeklyMaximum: '300',
+    gameMaximum: '100',
+    noGroupAccess: 'Fan Groups 섹션에서 그룹에 가입하세요.',
+    questionCount: '문제 {current} / {total}'
+  }
+}
+
+const facts = [
+  { group: 'BTS', member: 'Jung Kook', song: 'Dynamite', fandom: 'ARMY', company: 'BIGHIT MUSIC', year: '2013', emoji: '💜🎤💣' },
+  { group: 'BLACKPINK', member: 'Lisa', song: 'DDU-DU DDU-DU', fandom: 'BLINK', company: 'YG Entertainment', year: '2016', emoji: '🖤💗🌹' },
+  { group: 'TWICE', member: 'Nayeon', song: 'Feel Special', fandom: 'ONCE', company: 'JYP Entertainment', year: '2015', emoji: '🍭💖9️⃣' },
+  { group: 'Stray Kids', member: 'Felix', song: 'God’s Menu', fandom: 'STAY', company: 'JYP Entertainment', year: '2018', emoji: '🧭🔥8️⃣' },
+  { group: 'TXT', member: 'Yeonjun', song: 'CROWN', fandom: 'MOA', company: 'BIGHIT MUSIC', year: '2019', emoji: '👑✨5️⃣' },
+  { group: 'aespa', member: 'Karina', song: 'Next Level', fandom: 'MY', company: 'SM Entertainment', year: '2020', emoji: '🌐🦋4️⃣' },
+  { group: 'IVE', member: 'Wonyoung', song: 'LOVE DIVE', fandom: 'DIVE', company: 'Starship Entertainment', year: '2021', emoji: '💎🪽6️⃣' },
+  { group: 'ATEEZ', member: 'Hongjoong', song: 'WONDERLAND', fandom: 'ATINY', company: 'KQ Entertainment', year: '2018', emoji: '🏴‍☠️🌊8️⃣' },
+  { group: 'SEVENTEEN', member: 'Hoshi', song: 'VERY NICE', fandom: 'CARAT', company: 'PLEDIS Entertainment', year: '2015', emoji: '💎💃1️⃣3️⃣' },
+  { group: 'ENHYPEN', member: 'Sunghoon', song: 'Drunk-Dazed', fandom: 'ENGENE', company: 'BELIFT LAB', year: '2020', emoji: '🧛🌙7️⃣' },
+  { group: 'Red Velvet', member: 'Irene', song: 'Red Flavor', fandom: 'ReVeluv', company: 'SM Entertainment', year: '2014', emoji: '🍰❤️' },
+  { group: 'ITZY', member: 'Yeji', song: 'DALLA DALLA', fandom: 'MIDZY', company: 'JYP Entertainment', year: '2019', emoji: '👑⚡5️⃣' },
+  { group: 'NewJeans', member: 'Hanni', song: 'Hype Boy', fandom: 'Bunnies', company: 'ADOR', year: '2022', emoji: '🐰🎧5️⃣' },
+  { group: 'EXO', member: 'Baekhyun', song: 'Love Shot', fandom: 'EXO-L', company: 'SM Entertainment', year: '2012', emoji: '🌌❄️9️⃣' },
+  { group: 'NCT', member: 'Taeyong', song: 'Kick It', fandom: 'NCTzen', company: 'SM Entertainment', year: '2016', emoji: '🌱🌐' },
+  { group: 'LE SSERAFIM', member: 'Sakura', song: 'ANTIFRAGILE', fandom: 'FEARNOT', company: 'SOURCE MUSIC', year: '2022', emoji: '🪽🔥5️⃣' },
+  { group: '(G)I-DLE', member: 'Soyeon', song: 'TOMBOY', fandom: 'NEVERLAND', company: 'Cube Entertainment', year: '2018', emoji: '👑🎨5️⃣' },
+  { group: 'BABYMONSTER', member: 'Ahyeon', song: 'DRIP', fandom: 'MONSTIEZ', company: 'YG Entertainment', year: '2023', emoji: '👶👾7️⃣' },
+  { group: 'TREASURE', member: 'Jihoon', song: 'JIKJIN', fandom: 'TREASURE MAKER', company: 'YG Entertainment', year: '2020', emoji: '💎🔍' },
+  { group: 'MAMAMOO', member: 'Hwasa', song: 'HIP', fandom: 'MooMoo', company: 'RBW', year: '2014', emoji: '🌙🎙️4️⃣' }
+]
+
+const gameDefinitions = [
   {
     id: 'quiz',
-    title: 'K-pop Quiz',
-    description: 'Test your knowledge about K-pop groups.',
-    weeklyQuestions: [
-      [
-        question('Which group released "Dynamite"?', ['BTS', 'BLACKPINK', 'TWICE', 'EXO'], 'BTS'),
-        question('Which company manages BLACKPINK?', ['JYP', 'SM', 'YG', 'HYBE'], 'YG'),
-        question('How many members are in Stray Kids?', ['6', '7', '8', '9'], '8'),
-        question('What is BTS fandom called?', ['BLINK', 'ARMY', 'STAY', 'ONCE'], 'ARMY'),
-        question('Which group debuted in 2016?', ['BTS', 'BLACKPINK', 'ATEEZ', 'TXT'], 'BLACKPINK')
-      ],
-      [
-        question('Which group released "Feel Special"?', ['TWICE', 'IVE', 'aespa', 'ITZY'], 'TWICE'),
-        question('What is the fandom name of Stray Kids?', ['MOA', 'STAY', 'ENGENE', 'CARAT'], 'STAY'),
-        question('Which group debuted with "Crown"?', ['ENHYPEN', 'TXT', 'TREASURE', 'RIIZE'], 'TXT'),
-        question('Which group has a member named Karina?', ['IVE', 'aespa', 'ITZY', 'NMIXX'], 'aespa'),
-        question('What is BLACKPINK fandom called?', ['BLINK', 'ARMY', 'ONCE', 'MIDZY'], 'BLINK')
-      ],
-      [
-        question('Which group released "Super Shy"?', ['NewJeans', 'IVE', 'TWICE', 'LE SSERAFIM'], 'NewJeans'),
-        question('Which group has a member named Felix?', ['ATEEZ', 'TXT', 'Stray Kids', 'EXO'], 'Stray Kids'),
-        question('What is the fandom name of TWICE?', ['BLINK', 'ONCE', 'STAY', 'MOA'], 'ONCE'),
-        question('Which group debuted in 2018?', ['BTS', 'Stray Kids', 'BLACKPINK', 'EXO'], 'Stray Kids'),
-        question('Which group released "Love Dive"?', ['IVE', 'aespa', 'ITZY', 'NewJeans'], 'IVE')
-      ]
-    ]
+    titleKey: 'quizTitle',
+    descriptionKey: 'quizDescription'
   },
   {
-    id: 'guess',
-    title: 'Guess the Group',
-    description: 'Read the clues and identify the K-pop group.',
-    weeklyQuestions: [
-      [
-        question('RM, Jin, SUGA, j-hope, Jimin, V and Jung Kook belong to which group?', ['EXO', 'BTS', 'NCT', 'SEVENTEEN'], 'BTS'),
-        question('Jisoo, Jennie, Rosé and Lisa are members of which group?', ['aespa', 'IVE', 'BLACKPINK', 'ITZY'], 'BLACKPINK'),
-        question('Bang Chan, Lee Know, Changbin and Hyunjin belong to which group?', ['ATEEZ', 'TXT', 'Stray Kids', 'ENHYPEN'], 'Stray Kids'),
-        question('Nayeon, Sana, Jihyo and Tzuyu belong to which group?', ['Red Velvet', 'TWICE', 'IVE', 'LE SSERAFIM'], 'TWICE'),
-        question('This group debuted with "Crown" in 2019.', ['TXT', 'ENHYPEN', 'TREASURE', 'RIIZE'], 'TXT')
-      ],
-      [
-        question('This group has members Karina, Giselle, Winter and Ningning.', ['IVE', 'aespa', 'ITZY', 'NMIXX'], 'aespa'),
-        question('This group includes members Wonyoung and Yujin.', ['IVE', 'TWICE', 'BLACKPINK', 'NewJeans'], 'IVE'),
-        question('This group has members Yeonjun, Soobin, Beomgyu, Taehyun and Huening Kai.', ['BTS', 'TXT', 'EXO', 'NCT'], 'TXT'),
-        question('This girl group debuted in 2022 and has five members.', ['NewJeans', 'TWICE', 'Red Velvet', 'ITZY'], 'NewJeans'),
-        question('This group has a member named Hongjoong.', ['ATEEZ', 'Stray Kids', 'ENHYPEN', 'SEVENTEEN'], 'ATEEZ')
-      ],
-      [
-        question('This group has members S.Coups, Hoshi and Woozi.', ['NCT', 'SEVENTEEN', 'EXO', 'BTS'], 'SEVENTEEN'),
-        question('This group includes members Jungwon and Sunghoon.', ['TXT', 'ENHYPEN', 'ATEEZ', 'RIIZE'], 'ENHYPEN'),
-        question('This group has members Irene, Seulgi and Wendy.', ['TWICE', 'Red Velvet', 'IVE', 'aespa'], 'Red Velvet'),
-        question('This group includes members Yeji and Ryujin.', ['ITZY', 'NMIXX', 'IVE', 'BLACKPINK'], 'ITZY'),
-        question('This group has members Mark and Taeyong.', ['EXO', 'NCT', 'BTS', 'TXT'], 'NCT')
-      ]
-    ]
+    id: 'decode',
+    titleKey: 'decodeTitle',
+    descriptionKey: 'decodeDescription'
   },
   {
     id: 'match',
-    title: 'Member Match',
-    description: 'Choose the correct group for each K-pop member.',
-    weeklyQuestions: [
-      [
-        question('Which group is Jung Kook a member of?', ['BTS', 'EXO', 'TXT', 'NCT'], 'BTS'),
-        question('Which group is Lisa a member of?', ['TWICE', 'BLACKPINK', 'ITZY', 'IVE'], 'BLACKPINK'),
-        question('Which group is Felix a member of?', ['ATEEZ', 'ENHYPEN', 'Stray Kids', 'TXT'], 'Stray Kids'),
-        question('Which group is Wonyoung a member of?', ['IVE', 'aespa', 'LE SSERAFIM', 'NewJeans'], 'IVE'),
-        question('Which group is Yeonjun a member of?', ['BTS', 'TXT', 'SEVENTEEN', 'NCT'], 'TXT')
-      ],
-      [
-        question('Which group is Karina a member of?', ['IVE', 'aespa', 'ITZY', 'NMIXX'], 'aespa'),
-        question('Which group is Nayeon a member of?', ['BLACKPINK', 'TWICE', 'Red Velvet', 'IVE'], 'TWICE'),
-        question('Which group is Bang Chan a member of?', ['ATEEZ', 'TXT', 'Stray Kids', 'ENHYPEN'], 'Stray Kids'),
-        question('Which group is Hanni a member of?', ['NewJeans', 'IVE', 'LE SSERAFIM', 'aespa'], 'NewJeans'),
-        question('Which group is Hongjoong a member of?', ['EXO', 'ATEEZ', 'NCT', 'BTS'], 'ATEEZ')
-      ],
-      [
-        question('Which group is Hoshi a member of?', ['SEVENTEEN', 'EXO', 'BTS', 'NCT'], 'SEVENTEEN'),
-        question('Which group is Sunghoon a member of?', ['TXT', 'ENHYPEN', 'ATEEZ', 'RIIZE'], 'ENHYPEN'),
-        question('Which group is Irene a member of?', ['TWICE', 'Red Velvet', 'IVE', 'aespa'], 'Red Velvet'),
-        question('Which group is Yeji a member of?', ['ITZY', 'NMIXX', 'IVE', 'BLACKPINK'], 'ITZY'),
-        question('Which group is Taeyong a member of?', ['EXO', 'NCT', 'BTS', 'TXT'], 'NCT')
-      ]
-    ]
+    titleKey: 'matchTitle',
+    descriptionKey: 'matchDescription'
   }
 ]
+
+const formatText = (template, values = {}) =>
+  template.replace(/\{(\w+)\}/g, (_, key) => values[key] ?? '')
 
 const getWeekInfo = () => {
   const now = new Date()
@@ -108,38 +346,135 @@ const getWeekInfo = () => {
   const date = String(monday.getDate()).padStart(2, '0')
   const weekKey = `${year}-${month}-${date}`
 
+  // 30 həftəlik dövr. 31-ci həftədə yenidən 1-ci həftənin sualları açılır.
   const anchor = new Date(2026, 10, 16)
+  anchor.setHours(0, 0, 0, 0)
+
   const weekNumber = Math.floor(
     (monday.getTime() - anchor.getTime()) / (7 * 24 * 60 * 60 * 1000)
   )
 
-  const setIndex = ((weekNumber % 3) + 3) % 3
+  const cycleIndex = ((weekNumber % 30) + 30) % 30
 
-  return { weekKey, setIndex }
+  return { weekKey, cycleIndex }
 }
 
-const buildGameData = (rows) => {
+const getWeeklyQuestions = (gameId, cycleIndex, lang) => {
+  const t = languages[lang] || languages.en
+
+  const selectedFacts = Array.from({ length: 10 }, (_, index) => {
+    const factIndex = (cycleIndex * 7 + index * 3) % facts.length
+    return facts[factIndex]
+  })
+
+  const questionTypes = ['member', 'song', 'fandom', 'year', 'company']
+
+  return selectedFacts.map((fact, index) => {
+    const type = questionTypes[(cycleIndex + index) % questionTypes.length]
+
+    let prompt = ''
+    const emoji = fact.emoji
+
+    if (gameId === 'quiz') {
+      const templates = {
+        member: t.quizMember,
+        song: t.quizSong,
+        fandom: t.quizFandom,
+        year: t.quizYear,
+        company: t.quizCompany
+      }
+
+      const values = {
+        member: fact.member,
+        song: fact.song,
+        fandom: fact.fandom,
+        year: `${fact.group} (${fact.year})`,
+        company: fact.group
+      }
+
+      prompt = formatText(templates[type], { value: values[type] })
+    }
+
+    if (gameId === 'decode') {
+      const templates = {
+        member: t.decodeMember,
+        song: t.decodeSong,
+        fandom: t.decodeFandom,
+        year: t.decodeEmoji,
+        company: t.decodeEmoji
+      }
+
+      const values = {
+        member: fact.member,
+        song: fact.song,
+        fandom: fact.fandom,
+        year: `${fact.year} • ${fact.member}`,
+        company: `${fact.company} • ${fact.song}`
+      }
+
+      prompt = formatText(templates[type], {
+        value: values[type],
+        emoji
+      })
+    }
+
+    if (gameId === 'match') {
+      const templates = {
+        member: t.matchMember,
+        song: t.matchSong,
+        fandom: t.matchFandom,
+        year: t.matchYear,
+        company: t.matchCompany
+      }
+
+      const values = {
+        member: fact.member,
+        song: fact.song,
+        fandom: fact.fandom,
+        year: fact.year,
+        company: fact.company
+      }
+
+      prompt = formatText(templates[type], { value: values[type] })
+    }
+
+    const correctIndex = facts.findIndex(item => item.group === fact.group)
+    const decoyIndexes = [
+      (correctIndex + 3) % facts.length,
+      (correctIndex + 7) % facts.length,
+      (correctIndex + 13) % facts.length
+    ]
+
+    const options = [
+      fact.group,
+      ...decoyIndexes.map(i => facts[i].group)
+    ]
+
+    const shift = (cycleIndex + index) % options.length
+    const shuffledOptions = [
+      ...options.slice(shift),
+      ...options.slice(0, shift)
+    ]
+
+    return {
+      question: prompt,
+      emoji: gameId === 'decode' ? emoji : '',
+      options: shuffledOptions,
+      answer: fact.group
+    }
+  })
+}
+
+const buildGameData = rows => {
   const data = {
     totalPoints: 0,
-    bestScores: {},
     weeklyAttempts: {}
   }
 
   ;(rows || []).forEach(row => {
     const points = Number(row.score) || 0
-
     data.totalPoints += points
-
-    data.bestScores[row.game_id] = Math.max(
-      data.bestScores[row.game_id] || 0,
-      points
-    )
-
-    if (!data.weeklyAttempts[row.week_key]) {
-      data.weeklyAttempts[row.week_key] = {}
-    }
-
-    data.weeklyAttempts[row.week_key][row.game_id] = points
+    data.weeklyAttempts[row.game_id] = points
   })
 
   return data
@@ -247,21 +582,34 @@ const styles = `
   background: #edf5ee;
 }
 .games-back {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 48px;
+  min-height: 48px;
+  padding: 10px 15px;
   border: none;
-  background: transparent;
-  color: #285943;
-  font-size: 15px;
-  font-weight: 600;
+  border-radius: 8px;
+  background: #285943;
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
   cursor: pointer;
-  margin-bottom: 15px;
-  padding: 5px 0;
+  margin-bottom: 20px;
 }
+.games-back:hover { background: #1d4532; }
+.games-back:disabled { opacity: 0.5; cursor: not-allowed; }
 .games-message {
   padding: 18px;
   background: white;
   border-radius: 12px;
   color: #6b5b79;
   margin: 20px 0;
+}
+.games-top-back {
+  display: flex;
+  justify-content: flex-start;
+  margin-bottom: 15px;
 }
 @media (max-width: 600px) {
   .games-page { padding: 35px 5%; }
@@ -286,11 +634,25 @@ function Games() {
   const [finished, setFinished] = useState(false)
   const [gameData, setGameData] = useState({
     totalPoints: 0,
-    bestScores: {},
     weeklyAttempts: {}
   })
 
-  const { weekKey, setIndex } = getWeekInfo()
+  const [language] = useState(() => {
+    if (typeof window === 'undefined') return 'en'
+    const saved = localStorage.getItem('kpop-world-language')
+    return languages[saved] ? saved : 'en'
+  })
+
+  const t = languages[language] || languages.en
+  const { weekKey, cycleIndex } = getWeekInfo()
+
+  const goToServices = () => {
+    if (window.history.length > 1) {
+      window.history.back()
+    } else {
+      window.location.assign('/#services')
+    }
+  }
 
   useEffect(() => {
     let mounted = true
@@ -341,10 +703,7 @@ function Games() {
         }
       } catch (err) {
         console.error('Games access error:', err)
-
-        if (mounted) {
-          setError('Could not load your fan groups. Please try again.')
-        }
+        if (mounted) setError(t.loadError)
       } finally {
         if (mounted) setLoading(false)
       }
@@ -364,7 +723,6 @@ function Games() {
       if (!user || !selectedGroup) {
         setGameData({
           totalPoints: 0,
-          bestScores: {},
           weeklyAttempts: {}
         })
         return
@@ -379,18 +737,14 @@ function Games() {
           .select('game_id, week_key, score')
           .eq('user_id', user.id)
           .eq('group_id', selectedGroup)
+          .eq('week_key', weekKey)
 
         if (scoresError) throw scoresError
 
-        if (mounted) {
-          setGameData(buildGameData(data))
-        }
+        if (mounted) setGameData(buildGameData(data))
       } catch (err) {
         console.error('Loading game scores error:', err)
-
-        if (mounted) {
-          setScoreError('Could not load your points. Please refresh the page.')
-        }
+        if (mounted) setScoreError(t.scoreLoadError)
       } finally {
         if (mounted) setScoresLoading(false)
       }
@@ -401,9 +755,9 @@ function Games() {
     return () => {
       mounted = false
     }
-  }, [user, selectedGroup])
+  }, [user, selectedGroup, weekKey])
 
-  const currentWeekAttempts = gameData.weeklyAttempts[weekKey] || {}
+  const currentWeekAttempts = gameData.weeklyAttempts || {}
 
   const saveGameScore = async (gameId, newScore) => {
     if (!user || !selectedGroup) return false
@@ -429,6 +783,7 @@ function Games() {
         .select('game_id, week_key, score')
         .eq('user_id', user.id)
         .eq('group_id', selectedGroup)
+        .eq('week_key', weekKey)
 
       if (reloadError) throw reloadError
 
@@ -438,9 +793,9 @@ function Games() {
       console.error('Saving game score error:', err)
 
       if (err.code === '23505') {
-        setScoreError('You have already completed this game this week.')
+        setScoreError(t.alreadyPlayed)
       } else {
-        setScoreError('Your score could not be saved. Please try again.')
+        setScoreError(t.scoreSaveError)
       }
 
       return false
@@ -457,7 +812,7 @@ function Games() {
 
     const weeklyGame = {
       ...game,
-      questions: game.weeklyQuestions[setIndex]
+      questions: getWeeklyQuestions(game.id, cycleIndex, language)
     }
 
     setScoreError('')
@@ -491,18 +846,14 @@ function Games() {
     setSelectedAnswer('')
   }
 
-  const totalScore = gameData.totalPoints
-  const weeklyScore = Object.values(currentWeekAttempts).reduce(
-    (total, value) => total + value,
-    0
-  )
+  const weeklyScore = gameData.totalPoints
 
   if (loading) {
     return (
       <div className="games-page">
         <style>{styles}</style>
         <div className="games-container">
-          <div className="games-message">Loading your fan groups...</div>
+          <div className="games-message">{t.loading}</div>
         </div>
       </div>
     )
@@ -513,10 +864,8 @@ function Games() {
       <div className="games-page">
         <style>{styles}</style>
         <div className="games-container">
-          <h1>K-pop Games</h1>
-          <div className="games-message">
-            Please log in to access K-pop Games.
-          </div>
+          <h1>{t.title}</h1>
+          <div className="games-message">{t.login}</div>
         </div>
       </div>
     )
@@ -527,7 +876,7 @@ function Games() {
       <div className="games-page">
         <style>{styles}</style>
         <div className="games-container">
-          <h1>K-pop Games</h1>
+          <h1>{t.title}</h1>
           <div className="games-message">{error}</div>
         </div>
       </div>
@@ -540,12 +889,13 @@ function Games() {
         <style>{styles}</style>
         <div className="games-container">
           <div className="games-header">
-            <h1>🎮 K-pop Games</h1>
-            <p>Play games with your fan community.</p>
+            <h1>{t.title}</h1>
+            <p>{t.subtitle}</p>
           </div>
           <div className="games-message">
-            You need to join a fan group before accessing the games.
-            Visit Fan Groups and become a member first.
+            {t.noGroups}
+            <br />
+            {t.noGroupAccess}
           </div>
         </div>
       </div>
@@ -559,24 +909,36 @@ function Games() {
       <style>{styles}</style>
 
       <div className="games-container">
+        {!activeGame && (
+          <div className="games-top-back">
+            <button
+              className="games-back"
+              onClick={goToServices}
+              aria-label={t.backHome}
+              title={t.backHome}
+            >
+              {t.backHome}
+            </button>
+          </div>
+        )}
+
         <div className="games-header">
-          <h1>🎮 K-pop Games</h1>
-          <p>Choose your fan group and enjoy three K-pop games.</p>
-          <p><strong>Weekly question set:</strong> {setIndex + 1} of 3</p>
+          <h1>{t.title}</h1>
+          <p>{t.subtitle}</p>
         </div>
 
         {!activeGame ? (
           <>
             <div className="games-panel">
-              <h2>Select Your Fan Group</h2>
-              <p>Games are available only to members of a fan group.</p>
+              <h2>{t.selectGroup}</h2>
+              <p>{t.groupInfo}</p>
 
               <select
                 className="games-select"
                 value={selectedGroup}
                 onChange={event => setSelectedGroup(event.target.value)}
               >
-                <option value="">-- Choose your fan group --</option>
+                <option value="">{t.chooseGroup}</option>
                 {groups.map(group => (
                   <option key={group.id} value={group.id}>
                     {group.name}
@@ -587,12 +949,15 @@ function Games() {
               {selectedGroup && (
                 <div className="games-score">
                   {scoresLoading ? (
-                    <p>Loading your points...</p>
+                    <p>{t.loadingPoints}</p>
                   ) : (
                     <>
-                      <p><strong>Your total points: {totalScore}</strong></p>
-                      <p><strong>This week's points: {weeklyScore}/150</strong></p>
-                      <p>Each game can be played once per week.</p>
+                      <p>
+                        <strong>
+                          {t.weeklyPoints}: {weeklyScore}/300
+                        </strong>
+                      </p>
+                      <p>{t.eachGame}</p>
                     </>
                   )}
                 </div>
@@ -605,25 +970,29 @@ function Games() {
 
             {selectedGroup && (
               <>
-                <h2>Choose a Game</h2>
+                <h2>{t.chooseGame}</h2>
 
                 <div className="games-grid">
-                  {games.map(game => {
+                  {gameDefinitions.map(game => {
                     const alreadyPlayed =
                       currentWeekAttempts[game.id] !== undefined
 
                     return (
                       <div className="game-card" key={game.id}>
-                        <h3>{game.title}</h3>
-                        <p>{game.description}</p>
+                        <h3>{t[game.titleKey]}</h3>
+                        <p>{t[game.descriptionKey]}</p>
                         <p>
-                          Best score: <strong>{gameData.bestScores[game.id] || 0}/50</strong>
+                          <strong>
+                            {t.gameMaximum} {t.points}
+                          </strong>
                         </p>
 
                         {alreadyPlayed ? (
                           <div className="games-score">
-                            <strong>Completed this week</strong>
-                            <p>Your score: {currentWeekAttempts[game.id]}/50</p>
+                            <strong>{t.completed}</strong>
+                            <p>
+                              {t.yourScore}: {currentWeekAttempts[game.id]}/100
+                            </p>
                           </div>
                         ) : (
                           <button
@@ -631,7 +1000,7 @@ function Games() {
                             disabled={scoresLoading || Boolean(scoreError)}
                             onClick={() => startGame(game)}
                           >
-                            Play Game
+                            {t.play}
                           </button>
                         )}
                       </div>
@@ -648,24 +1017,33 @@ function Games() {
               disabled={savingScore}
               onClick={() => setActiveGame(null)}
             >
-              ← Back to Games
+              {t.backGames}
             </button>
 
-            <h2>{activeGame.title}</h2>
+            <h2>{t[activeGame.titleKey]}</h2>
 
             {!finished ? (
               <>
                 <p>
-                  Question {questionIndex + 1} of {activeGame.questions.length}
+                  {formatText(t.questionCount, {
+                    current: questionIndex + 1,
+                    total: activeGame.questions.length
+                  })}
                 </p>
 
                 <div className="games-score">
-                  Current score: <strong>{score} points</strong>
+                  {t.currentScore}: <strong>{score} {t.points}</strong>
                 </div>
 
                 <h3 className="game-question">
                   {currentQuestion.question}
                 </h3>
+
+                {currentQuestion.emoji && (
+                  <div className="game-question" aria-label="Emoji clue">
+                    {currentQuestion.emoji}
+                  </div>
+                )}
 
                 {currentQuestion.options.map(option => (
                   <button
@@ -690,25 +1068,24 @@ function Games() {
                   onClick={submitAnswer}
                 >
                   {savingScore
-                    ? 'Saving score...'
+                    ? t.saving
                     : questionIndex === activeGame.questions.length - 1
-                      ? 'Finish Game'
-                      : 'Next Question'}
+                      ? t.finish
+                      : t.next}
                 </button>
               </>
             ) : (
               <div className="games-score">
-                <h2>Game Completed!</h2>
-                <p>Your score: <strong>{score}/50 points</strong></p>
+                <h2>{t.gameCompleted}</h2>
                 <p>
-                  Your best score: <strong>{gameData.bestScores[activeGame.id] || score}/50</strong>
+                  {t.yourScore}: <strong>{score}/100 {t.points}</strong>
                 </p>
-                <p>You have completed this game for the current week.</p>
+                <p>{t.completedInfo}</p>
                 <button
                   className="game-button"
                   onClick={() => setActiveGame(null)}
                 >
-                  Back to Games
+                  {t.backGames}
                 </button>
               </div>
             )}

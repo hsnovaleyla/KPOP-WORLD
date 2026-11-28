@@ -72,6 +72,7 @@ const translations = {
     weverseDesc: 'Artist icmaları, rəsmi paylaşımlar və canlı yayımlar üçün Weverse-i ziyarət et.',
     mubeatDesc: 'K-pop məzmunları və fan fəaliyyətləri üçün Mubeat platformasını ziyarət et.',
     visitMubeat: 'Mubeat-ə keç',
+    moreKpopInfo: 'K-pop haqqında daha ətraflı məlumat üçün website linkləri:',
     footerText: 'Dünyanın hər yerindəki K-pop fanları üçün yaradılıb.',
     loginWelcome: 'Yenidən xoş gəlmisən!',
     signupTitle: 'KPOP WORLD-ə qoşul',
@@ -152,6 +153,7 @@ const translations = {
     weverseDesc: 'Visit Weverse for artist communities, official posts and available live content.',
     mubeatDesc: 'Visit Mubeat for K-pop content and fan activities available on its platform.',
     visitMubeat: 'Visit Mubeat',
+    moreKpopInfo: 'Website links for more information about K-pop:',
     footerText: 'Made for K-pop fans, around the world.',
     loginWelcome: 'Welcome Back!',
     signupTitle: 'Join KPOP WORLD',
@@ -232,6 +234,7 @@ const translations = {
     weverseDesc: '아티스트 커뮤니티, 공식 게시물 및 라이브 콘텐츠를 Weverse에서 확인하세요.',
     mubeatDesc: '케이팝 콘텐츠와 팬 활동을 Mubeat에서 확인하세요.',
     visitMubeat: 'Mubeat 방문',
+    moreKpopInfo: 'K-pop에 대한 더 많은 정보를 위한 웹사이트 링크:',
     footerText: '전 세계 케이팝 팬들을 위해 만들었습니다.',
     loginWelcome: '다시 오신 것을 환영합니다!',
     signupTitle: 'KPOP WORLD 가입하기',
@@ -312,6 +315,7 @@ const translations = {
     weverseDesc: 'Visita Weverse para comunidades de artistas, publicaciones oficiales y contenido en directo.',
     mubeatDesc: 'Visita Mubeat para contenido de K-pop y actividades de fans.',
     visitMubeat: 'Visitar Mubeat',
+    moreKpopInfo: 'Enlaces a sitios web para obtener más información sobre K-pop:',
     footerText: 'Creado para fans del K-pop de todo el mundo.',
     loginWelcome: '¡Bienvenido de nuevo!',
     signupTitle: 'Únete a KPOP WORLD',
@@ -392,6 +396,7 @@ const translations = {
     weverseDesc: 'Посети Weverse для общения в сообществах артистов, официальных публикаций и прямых эфиров.',
     mubeatDesc: 'Посети Mubeat, чтобы найти K-pop контент и активности для фанатов.',
     visitMubeat: 'Перейти в Mubeat',
+    moreKpopInfo: 'Ссылки на сайты для получения дополнительной информации о K-pop:',
     footerText: 'Создано для поклонников K-pop по всему миру.',
     loginWelcome: 'С возвращением!',
     signupTitle: 'Присоединяйся к KPOP WORLD',
@@ -746,24 +751,79 @@ function HomePage({
 
           <p className="section-description">{t.appsDescription}</p>
 
-          <div className="feature-grid apps-grid">
-            <article className="feature-card app-card">
-              <div className="app-symbol">W</div>
-              <h3>Weverse</h3>
-              <p>{t.weverseDesc}</p>
-              <a href="https://weverse.io/" target="_blank" rel="noopener noreferrer">
-                {t.visitWeverse}
-              </a>
-            </article>
+          <div className="apps-content-layout">
+            <div className="feature-grid apps-grid">
+              <article className="feature-card app-card">
+                <div className="app-symbol">W</div>
+                <h3>Weverse</h3>
+                <p>{t.weverseDesc}</p>
+                <a href="https://weverse.io/" target="_blank" rel="noopener noreferrer">
+                  {t.visitWeverse}
+                </a>
+              </article>
 
-            <article className="feature-card app-card">
-              <div className="app-symbol">M</div>
-              <h3>Mubeat</h3>
-              <p>{t.mubeatDesc}</p>
-              <a href="https://www.mubeat.tv/" target="_blank" rel="noopener noreferrer">
-                {t.visitMubeat}
+              <article className="feature-card app-card">
+                <div className="app-symbol">M</div>
+                <h3>Mubeat</h3>
+                <p>{t.mubeatDesc}</p>
+                <a href="https://www.mubeat.tv/" target="_blank" rel="noopener noreferrer">
+                  {t.visitMubeat}
+                </a>
+              </article>
+            </div>
+
+            <div className="social-links">
+              <a
+                className="social-link youtube-link"
+                href="https://www.youtube.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="YouTube"
+                title="YouTube"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.2 3.6-6.2 3.6Z" />
+                </svg>
               </a>
-            </article>
+
+              <a
+                className="social-link instagram-link"
+                href="https://www.instagram.com/koreanshopbaku/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Korean Shop Baku Instagram"
+                title="Instagram"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle className="instagram-dot" cx="17.5" cy="6.5" r="1" />
+                </svg>
+              </a>
+
+              <a
+                className="social-link tiktok-link"
+                href="https://www.tiktok.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="TikTok"
+                title="TikTok"
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M19.6 7.2a5.7 5.7 0 0 1-4.1-4.1V2h-4.1v13.7a2.7 2.7 0 1 1-2.7-2.7c.3 0 .6 0 .8.1V9a7 7 0 1 0 6 6.9V9a9.7 9.7 0 0 0 4.1 1V7.2Z" />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <div className="kpop-info-links">
+            <span>{t.moreKpopInfo}</span>
+            <a href="https://kprofiles.com/" target="_blank" rel="noopener noreferrer">
+              KProfiles
+            </a>
+            <a href="https://b-cd.app/" target="_blank" rel="noopener noreferrer">
+              B-CD
+            </a>
           </div>
         </section>
       </main>
@@ -905,10 +965,19 @@ function HomePage({
 function App() {
   const navigate = useNavigate()
 
+  const [showIntro, setShowIntro] = useState(true)
   const [page, setPage] = useState('welcome')
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(false)
   const [message, setMessage] = useState('')
+
+  useEffect(() => {
+    const introTimer = setTimeout(() => {
+      setShowIntro(false)
+    }, 5000)
+
+    return () => clearTimeout(introTimer)
+  }, [])
 
   const [language, setLanguage] = useState(() => {
     const savedLanguage = localStorage.getItem('kpop-world-language')
@@ -1021,6 +1090,53 @@ function App() {
 
   return (
     <div className="app">
+
+      {showIntro && (
+        <div className="intro-animation" aria-label="WELCOME TO K-POP WORLD!">
+          <div className="intro-fireworks" aria-hidden="true">
+            <span className="intro-firework firework-one"></span>
+            <span className="intro-firework firework-two"></span>
+            <span className="intro-firework firework-three"></span>
+            <span className="intro-firework firework-four"></span>
+            <span className="intro-firework firework-five"></span>
+          </div>
+
+          <div className="intro-sparkles" aria-hidden="true">
+            <span>✦</span>
+            <span>✧</span>
+            <span>✦</span>
+            <span>✧</span>
+            <span>✦</span>
+            <span>✧</span>
+            <span>✦</span>
+            <span>✧</span>
+          </div>
+
+          <h1 className="intro-title">
+            WELCOME TO K-POP WORLD!
+          </h1>
+        </div>
+      )}
+
+      {/* Fixed K-pop decorations */}
+      <div className="floating-kpop-decorations" aria-hidden="true">
+        <div className="floating-kpop-side floating-kpop-left">
+          <span>🏯</span>
+          <span>🎤</span>
+          <span>🌸</span>
+          <span>🥢</span>
+          <span>👑</span>
+        </div>
+
+        <div className="floating-kpop-side floating-kpop-right">
+          <span>🪭</span>
+          <span>💜</span>
+          <span>🎵</span>
+          <span>🏮</span>
+          <span>👘</span>
+        </div>
+      </div>
+
       <Routes>
         <Route
           path="/"

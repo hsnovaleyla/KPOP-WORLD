@@ -406,3 +406,151 @@
 .fan-group-leave:hover {
   background: #32674c;
 }
+
+/* CLICKABLE MEMBER COUNT */
+
+.fan-group-member-count {
+  align-self: flex-start;
+  padding: 0;
+  margin: 0 0 10px;
+  border: none;
+  background: transparent;
+  color: #214b39;
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.fan-group-member-count:hover {
+  color: #8064a5;
+}
+
+/* GROUP MEMBERS MODAL */
+
+.fan-group-members-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(30, 35, 32, 0.55);
+}
+
+.fan-group-members-modal {
+  width: 100%;
+  max-width: 430px;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding: 28px;
+  border: 1px solid #e7def1;
+  border-radius: 18px;
+  background: #ffffff;
+  color: #354c42;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.18);
+}
+
+.fan-group-members-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.fan-group-members-header h2 {
+  margin: 0;
+  color: #354c42;
+  font-size: 22px;
+}
+
+.fan-group-members-close {
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: #eee8f5;
+  color: #514663;
+  font-size: 25px;
+  cursor: pointer;
+}
+
+.fan-group-members-modal h3 {
+  margin-bottom: 20px;
+  color: #8064a5;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.fan-group-members-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fan-group-members-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid #e7def1;
+  border-radius: 10px;
+  background: #f7f3fc;
+  color: #354c42;
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+.fan-group-member-avatar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  background: #e9f1e9;
+  color: #214b39;
+  font-size: 21px;
+}
+
+.fan-group-members-status,
+.fan-group-members-error {
+  padding: 20px 5px;
+  text-align: center;
+  font-size: 14px;
+}
+
+.fan-group-members-status {
+  color: #718078;
+}
+
+.fan-group-members-error {
+  color: #a53232;
+  overflow-wrap: anywhere;
+}
+
+.fan-group-members-close-button {
+  width: 100%;
+  margin-top: 22px;
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: #214b39;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.fan-group-members-close-button:hover {
+  background: #32674c;
+}

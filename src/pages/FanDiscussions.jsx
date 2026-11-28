@@ -5,10 +5,13 @@ import './FanDiscussions.css'
 
 const translations = {
   en: {
+    pageBack: '← Back',
     title: 'Fan Discussions',
     subtitle: 'Choose your group and chat with other K-pop fans.',
     active: 'Active Groups',
     myGroups: 'My Groups',
+    searchGroups: 'Search groups by name...',
+    noSearchResults: 'No groups found matching your search.',
     openChat: 'Open Chat',
     noGroups: 'You have not joined any groups yet.',
     joinFirst: 'Join a Fan Group first to participate in discussions.',
@@ -40,11 +43,15 @@ const translations = {
     edited: 'edited',
     more: 'Message options'
   },
+
   az: {
+    pageBack: '← Geri',
     title: 'Fan Müzakirələri',
     subtitle: 'Qrupunu seç və digər K-pop fanları ilə söhbət et.',
     active: 'Aktiv qruplar',
     myGroups: 'Qruplarım',
+    searchGroups: 'Qrupun adını axtar...',
+    noSearchResults: 'Axtarışınıza uyğun qrup tapılmadı.',
     openChat: 'Çata daxil ol',
     noGroups: 'Hələ heç bir qrupa qoşulmamısan.',
     joinFirst: 'Müzakirələrə qoşulmaq üçün əvvəlcə Fan Qruplarına üzv ol.',
@@ -76,11 +83,15 @@ const translations = {
     edited: 'redaktə edilib',
     more: 'Mesaj seçimləri'
   },
+
   ko: {
+    pageBack: '← 뒤로',
     title: '팬 토론',
     subtitle: '그룹을 선택하고 다른 K-pop 팬들과 대화하세요.',
     active: '활성 그룹',
     myGroups: '내 그룹',
+    searchGroups: '그룹 이름 검색...',
+    noSearchResults: '검색 결과가 없습니다.',
     openChat: '채팅 참여',
     noGroups: '아직 가입한 그룹이 없습니다.',
     joinFirst: '먼저 팬 그룹에 가입하세요.',
@@ -112,47 +123,55 @@ const translations = {
     edited: '수정됨',
     more: '메시지 옵션'
   },
-  es: {
-    title: 'Debates de Fans',
-    subtitle: 'Elige tu grupo y habla con otros fans de K-pop.',
-    active: 'Grupos activos',
-    myGroups: 'Mis grupos',
-    openChat: 'Abrir chat',
-    noGroups: 'Todavía no te has unido a ningún grupo.',
-    joinFirst: 'Únete primero a un grupo de fans.',
-    findGroups: 'Buscar grupos',
-    noActive: 'No hay debates activos ahora.',
-    chat: 'Chat del grupo',
-    online: 'Debate del grupo',
-    placeholder: 'Escribe un mensaje...',
-    send: 'Enviar',
-    back: 'Volver a grupos',
-    empty: 'Todavía no hay mensajes.',
-    login: 'Inicia sesión para continuar.',
-    loading: 'Cargando...',
-    memberOnly: 'Solo los miembros pueden entrar al chat.',
-    error: 'Ha ocurrido un error.',
-    you: 'Tú',
-    fan: 'Fan',
-    sending: 'Enviando...',
-    minute: 'Activo ahora',
-    edit: 'Editar mensaje',
-    save: 'Guardar',
-    cancel: 'Cancelar',
-    delete: 'Eliminar mensaje',
-    pin: 'Fijar mensaje',
-    unpin: 'Desfijar mensaje',
-    pinned: 'Mensajes fijados',
-    typing: 'está escribiendo...',
-    unread: 'sin leer',
-    edited: 'editado',
-    more: 'Opciones del mensaje'
+
+  tr: {
+    pageBack: '← Geri',
+    title: 'Hayran Tartışmaları',
+    subtitle: 'Grubunu seç ve diğer K-pop hayranlarıyla sohbet et.',
+    active: 'Aktif Gruplar',
+    myGroups: 'Gruplarım',
+    searchGroups: 'Grup adına göre ara...',
+    noSearchResults: 'Aramanızla eşleşen grup bulunamadı.',
+    openChat: 'Sohbete Katıl',
+    noGroups: 'Henüz hiçbir gruba katılmadınız.',
+    joinFirst: 'Tartışmalara katılmak için önce bir hayran grubuna katılın.',
+    findGroups: 'Hayran Gruplarını Bul',
+    noActive: 'Şu anda aktif tartışma yok.',
+    chat: 'Grup Sohbeti',
+    online: 'Grup tartışması',
+    placeholder: 'Bir mesaj yaz...',
+    send: 'Gönder',
+    back: 'Gruplara Dön',
+    empty: 'Henüz mesaj yok. İlk mesajı sen gönder!',
+    login: 'Hayran Tartışmalarını kullanmak için giriş yapın.',
+    loading: 'Yükleniyor...',
+    memberOnly: 'Sohbete yalnızca grup üyeleri katılabilir.',
+    error: 'Bir hata oluştu.',
+    you: 'Sen',
+    fan: 'Hayran',
+    sending: 'Gönderiliyor...',
+    minute: 'Şu anda aktif',
+    edit: 'Mesajı düzenle',
+    save: 'Kaydet',
+    cancel: 'İptal',
+    delete: 'Mesajı sil',
+    pin: 'Mesajı sabitle',
+    unpin: 'Sabitlemeyi kaldır',
+    pinned: 'Sabitlenmiş mesajlar',
+    typing: 'yazıyor...',
+    unread: 'okunmamış',
+    edited: 'düzenlendi',
+    more: 'Mesaj seçenekleri'
   },
+
   ru: {
+    pageBack: '← Назад',
     title: 'Обсуждения фанатов',
     subtitle: 'Выберите группу и общайтесь с другими фанатами K-pop.',
     active: 'Активные группы',
     myGroups: 'Мои группы',
+    searchGroups: 'Поиск по названию группы...',
+    noSearchResults: 'По вашему запросу группы не найдены.',
     openChat: 'Открыть чат',
     noGroups: 'Вы ещё не вступили ни в одну группу.',
     joinFirst: 'Сначала вступите в фан-группу.',
@@ -207,8 +226,21 @@ function FanDiscussions() {
   const [typingUsers, setTypingUsers] = useState([])
   const [unreadCounts, setUnreadCounts] = useState({})
   const [openMenuId, setOpenMenuId] = useState(null)
+  const [searchQuery, setSearchQuery] = useState('')
 
   const t = translations[language] || translations.en
+
+  const filteredGroups = groups.filter((group) =>
+    (group.name || '')
+      .toLowerCase()
+      .includes(searchQuery.trim().toLowerCase())
+  )
+
+  const filteredActiveGroups = activeGroups.filter((group) =>
+    (group.name || '')
+      .toLowerCase()
+      .includes(searchQuery.trim().toLowerCase())
+  )
 
   useEffect(() => {
     const savedLanguage =
@@ -739,6 +771,21 @@ function FanDiscussions() {
   if (!user) {
     return (
       <main className="fan-discussions-page">
+        <button
+          type="button"
+          onClick={() => navigate(-1)}
+          style={{
+            color: '#214b39',
+            background: 'transparent',
+            fontSize: '20px',
+            fontWeight: 600,
+            padding: '0',
+            cursor: 'pointer'
+          }}
+        >
+          {t.pageBack}
+        </button>
+
         <header className="fan-discussions-header">
           <h1>{t.title}</h1>
           <p>{t.login}</p>
@@ -749,6 +796,21 @@ function FanDiscussions() {
 
   return (
     <main className="fan-discussions-page">
+      <button
+        type="button"
+        onClick={() => navigate(-1)}
+        style={{
+          color: '#214b39',
+          background: 'transparent',
+          fontSize: '20px',
+          fontWeight: 600,
+          padding: '0',
+          cursor: 'pointer'
+        }}
+      >
+        {t.pageBack}
+      </button>
+
       <header className="fan-discussions-header">
         <h1>{t.title}</h1>
         <p>{t.subtitle}</p>
@@ -968,6 +1030,16 @@ function FanDiscussions() {
         </section>
       ) : (
         <>
+          <div className="discussion-search">
+            <input
+              type="search"
+              value={searchQuery}
+              onChange={(event) => setSearchQuery(event.target.value)}
+              placeholder={t.searchGroups}
+              aria-label={t.searchGroups}
+            />
+          </div>
+
           <section className="active-groups-section">
             <div className="discussion-section-heading">
               <h2>
@@ -978,9 +1050,11 @@ function FanDiscussions() {
 
             {activeGroups.length === 0 ? (
               <p className="discussion-empty">{t.noActive}</p>
+            ) : filteredActiveGroups.length === 0 ? (
+              <p className="discussion-empty">{t.noSearchResults}</p>
             ) : (
               <div className="discussion-groups-grid">
-                {activeGroups.map((group) => (
+                {filteredActiveGroups.map((group) => (
                   <article
                     className="discussion-group-card active-group-card"
                     key={group.id}
@@ -1022,9 +1096,11 @@ function FanDiscussions() {
                   {t.findGroups}
                 </button>
               </div>
+            ) : filteredGroups.length === 0 ? (
+              <p className="discussion-empty">{t.noSearchResults}</p>
             ) : (
               <div className="discussion-groups-grid">
-                {groups.map((group) => (
+                {filteredGroups.map((group) => (
                   <article
                     className="discussion-group-card"
                     key={group.id}

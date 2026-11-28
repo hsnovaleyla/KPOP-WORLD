@@ -32,6 +32,43 @@
   line-height: 1.6;
 }
 
+/* DISCUSSION SEARCH */
+
+.discussion-search {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 35px;
+}
+
+.discussion-search input {
+  display: block;
+  width: 75%;
+  max-width: 700px;
+  height: 56px;
+  padding: 0 20px;
+  box-sizing: border-box;
+  border: 1px solid #dfd1ed;
+  border-radius: 12px;
+  outline: none;
+  background: #ffffff;
+  color: #354c42;
+  font-family: inherit;
+  font-size: 16px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.discussion-search input:focus {
+  border-color: #a88bc8;
+  box-shadow: 0 0 0 3px rgba(168, 139, 200, 0.12);
+}
+
+.discussion-search input::placeholder {
+  color: #9a90a3;
+}
+
 /* SECTION HEADINGS */
 
 .active-groups-section,
@@ -700,6 +737,14 @@
   .pinned-messages-section {
     padding: 12px;
   }
+
+  .discussion-search {
+    margin-bottom: 30px;
+  }
+
+  .discussion-search input {
+    width: 85%;
+  }
 }
 
 @media (max-width: 420px) {
@@ -724,5 +769,9 @@
 
   .chat-input-area textarea {
     min-width: 0;
+  }
+
+  .discussion-search input {
+    width: 100%;
   }
 }

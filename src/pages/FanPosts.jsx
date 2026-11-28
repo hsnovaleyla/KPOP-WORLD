@@ -1,10 +1,10 @@
-
 import { useCallback, useEffect, useState } from 'react'
 import { supabase } from '../supabaseClient'
 import './FanPosts.css'
 
 const translations = {
   az: {
+    pageBack: '← Geri',
     title: 'Paylaşımlarını et',
     subtitle: 'Fan icmanla fikirlərini, şəkillərini və K-pop maraqlarını bölüş.',
     create: 'Yeni paylaşım',
@@ -15,6 +15,10 @@ const translations = {
     update: 'Yadda saxla',
     cancel: 'Ləğv et',
     all: 'Bütün paylaşımlar',
+    mine: 'Mənim paylaşımlarım',
+    searchGroup: 'Qrupun adını axtar...',
+    noSearchResults: 'Bu qrup adına uyğun paylaşım tapılmadı.',
+    myPostsEmpty: 'Hələ heç bir paylaşım etməmisən.',
     likes: 'Bəyənmə',
     comments: 'Şərhlər',
     writeComment: 'Şərh yaz...',
@@ -39,7 +43,9 @@ const translations = {
     deleteComment: 'Şərhi sil',
     commentError: 'Şərh boş ola bilməz.'
   },
+
   en: {
+    pageBack: '← Back',
     title: 'Share Your Posts',
     subtitle: 'Share your thoughts, photos and K-pop interests with your fan community.',
     create: 'Create Post',
@@ -50,6 +56,10 @@ const translations = {
     update: 'Save Changes',
     cancel: 'Cancel',
     all: 'All Posts',
+    mine: 'My Posts',
+    searchGroup: 'Search by group name...',
+    noSearchResults: 'No posts found for this group name.',
+    myPostsEmpty: 'You have not published any posts yet.',
     likes: 'Likes',
     comments: 'Comments',
     writeComment: 'Write a comment...',
@@ -74,42 +84,50 @@ const translations = {
     deleteComment: 'Delete comment',
     commentError: 'Comment cannot be empty.'
   },
-  ko: {
-    title: '게시물 공유',
-    subtitle: '팬 커뮤니티와 생각과 사진을 공유하세요.',
-    create: '게시물 작성',
-    chooseGroup: '팬 그룹 선택',
-    content: '무엇을 공유하고 싶으세요?',
-    image: '사진 추가',
-    publish: '게시',
-    update: '저장',
-    cancel: '취소',
-    all: '모든 게시물',
-    likes: '좋아요',
-    comments: '댓글',
-    writeComment: '댓글 작성...',
-    send: '보내기',
-    edit: '수정',
-    delete: '삭제',
-    confirmDelete: '게시물을 삭제하시겠습니까?',
-    empty: '아직 게시물이 없습니다.',
-    noGroups: '게시물을 작성하려면 팬 그룹에 가입하세요.',
-    login: '로그인해 주세요.',
-    loading: '불러오는 중...',
-    error: '오류가 발생했습니다.',
-    success: '게시물이 게시되었습니다!',
-    updated: '게시물이 수정되었습니다!',
-    deleted: '게시물이 삭제되었습니다!',
-    imageError: '사진 업로드에 실패했습니다.',
-    groupRequired: '팬 그룹을 선택하세요.',
-    contentRequired: '텍스트나 사진을 추가하세요.',
-    removeImage: '사진 삭제',
-    noComments: '아직 댓글이 없습니다.',
-    group: '그룹',
-    deleteComment: '댓글 삭제',
-    commentError: '댓글을 입력하세요.'
+
+  ru: {
+    pageBack: '← Назад',
+    title: 'Поделись публикацией',
+    subtitle: 'Делись мыслями и фотографиями со своим фан-сообществом.',
+    create: 'Создать публикацию',
+    chooseGroup: 'Выбери фан-группу',
+    content: 'Чем хочешь поделиться?',
+    image: 'Добавить фото',
+    publish: 'Опубликовать',
+    update: 'Сохранить',
+    cancel: 'Отмена',
+    all: 'Все публикации',
+    mine: 'Мои публикации',
+    searchGroup: 'Поиск по названию группы...',
+    noSearchResults: 'Публикации для этой группы не найдены.',
+    myPostsEmpty: 'Ты ещё не опубликовал(а) ни одной записи.',
+    likes: 'Нравится',
+    comments: 'Комментарии',
+    writeComment: 'Написать комментарий...',
+    send: 'Отправить',
+    edit: 'Изменить',
+    delete: 'Удалить',
+    confirmDelete: 'Удалить эту публикацию?',
+    empty: 'Публикаций пока нет.',
+    noGroups: 'Сначала вступи в фан-группу.',
+    login: 'Войди в аккаунт.',
+    loading: 'Загрузка...',
+    error: 'Произошла ошибка.',
+    success: 'Публикация создана!',
+    updated: 'Публикация обновлена!',
+    deleted: 'Публикация удалена!',
+    imageError: 'Не удалось загрузить изображение.',
+    groupRequired: 'Выбери группу.',
+    contentRequired: 'Добавь текст или изображение.',
+    removeImage: 'Удалить фото',
+    noComments: 'Комментариев пока нет.',
+    group: 'Группа',
+    deleteComment: 'Удалить комментарий',
+    commentError: 'Комментарий не может быть пустым.'
   },
+
   es: {
+    pageBack: '← Volver',
     title: 'Comparte tus publicaciones',
     subtitle: 'Comparte tus ideas y fotos con tu comunidad de fans.',
     create: 'Crear publicación',
@@ -120,6 +138,10 @@ const translations = {
     update: 'Guardar cambios',
     cancel: 'Cancelar',
     all: 'Todas las publicaciones',
+    mine: 'Mis publicaciones',
+    searchGroup: 'Buscar por nombre del grupo...',
+    noSearchResults: 'No se encontraron publicaciones de este grupo.',
+    myPostsEmpty: 'Todavía no has publicado nada.',
     likes: 'Me gusta',
     comments: 'Comentarios',
     writeComment: 'Escribe un comentario...',
@@ -144,40 +166,46 @@ const translations = {
     deleteComment: 'Eliminar comentario',
     commentError: 'El comentario no puede estar vacío.'
   },
-  ru: {
-    title: 'Поделись публикацией',
-    subtitle: 'Делись мыслями и фотографиями со своим фан-сообществом.',
-    create: 'Создать публикацию',
-    chooseGroup: 'Выбери фан-группу',
-    content: 'Чем хочешь поделиться?',
-    image: 'Добавить фото',
-    publish: 'Опубликовать',
-    update: 'Сохранить',
-    cancel: 'Отмена',
-    all: 'Все публикации',
-    likes: 'Нравится',
-    comments: 'Комментарии',
-    writeComment: 'Написать комментарий...',
-    send: 'Отправить',
-    edit: 'Изменить',
-    delete: 'Удалить',
-    confirmDelete: 'Удалить эту публикацию?',
-    empty: 'Публикаций пока нет.',
-    noGroups: 'Сначала вступи в фан-группу.',
-    login: 'Войди в аккаунт.',
-    loading: 'Загрузка...',
-    error: 'Произошла ошибка.',
-    success: 'Публикация создана!',
-    updated: 'Публикация обновлена!',
-    deleted: 'Публикация удалена!',
-    imageError: 'Не удалось загрузить изображение.',
-    groupRequired: 'Выбери фан-группу.',
-    contentRequired: 'Добавь текст или изображение.',
-    removeImage: 'Удалить фото',
-    noComments: 'Комментариев пока нет.',
-    group: 'Группа',
-    deleteComment: 'Удалить комментарий',
-    commentError: 'Комментарий не может быть пустым.'
+
+  ko: {
+    pageBack: '← 뒤로',
+    title: '게시물 공유',
+    subtitle: '팬 커뮤니티와 생각과 사진을 공유하세요.',
+    create: '게시물 작성',
+    chooseGroup: '팬 그룹 선택',
+    content: '무엇을 공유하고 싶으세요?',
+    image: '사진 추가',
+    publish: '게시',
+    update: '저장',
+    cancel: '취소',
+    all: '모든 게시물',
+    mine: '내 게시물',
+    searchGroup: '그룹 이름으로 검색...',
+    noSearchResults: '해당 그룹의 게시물을 찾을 수 없습니다.',
+    myPostsEmpty: '아직 작성한 게시물이 없습니다.',
+    likes: '좋아요',
+    comments: '댓글',
+    writeComment: '댓글 작성...',
+    send: '보내기',
+    edit: '수정',
+    delete: '삭제',
+    confirmDelete: '게시물을 삭제하시겠습니까?',
+    empty: '아직 게시물이 없습니다.',
+    noGroups: '게시물을 작성하려면 팬 그룹에 가입하세요.',
+    login: '로그인해 주세요.',
+    loading: '불러오는 중...',
+    error: '오류가 발생했습니다.',
+    success: '게시물이 게시되었습니다!',
+    updated: '게시물이 수정되었습니다!',
+    deleted: '게시물이 삭제되었습니다!',
+    imageError: '사진 업로드에 실패했습니다.',
+    groupRequired: '팬 그룹을 선택하세요.',
+    contentRequired: '텍스트나 사진을 추가하세요.',
+    removeImage: '사진 삭제',
+    noComments: '아직 댓글이 없습니다.',
+    group: '그룹',
+    deleteComment: '댓글 삭제',
+    commentError: '댓글을 입력하세요.'
   }
 }
 
@@ -189,7 +217,10 @@ function FanPosts() {
   const [comments, setComments] = useState([])
   const [authorNames, setAuthorNames] = useState({})
   const [language, setLanguage] = useState('en')
-  const [selectedGroup, setSelectedGroup] = useState('all')
+
+  const [selectedGroup, setSelectedGroup] = useState('')
+  const [activeTab, setActiveTab] = useState('all')
+  const [groupSearch, setGroupSearch] = useState('')
 
   const [showForm, setShowForm] = useState(false)
   const [editingPost, setEditingPost] = useState(null)
@@ -370,6 +401,7 @@ function FanPosts() {
     setSelectedImage(null)
     setExistingImage(null)
     setRemoveExistingImage(false)
+    setSelectedGroup('')
   }
 
   const openCreateForm = () => {
@@ -378,6 +410,7 @@ function FanPosts() {
     setSelectedImage(null)
     setExistingImage(null)
     setRemoveExistingImage(false)
+    setSelectedGroup('')
     setShowForm(true)
     setMessage('')
     setError('')
@@ -389,6 +422,7 @@ function FanPosts() {
     setExistingImage(post.image_url || null)
     setSelectedImage(null)
     setRemoveExistingImage(false)
+    setSelectedGroup(post.group_id)
     setShowForm(true)
     setMessage('')
     setError('')
@@ -424,7 +458,8 @@ function FanPosts() {
     }
 
     const groupId = editingPost?.group_id || selectedGroup
-    if (!groupId || groupId === 'all') {
+
+    if (!groupId) {
       setError(t.groupRequired)
       return
     }
@@ -629,13 +664,35 @@ function FanPosts() {
     await loadData()
   }
 
-  const visiblePosts = selectedGroup === 'all'
-    ? posts
-    : posts.filter((post) => post.group_id === selectedGroup)
+  const normalizedSearch = groupSearch.trim().toLowerCase()
+
+  const visiblePosts = posts.filter((post) => {
+    const group = groups.find((item) => item.id === post.group_id)
+    const matchesTab = activeTab === 'all' || post.user_id === user?.id
+    const matchesSearch = !normalizedSearch ||
+      (group?.name || '').toLowerCase().includes(normalizedSearch)
+
+    return matchesTab && matchesSearch
+  })
 
   if (!user) {
     return (
       <main className="fan-posts-page">
+        <button
+          type="button"
+          onClick={() => window.history.back()}
+          style={{
+            color: '#214b39',
+            background: 'transparent',
+            fontSize: '20px',
+            fontWeight: 600,
+            padding: '0',
+            cursor: 'pointer'
+          }}
+        >
+          {t.pageBack}
+        </button>
+
         <header className="fan-posts-header">
           <h1>{t.title}</h1>
           <p>{t.login}</p>
@@ -646,6 +703,21 @@ function FanPosts() {
 
   return (
     <main className="fan-posts-page">
+      <button
+        type="button"
+        onClick={() => window.history.back()}
+        style={{
+          color: '#214b39',
+          background: 'transparent',
+          fontSize: '20px',
+          fontWeight: 600,
+          padding: '0',
+          cursor: 'pointer'
+        }}
+      >
+        {t.pageBack}
+      </button>
+
       <header className="fan-posts-header">
         <span className="fan-posts-label">KPOP WORLD COMMUNITY</span>
         <h1>{t.title}</h1>
@@ -654,17 +726,35 @@ function FanPosts() {
 
       {groups.length > 0 && (
         <div className="fan-posts-toolbar">
-          <select
-            value={selectedGroup}
-            onChange={(event) => setSelectedGroup(event.target.value)}
-          >
-            <option value="all">{t.all}</option>
-            {groups.map((group) => (
-              <option key={group.id} value={group.id}>
-                {group.name}
-              </option>
-            ))}
-          </select>
+          <div className="fan-posts-filter-controls">
+            <div className="fan-posts-tabs">
+              <button
+                type="button"
+                className={activeTab === 'all' ? 'active' : ''}
+                onClick={() => setActiveTab('all')}
+              >
+                {t.all}
+              </button>
+
+              <button
+                type="button"
+                className={activeTab === 'mine' ? 'active' : ''}
+                onClick={() => setActiveTab('mine')}
+              >
+                {t.mine}
+              </button>
+            </div>
+
+            <div className="fan-posts-search">
+              <input
+                type="search"
+                value={groupSearch}
+                onChange={(event) => setGroupSearch(event.target.value)}
+                placeholder={t.searchGroup}
+                aria-label={t.searchGroup}
+              />
+            </div>
+          </div>
 
           <button className="fan-post-create-button" onClick={openCreateForm}>
             + {t.create}
@@ -680,7 +770,7 @@ function FanPosts() {
             <label>
               <span>{t.chooseGroup}</span>
               <select
-                value={selectedGroup === 'all' ? '' : selectedGroup}
+                value={selectedGroup}
                 onChange={(event) => setSelectedGroup(event.target.value)}
                 required
               >
@@ -750,7 +840,13 @@ function FanPosts() {
       ) : groups.length === 0 ? (
         <p className="fan-post-empty">{t.noGroups}</p>
       ) : visiblePosts.length === 0 ? (
-        <p className="fan-post-empty">{t.empty}</p>
+        <p className="fan-post-empty">
+          {normalizedSearch
+            ? t.noSearchResults
+            : activeTab === 'mine'
+              ? t.myPostsEmpty
+              : t.empty}
+        </p>
       ) : (
         <section className="fan-post-feed">
           {visiblePosts.map((post) => {
