@@ -14,7 +14,7 @@ html {
 }
 
 body {
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Noto Sans', Arial, sans-serif;
   color: #354c42;
   background: #f7f3fc;
 }
@@ -947,6 +947,7 @@ select:focus {
     padding: 38px 22px 25px;
   }
 }
+
 /* Visit Weverse button - larger size */
 .weverse-search-link a {
   padding: 15px 30px;
