@@ -368,3 +368,51 @@
   background: #36135c !important;
   transform: translateY(-1px) !important;
 }
+
+.feedback-top-bar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 12px !important;
+}
+
+.feedback-author-text {
+  color: #4a1d7a !important;
+  font-size: 15px !important;
+  font-weight: 800 !important;
+  line-height: 1.4 !important;
+}
+
+/* FEEDBACK TEXT SIZE UPDATE */
+.feedback-author-text {
+  font-size: 16px !important;
+  font-weight: 800 !important;
+}
+
+.feedback-small-label {
+  font-size: 23px !important;
+  font-weight: 900 !important;
+}
+
+.feedback-panel-header h2 {
+  font-size: 27px !important;
+  font-weight: 900 !important;
+}
+
+.feedback-rating-label,
+.feedback-comment-label {
+  font-size: 21px !important;
+  font-weight: 900 !important;
+}
+
+.feedback-character-count {
+  font-size: 17px !important;
+  font-weight: 800 !important;
+}
+
+.feedback-privacy-note {
+  font-size: 19px !important;
+  font-weight: 800 !important;
+}
+
+.feedback-author-text { font-size: 18px !important; font-weight: 900 !important; }

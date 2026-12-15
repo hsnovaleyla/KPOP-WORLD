@@ -5,12 +5,12 @@ import './PointsBonuses.css'
 const translations = {
   az: {
     back: '← Geri',
-    badge: '⭐ KPOP DÜNYASI İCMASI',
+    badge: '★ KPOP DÜNYASI İCMASI',
     title: 'Xallar və bonuslar',
     subtitle: 'Fan icmasının qazandığı xalları və medalları kəşf et',
     loading: 'Üzvlər yüklənir...',
     loginRequired: 'Hesab yaratmadan daxil ola bilməzsiniz',
-    empty: 'Hələ heç bir üzv tapılmadı.',
+    empty: 'Hələ oyun oynayan yoxdur',
     defaultFan: 'K-pop Fan',
     pointsLabel: 'xal',
     badgesLabel: 'Medallar',
@@ -19,12 +19,12 @@ const translations = {
   },
   en: {
     back: '← Back',
-    badge: '⭐ KPOP WORLD COMMUNITY',
+    badge: '★ KPOP WORLD COMMUNITY',
     title: 'Points & Bonuses',
     subtitle: 'Discover the points and badges earned by our fan community.',
     loading: 'Loading members...',
     loginRequired: 'You cannot enter without creating an account',
-    empty: 'No members found yet.',
+    empty: 'Nobody has played a game yet',
     defaultFan: 'K-pop Fan',
     pointsLabel: 'points',
     badgesLabel: 'Badges',
@@ -33,12 +33,12 @@ const translations = {
   },
   ko: {
     back: '← 뒤로',
-    badge: '⭐ KPOP 월드 커뮤니티',
+    badge: '★ KPOP 월드 커뮤니티',
     title: '포인트 및 보너스',
     subtitle: '팬 커뮤니티가 획득한 포인트와 배지를 확인하세요.',
     loading: '회원 불러오는 중...',
     loginRequired: '계정을 만들지 않고는 입장할 수 없습니다',
-    empty: '아직 회원이 없습니다.',
+    empty: '아직 게임을 플레이한 사람이 없습니다',
     defaultFan: 'K-pop 팬',
     pointsLabel: '포인트',
     badgesLabel: '배지',
@@ -47,12 +47,12 @@ const translations = {
   },
   es: {
     back: '← Atrás',
-    badge: '⭐ COMUNIDAD KPOP WORLD',
+    badge: '★ COMUNIDAD KPOP WORLD',
     title: 'Puntos y Bonos',
     subtitle: 'Descubre los puntos y medallas ganados por nuestra comunidad fan.',
     loading: 'Cargando miembros...',
     loginRequired: 'No puedes entrar sin crear una cuenta',
-    empty: 'Aún no se encontraron miembros.',
+    empty: 'Todavía nadie ha jugado',
     defaultFan: 'Fan de K-pop',
     pointsLabel: 'puntos',
     badgesLabel: 'Medallas',
@@ -61,12 +61,12 @@ const translations = {
   },
   ru: {
     back: '← Назад',
-    badge: '⭐ СООБЩЕСТВО KPOP WORLD',
+    badge: '★ СООБЩЕСТВО KPOP WORLD',
     title: 'Баллы и бонусы',
     subtitle: 'Узнайте о баллах и значках, заработанных нашим фан-сообществом.',
     loading: 'Загрузка участников...',
     loginRequired: 'Вы не можете войти без создания аккаунта',
-    empty: 'Участники пока не найдены.',
+    empty: 'Пока никто не сыграл в игру',
     defaultFan: 'K-pop фанат',
     pointsLabel: 'баллов',
     badgesLabel: 'Значки',
@@ -123,16 +123,6 @@ function PointsBonuses() {
     setLoading(true)
     setError('')
 
-    const { data: profiles, error: profileError } = await supabase
-      .from('member_profiles')
-      .select('user_id, display_name')
-
-    if (profileError) {
-      setError(t.loginRequired)
-      setLoading(false)
-      return
-    }
-
     const { data: scores, error: scoreError } = await supabase
       .from('game_scores')
       .select('user_id, score')
@@ -143,9 +133,54 @@ function PointsBonuses() {
       return
     }
 
+    let localScores = []
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem('kpop_world_weekly_scores_v1') || '{}'
+      )
+      localScores = Object.entries(saved).flatMap(([userId, entries]) =>
+        (Array.isArray(entries) ? entries : []).map((item) => ({
+          user_id: userId,
+          score: Number(item.score) || 0
+        }))
+      )
+    } catch {
+      localScores = []
+    }
+
+    const allScores = [...(scores || [])]
+    localScores.forEach((localItem) => {
+      const exists = allScores.some(
+        (item) => item.user_id === localItem.user_id
+      )
+      if (!exists) allScores.push(localItem)
+    })
+
+    const playedUserIds = [
+      ...new Set(allScores.map((item) => item.user_id).filter(Boolean))
+    ]
+
+    if (playedUserIds.length === 0) {
+      setMembers([])
+      setLoading(false)
+      return
+    }
+
+    const { data: profiles, error: profileError } = await supabase
+      .from('profiles')
+      .select('auth_user_id, username')
+      .in('auth_user_id', playedUserIds)
+
+    if (profileError) {
+      setError(t.loginRequired)
+      setLoading(false)
+      return
+    }
+
     const { data: badges, error: badgeError } = await supabase
       .from('member_rewards')
       .select('user_id, badge_name')
+      .in('user_id', playedUserIds)
 
     if (badgeError) {
       setError(t.loginRequired)
@@ -153,18 +188,22 @@ function PointsBonuses() {
       return
     }
 
-    const result = (profiles || []).map((profile) => {
-      const memberScores = (scores || []).filter(
-        (item) => item.user_id === profile.user_id
+    const result = playedUserIds.map((userId) => {
+      const profile = (profiles || []).find(
+        (item) => item.auth_user_id === userId
+      )
+
+      const memberScores = allScores.filter(
+        (item) => item.user_id === userId
       )
 
       const memberBadges = (badges || []).filter(
-        (item) => item.user_id === profile.user_id
+        (item) => item.user_id === userId
       )
 
       return {
-        user_id: profile.user_id,
-        name: profile.display_name || t.defaultFan,
+        user_id: userId,
+        name: profile?.username || t.defaultFan,
         points: memberScores.reduce(
           (total, item) => total + Number(item.score || 0),
           0
@@ -203,7 +242,7 @@ function PointsBonuses() {
       </button>
 
       <header className="points-header">
-        <span>{t.badge}</span>
+        <span>🏆 {t.badge.replace(/^[^A-Za-z가-힣А-Яа-я]+/, '')} 🏆</span>
         <h1>{t.title}</h1>
         <p>{t.subtitle}</p>
       </header>
@@ -225,7 +264,7 @@ function PointsBonuses() {
           {members.map((member, index) => (
             <article className="points-member" key={member.user_id}>
               <div className="points-rank">
-                {index < 3 ? ['👑', '🥈', '🥉'][index] : `#${index + 1}`}
+                {index < 3 ? ['🥇', '🥈', '🥉'][index] : `#${index + 1}`}
               </div>
 
               <div className="points-member-info">
@@ -240,7 +279,8 @@ function PointsBonuses() {
 
                 <div className="points-rewards">
                   <span>
-                    🏅 {t.badgesLabel}: {member.badges.length
+                    🏅 {t.badgesLabel}:{' '}
+                    {member.badges.length
                       ? member.badges.join(', ')
                       : t.noBadges}
                   </span>

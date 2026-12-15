@@ -948,8 +948,20 @@ function Games() {
         payload.group_id = selectedGroup
       }
 
-      await supabase.from('game_scores').insert(payload)
-    } catch {}
+      const { error: insertError } = await supabase
+        .from('game_scores')
+        .insert(payload)
+
+      if (insertError) {
+        setScoreError(insertError.message)
+        setSavingScore(false)
+        return false
+      }
+    } catch (saveError) {
+      setScoreError(saveError.message || 'Score could not be saved')
+      setSavingScore(false)
+      return false
+    }
 
     await loadScoresForUser(user, selectedGroup)
     setSavingScore(false)

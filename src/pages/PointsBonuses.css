@@ -167,3 +167,61 @@
     font-size: 12px;
   }
 }
+.points-header > span { font-size: 25px !important; font-weight: 900 !important; letter-spacing: 1.5px !important; }
+
+/* DECORATIVE ROTATING FIVE-PETAL FLOWERS */
+.points-header > span {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  font-size: 25px !important;
+  font-weight: 900 !important;
+  letter-spacing: 1.5px !important;
+}
+
+.points-header > span::before,
+.points-header > span::after {
+  content: "";
+  display: inline-block;
+  flex: 0 0 76px;
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle 17px at 50% 15%, #174b31 0 94%, transparent 100%),
+    radial-gradient(circle 17px at 83% 39%, #205d3b 0 94%, transparent 100%),
+    radial-gradient(circle 17px at 70% 78%, #174b31 0 94%, transparent 100%),
+    radial-gradient(circle 17px at 30% 78%, #205d3b 0 94%, transparent 100%),
+    radial-gradient(circle 17px at 17% 39%, #174b31 0 94%, transparent 100%),
+    radial-gradient(circle 10px at 50% 48%, #c6a64b 0 90%, #e6d28b 100%);
+  filter: drop-shadow(0 4px 5px rgba(20, 77, 43, 0.3));
+  animation: pointsFlowerRotate 9s linear infinite;
+}
+
+@keyframes pointsFlowerRotate {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 600px) {
+  .points-header > span {
+    gap: 10px;
+    font-size: 18px !important;
+  }
+
+  .points-header > span::before,
+  .points-header > span::after {
+    flex-basis: 42px;
+    width: 42px;
+    height: 42px;
+    background-size: 100% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .points-header > span::before,
+  .points-header > span::after {
+    animation: none;
+  }
+}

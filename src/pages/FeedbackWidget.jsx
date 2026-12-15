@@ -6,6 +6,7 @@ const FEEDBACK_TEXTS = {
   az: {
     button: 'Rəy bildir',
     brand: 'K-pop world',
+    author: 'Bu vebsayt azərbaycanlı Həsənova Leyla tərəfindən yaradılıb.',
     title: 'Rəyini bizimlə paylaş, fikirlərini eşitmək bizim üçün xoşdur.',
     rating: 'Təcrübəmizi necə qiymətləndirərdin?',
     comments: 'Şərhlərin',
@@ -26,6 +27,7 @@ const FEEDBACK_TEXTS = {
   en: {
     button: 'Feedback',
     brand: 'K-pop world',
+    author: 'This website was created by Leyla Hasanova from Azerbaijan.',
     title: 'Share your feedback with us, we are happy to hear your thoughts.',
     rating: 'How would you rate your experience?',
     comments: 'Your comments',
@@ -46,6 +48,7 @@ const FEEDBACK_TEXTS = {
   ko: {
     button: '의견 보내기',
     brand: 'K-pop world',
+    author: '이 웹사이트는 아제르바이잔 출신의 Leyla Hasanova가 제작했습니다.',
     title: '의견을 공유해 주세요, 여러분의 생각을 듣게 되어 기쁩니다.',
     rating: '이용 경험을 어떻게 평가하시나요?',
     comments: '의견',
@@ -66,6 +69,7 @@ const FEEDBACK_TEXTS = {
   es: {
     button: 'Enviar opinión',
     brand: 'K-pop world',
+    author: 'Este sitio web fue creado por Leyla Hasanova, de Azerbaiyán.',
     title: 'Comparte tu opinión con nosotros, nos alegra escuchar tus ideas.',
     rating: '¿Cómo calificarías tu experiencia?',
     comments: 'Tus comentarios',
@@ -86,6 +90,7 @@ const FEEDBACK_TEXTS = {
   ru: {
     button: 'Оставить отзыв',
     brand: 'K-pop world',
+    author: 'Этот веб-сайт создан Лейлой Гасановой из Азербайджана.',
     title: 'Поделись отзывом с нами, нам приятно услышать твоё мнение.',
     rating: 'Как бы вы оценили свой опыт?',
     comments: 'Ваш комментарий',
@@ -246,10 +251,11 @@ function FeedbackWidget({ user, language }) {
             >
               X
             </button>
+            <span className="feedback-author-text">{t.author}</span>
           </div>
 
           <div className="feedback-panel-header">
-            <span className="feedback-small-label">{t.brand}</span>
+            
             <h2>{t.title}</h2>
           </div>
 
