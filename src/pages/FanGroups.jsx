@@ -1,10 +1,10 @@
 import { useEffect, useState, useCallback } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { supabase } from '../supabaseClient'
 import './FanGroups.css'
 
 const translations = {
   en: {
-    back: '← Back',
     title: 'Fan Groups',
     subtitle: 'Find your community and connect with K-pop fans.',
     search: 'Search groups...',
@@ -33,19 +33,20 @@ const translations = {
     updated: 'Group updated successfully!',
     left: 'You left the group.',
     created: 'Group created successfully!',
+    joinedMsg: 'You joined the group!',
+    loading: 'Loading...',
     empty: 'No groups found.',
     login: 'Please log in to use Fan Groups.',
     error: 'Something went wrong.',
     owner: 'Group Owner',
-    memberList: 'Group Members',
-    close: 'Close',
-    noMembers: 'No members found.',
-    loadingMembers: 'Loading members...',
-    usernameUnavailable: 'Username not available'
+    back: 'Back',
+    clearSearch: 'Clear search',
+    defaultDesc: 'kpopfans',
+    noMembersList: 'No member list available yet.',
+    fanUser: 'Fan',
+    fillRequired: 'Please fill out these fields.'
   },
-
   az: {
-    back: '← Geri',
     title: 'Fan Qrupları',
     subtitle: 'Öz icmanı tap və K-pop fanları ilə əlaqə qur.',
     search: 'Qruplarda axtar...',
@@ -74,21 +75,22 @@ const translations = {
     updated: 'Qrup yeniləndi!',
     left: 'Qrupdan çıxdın.',
     created: 'Qrup uğurla yaradıldı!',
+    joinedMsg: 'Qrupa qoşuldunuz!',
+    loading: 'Yüklənir...',
     empty: 'Heç bir qrup tapılmadı.',
     login: 'Fan Qruplarından istifadə etmək üçün daxil ol.',
     error: 'Xəta baş verdi.',
     owner: 'Qrupun yaradıcısı',
-    memberList: 'Qrupun üzvləri',
-    close: 'Bağla',
-    noMembers: 'Heç bir üzv tapılmadı.',
-    loadingMembers: 'Üzvlər yüklənir...',
-    usernameUnavailable: 'İstifadəçi adı mövcud deyil'
+    back: 'Geri',
+    clearSearch: 'Axtarışı təmizlə',
+    defaultDesc: 'kpopfans',
+    noMembersList: 'Üzv siyahısı hələ görünmür.',
+    fanUser: 'Fan',
+    fillRequired: 'Zəhmət olmasa bu xanaları doldurun.'
   },
-
   ko: {
-    back: '← 뒤로',
     title: '팬 그룹',
-    subtitle: '케이팝 팬들과 소통하고 커뮤니티를 찾아보세요.',
+    subtitle: '커뮤니티를 찾고 K-pop 팬들과 연결하세요.',
     search: '그룹 검색...',
     create: '그룹 만들기',
     createTitle: '새 그룹 만들기',
@@ -115,19 +117,20 @@ const translations = {
     updated: '그룹이 수정되었습니다!',
     left: '그룹에서 나갔습니다.',
     created: '그룹이 생성되었습니다!',
+    joinedMsg: '그룹에 가입했습니다!',
+    loading: '불러오는 중...',
     empty: '그룹이 없습니다.',
     login: '로그인해 주세요.',
     error: '오류가 발생했습니다.',
     owner: '그룹 관리자',
-    memberList: '그룹 멤버',
-    close: '닫기',
-    noMembers: '멤버가 없습니다.',
-    loadingMembers: '멤버를 불러오는 중...',
-    usernameUnavailable: '사용자 이름을 사용할 수 없습니다.'
+    back: '뒤로',
+    clearSearch: '검색 지우기',
+    defaultDesc: 'kpopfans',
+    noMembersList: '회원 목록이 없습니다.',
+    fanUser: '팬',
+    fillRequired: '이 항목들을 입력해 주세요.'
   },
-
   es: {
-    back: '← Volver',
     title: 'Grupos de Fans',
     subtitle: 'Encuentra tu comunidad y conecta con fans del K-pop.',
     search: 'Buscar grupos...',
@@ -156,19 +159,20 @@ const translations = {
     updated: '¡Grupo actualizado!',
     left: 'Has salido del grupo.',
     created: '¡Grupo creado!',
+    joinedMsg: '¡Te has unido al grupo!',
+    loading: 'Cargando...',
     empty: 'No se encontraron grupos.',
     login: 'Inicia sesión para continuar.',
     error: 'Ha ocurrido un error.',
     owner: 'Propietario del grupo',
-    memberList: 'Miembros del grupo',
-    close: 'Cerrar',
-    noMembers: 'No se encontraron miembros.',
-    loadingMembers: 'Cargando miembros...',
-    usernameUnavailable: 'Nombre de usuario no disponible'
+    back: 'Atrás',
+    clearSearch: 'Borrar búsqueda',
+    defaultDesc: 'kpopfans',
+    noMembersList: 'Lista de miembros no disponible.',
+    fanUser: 'Fan',
+    fillRequired: 'Por favor, completa estos campos.'
   },
-
   ru: {
-    back: '← Назад',
     title: 'Фан-группы',
     subtitle: 'Найди своё сообщество и общайся с фанатами K-pop.',
     search: 'Поиск групп...',
@@ -197,23 +201,80 @@ const translations = {
     updated: 'Группа обновлена!',
     left: 'Вы покинули группу.',
     created: 'Группа создана!',
+    joinedMsg: 'Вы вступили в группу!',
+    loading: 'Загрузка...',
     empty: 'Группы не найдены.',
     login: 'Пожалуйста, войдите в аккаунт.',
     error: 'Произошла ошибка.',
     owner: 'Создатель группы',
-    memberList: 'Участники группы',
-    close: 'Закрыть',
-    noMembers: 'Участники не найдены.',
-    loadingMembers: 'Загрузка участников...',
-    usernameUnavailable: 'Имя пользователя недоступно'
+    back: 'Назад',
+    clearSearch: 'Очистить поиск',
+    defaultDesc: 'kpopfans',
+    noMembersList: 'Список участников недоступен.',
+    fanUser: 'Фанат',
+    fillRequired: 'Пожалуйста, заполните эти поля.'
   }
 }
 
+function OrnateFlowerSvg({ className = '' }) {
+  return (
+    <svg
+      viewBox="0 0 140 140"
+      className={`ornate-flower-svg ${className}`}
+      aria-hidden="true"
+    >
+      <g transform="translate(70, 70)">
+        <g transform="rotate(0)">
+          <path d="M0 -8 C14 -20, 22 -48, 0 -62 C-22 -48, -14 -20, 0 -8 Z" />
+          <line x1="0" y1="-12" x2="0" y2="-50" stroke="#e9f7ee" strokeWidth="2" strokeLinecap="round" />
+        </g>
+        <g transform="rotate(72)">
+          <path d="M0 -8 C14 -20, 22 -48, 0 -62 C-22 -48, -14 -20, 0 -8 Z" />
+          <line x1="0" y1="-12" x2="0" y2="-50" stroke="#e9f7ee" strokeWidth="2" strokeLinecap="round" />
+        </g>
+        <g transform="rotate(144)">
+          <path d="M0 -8 C14 -20, 22 -48, 0 -62 C-22 -48, -14 -20, 0 -8 Z" />
+          <line x1="0" y1="-12" x2="0" y2="-50" stroke="#e9f7ee" strokeWidth="2" strokeLinecap="round" />
+        </g>
+        <g transform="rotate(216)">
+          <path d="M0 -8 C14 -20, 22 -48, 0 -62 C-22 -48, -14 -20, 0 -8 Z" />
+          <line x1="0" y1="-12" x2="0" y2="-50" stroke="#e9f7ee" strokeWidth="2" strokeLinecap="round" />
+        </g>
+        <g transform="rotate(288)">
+          <path d="M0 -8 C14 -20, 22 -48, 0 -62 C-22 -48, -14 -20, 0 -8 Z" />
+          <line x1="0" y1="-12" x2="0" y2="-50" stroke="#e9f7ee" strokeWidth="2" strokeLinecap="round" />
+        </g>
+        <circle cx="0" cy="0" r="14" />
+        <circle cx="0" cy="0" r="6" fill="#d9f2e3" />
+      </g>
+    </svg>
+  )
+}
+
+function FanGroupsTriangleCluster() {
+  return (
+    <div className="fan-groups-triangle-flowers" aria-label="Flowers">
+      <div className="triangle-flower-top">
+        <OrnateFlowerSvg className="triangle-flower-item" />
+      </div>
+      <div className="triangle-flower-bottom-row">
+        <OrnateFlowerSvg className="triangle-flower-item" />
+        <OrnateFlowerSvg className="triangle-flower-item" />
+      </div>
+    </div>
+  )
+}
+
 function FanGroups() {
+  const navigate = useNavigate()
   const [user, setUser] = useState(null)
   const [groups, setGroups] = useState([])
   const [myGroups, setMyGroups] = useState([])
   const [memberCounts, setMemberCounts] = useState({})
+  const [groupMembersMap, setGroupMembersMap] = useState({})
+  const [openMembersGroupId, setOpenMembersGroupId] = useState(null)
+  const [loadingMembersGroupId, setLoadingMembersGroupId] = useState(null)
+
   const [language, setLanguage] = useState('en')
   const [search, setSearch] = useState('')
   const [activeTab, setActiveTab] = useState('all')
@@ -229,21 +290,48 @@ function FanGroups() {
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
 
-  const [selectedGroup, setSelectedGroup] = useState(null)
-  const [groupMembers, setGroupMembers] = useState([])
-  const [membersLoading, setMembersLoading] = useState(false)
-  const [membersError, setMembersError] = useState('')
-
   const t = translations[language] || translations.en
 
-  useEffect(() => {
-    const savedLanguage =
-      localStorage.getItem('kpop-world-language') ||
-      localStorage.getItem('kpopLanguage')
+  const showTempMessage = useCallback((text) => {
+    setError('')
+    setMessage(text)
+  }, [])
 
-    if (savedLanguage && translations[savedLanguage]) {
-      setLanguage(savedLanguage)
+  const showTempError = useCallback((text) => {
+    setMessage('')
+    setError(text)
+  }, [])
+
+  useEffect(() => {
+    if (!message) return
+    const timer = setTimeout(() => {
+      setMessage('')
+    }, 2000)
+    return () => clearTimeout(timer)
+  }, [message])
+
+  useEffect(() => {
+    if (!error) return
+    const timer = setTimeout(() => {
+      setError('')
+    }, 2000)
+    return () => clearTimeout(timer)
+  }, [error])
+
+  useEffect(() => {
+    const syncLang = () => {
+      const savedLanguage =
+        localStorage.getItem('kpop-world-language') ||
+        localStorage.getItem('kpopLanguage')
+
+      if (savedLanguage && translations[savedLanguage]) {
+        setLanguage(savedLanguage)
+      }
     }
+
+    syncLang()
+    window.addEventListener('storage', syncLang)
+    const interval = setInterval(syncLang, 300)
 
     const getUser = async () => {
       const { data, error } = await supabase.auth.getUser()
@@ -261,7 +349,11 @@ function FanGroups() {
       (_event, session) => setUser(session?.user || null)
     )
 
-    return () => listener.subscription.unsubscribe()
+    return () => {
+      window.removeEventListener('storage', syncLang)
+      clearInterval(interval)
+      listener.subscription.unsubscribe()
+    }
   }, [])
 
   const loadGroups = useCallback(async () => {
@@ -276,7 +368,7 @@ function FanGroups() {
       .order('created_at', { ascending: false })
 
     if (groupError) {
-      setError(groupError.message)
+      showTempError(groupError.message)
       setLoading(false)
       return
     }
@@ -287,7 +379,7 @@ function FanGroups() {
       .eq('user_id', user.id)
 
     if (membershipError) {
-      setError(membershipError.message)
+      showTempError(membershipError.message)
       setLoading(false)
       return
     }
@@ -297,7 +389,7 @@ function FanGroups() {
     )
 
     if (countError) {
-      setError(countError.message)
+      showTempError(countError.message)
       setLoading(false)
       return
     }
@@ -313,7 +405,7 @@ function FanGroups() {
     )
     setMemberCounts(counts)
     setLoading(false)
-  }, [user])
+  }, [user, showTempError])
 
   useEffect(() => {
     if (user) {
@@ -322,70 +414,71 @@ function FanGroups() {
       setGroups([])
       setMyGroups([])
       setMemberCounts({})
+      setGroupMembersMap({})
+      setOpenMembersGroupId(null)
       setLoading(false)
     }
   }, [user, loadGroups])
 
-  const openMembersList = async (group) => {
-    setSelectedGroup(group)
-    setGroupMembers([])
-    setMembersError('')
-    setMembersLoading(true)
-
-    const { data: membershipData, error: membershipError } = await supabase
-      .from('fan_group_members')
-      .select('user_id')
-      .eq('group_id', group.id)
-
-    if (membershipError) {
-      setMembersError(membershipError.message)
-      setMembersLoading(false)
+  const toggleMembersList = async (group) => {
+    if (openMembersGroupId === group.id) {
+      setOpenMembersGroupId(null)
       return
     }
 
-    const userIds = [
-      ...new Set((membershipData || []).map((member) => member.user_id))
-    ]
+    setOpenMembersGroupId(group.id)
 
-    if (userIds.length === 0) {
-      setGroupMembers([])
-      setMembersLoading(false)
-      return
+    if (groupMembersMap[group.id]) return
+
+    setLoadingMembersGroupId(group.id)
+
+    try {
+      const { data: memberRows, error: memberErr } = await supabase
+        .from('fan_group_members')
+        .select('user_id, role')
+        .eq('group_id', group.id)
+
+      if (memberErr) throw memberErr
+
+      const userIds = [
+        ...new Set([
+          ...(memberRows || []).map((m) => m.user_id),
+          group.created_by
+        ].filter(Boolean))
+      ]
+
+      let profileNames = {}
+      if (userIds.length > 0) {
+        const { data: profilesData } = await supabase
+          .from('profiles')
+          .select('auth_user_id, username')
+          .in('auth_user_id', userIds)
+
+        ;(profilesData || []).forEach((p) => {
+          if (p.auth_user_id) {
+            profileNames[p.auth_user_id] = p.username
+          }
+        })
+      }
+
+      const list = userIds.map((uid) => ({
+        user_id: uid,
+        username: profileNames[uid] || `${t.fanUser} ${String(uid).slice(0, 6)}`,
+        isOwner: uid === group.created_by
+      }))
+
+      setGroupMembersMap((prev) => ({
+        ...prev,
+        [group.id]: list
+      }))
+    } catch {
+      setGroupMembersMap((prev) => ({
+        ...prev,
+        [group.id]: []
+      }))
+    } finally {
+      setLoadingMembersGroupId(null)
     }
-
-    const { data: profileData, error: profileError } = await supabase
-      .from('profiles')
-      .select('username, auth_user_id')
-      .in('auth_user_id', userIds)
-
-    if (profileError) {
-      setMembersError(profileError.message)
-      setMembersLoading(false)
-      return
-    }
-
-    const profilesByUserId = new Map(
-      (profileData || []).map((profile) => [
-        profile.auth_user_id,
-        profile.username
-      ])
-    )
-
-    const usernames = userIds.map((userId) => ({
-      id: userId,
-      username:
-        profilesByUserId.get(userId) || t.usernameUnavailable
-    }))
-
-    setGroupMembers(usernames)
-    setMembersLoading(false)
-  }
-
-  const closeMembersList = () => {
-    setSelectedGroup(null)
-    setGroupMembers([])
-    setMembersError('')
-    setMembersLoading(false)
   }
 
   const resetForm = () => {
@@ -394,6 +487,7 @@ function FanGroups() {
     setGroupName('')
     setDescription('')
     setIsPrivate(false)
+    setError('')
   }
 
   const openCreateForm = () => {
@@ -416,13 +510,25 @@ function FanGroups() {
     setError('')
   }
 
+  const validateRequiredFields = () => {
+    if (!groupName.trim() || !description.trim()) {
+      showTempError(t.fillRequired)
+      return false
+    }
+    return true
+  }
+
   const createGroup = async (event) => {
     event.preventDefault()
     setMessage('')
     setError('')
 
-    if (!user || !groupName.trim()) {
-      setError(!user ? t.login : t.groupName)
+    if (!user) {
+      showTempError(t.login)
+      return
+    }
+
+    if (!validateRequiredFields()) {
       return
     }
 
@@ -438,10 +544,10 @@ function FanGroups() {
       })
 
     if (insertError) {
-      setError(insertError.message)
+      showTempError(insertError.message)
     } else {
-      setMessage(t.created)
       resetForm()
+      showTempMessage(t.created)
       setActiveTab('mine')
       await loadGroups()
     }
@@ -454,8 +560,12 @@ function FanGroups() {
     setMessage('')
     setError('')
 
-    if (!user || !editingGroup || !groupName.trim()) {
-      setError(t.error)
+    if (!user || !editingGroup) {
+      showTempError(t.error)
+      return
+    }
+
+    if (!validateRequiredFields()) {
       return
     }
 
@@ -472,10 +582,10 @@ function FanGroups() {
       .eq('created_by', user.id)
 
     if (updateError) {
-      setError(updateError.message)
+      showTempError(updateError.message)
     } else {
-      setMessage(t.updated)
       resetForm()
+      showTempMessage(t.updated)
       await loadGroups()
     }
 
@@ -487,7 +597,7 @@ function FanGroups() {
     setError('')
 
     if (!user) {
-      setError(t.login)
+      showTempError(t.login)
       return
     }
 
@@ -502,11 +612,16 @@ function FanGroups() {
       })
 
     if (joinError) {
-      setError(joinError.message)
+      showTempError(joinError.message)
       return
     }
 
-    setMessage('You joined the group!')
+    setGroupMembersMap((prev) => {
+      const next = { ...prev }
+      delete next[groupId]
+      return next
+    })
+    showTempMessage(t.joinedMsg)
     await loadGroups()
   }
 
@@ -528,11 +643,16 @@ function FanGroups() {
       .eq('role', 'member')
 
     if (leaveError) {
-      setError(leaveError.message)
+      showTempError(leaveError.message)
       return
     }
 
-    setMessage(t.left)
+    setGroupMembersMap((prev) => {
+      const next = { ...prev }
+      delete next[group.id]
+      return next
+    })
+    showTempMessage(t.left)
     await loadGroups()
   }
 
@@ -552,11 +672,11 @@ function FanGroups() {
       .eq('created_by', user.id)
 
     if (deleteError) {
-      setError(deleteError.message)
+      showTempError(deleteError.message)
       return
     }
 
-    setMessage(t.deleted)
+    showTempMessage(t.deleted)
     await loadGroups()
   }
 
@@ -574,284 +694,241 @@ function FanGroups() {
     return matchesSearch && (activeTab === 'all' || isMine)
   })
 
-  if (!user) {
-    return (
-      <div className="fan-groups-page">
-        <button
-          type="button"
-          className="fan-groups-back"
-          onClick={() => window.history.back()}
-          style={{
-            color: '#214b39',
-            background: 'transparent',
-            fontSize: '20px',
-            fontWeight: 600,
-            padding: '0',
-            cursor: 'pointer'
-          }}
-        >
-          {t.back}
-        </button>
-
-        <div className="fan-groups-header">
-          <h1>{t.title}</h1>
-          <p>{t.login}</p>
-        </div>
-      </div>
-    )
-  }
-
   return (
     <main className="fan-groups-page">
-      <button
-        type="button"
-        className="fan-groups-back"
-        onClick={() => window.history.back()}
-        style={{
-          color: '#214b39',
-          background: 'transparent',
-          fontSize: '20px',
-          fontWeight: 600,
-          padding: '0',
-          cursor: 'pointer'
-        }}
-      >
-        {t.back}
-      </button>
+      <div className="fan-groups-top-nav">
+        <button
+          type="button"
+          className="fan-back-rect-btn"
+          onClick={() => navigate(-1)}
+        >
+          <span className="fan-back-arrow">←</span>
+          <span>{t.back}</span>
+        </button>
+
+        <FanGroupsTriangleCluster />
+      </div>
 
       <header className="fan-groups-header">
         <h1>{t.title}</h1>
         <p>{t.subtitle}</p>
       </header>
 
-      <div className="fan-groups-toolbar">
-        <input
-          type="search"
-          placeholder={t.search}
-          value={search}
-          onChange={(event) => setSearch(event.target.value)}
-        />
+      {!user ? (
+        <p className="fan-groups-empty">{t.login}</p>
+      ) : (
+        <>
+          <div className="fan-groups-toolbar">
+            <div className="fan-search-wrapper">
+              <input
+                type="search"
+                className="fan-search-input"
+                placeholder={t.search}
+                value={search}
+                onChange={(event) => setSearch(event.target.value)}
+              />
+              {search && (
+                <button
+                  type="button"
+                  className="fan-search-clear-btn"
+                  aria-label={t.clearSearch}
+                  title={t.clearSearch}
+                  onClick={() => setSearch('')}
+                >
+                  ×
+                </button>
+              )}
+            </div>
 
-        <button onClick={openCreateForm}>
-          {t.create}
-        </button>
-      </div>
-
-      {showForm && (
-        <form
-          className="fan-group-form"
-          onSubmit={editingGroup ? updateGroup : createGroup}
-        >
-          <h2>{editingGroup ? t.editTitle : t.createTitle}</h2>
-
-          <input
-            type="text"
-            placeholder={t.groupName}
-            value={groupName}
-            onChange={(event) => setGroupName(event.target.value)}
-            required
-          />
-
-          <textarea
-            placeholder={t.description}
-            value={description}
-            onChange={(event) => setDescription(event.target.value)}
-            rows="4"
-          />
-
-          <label className="fan-group-private">
-            <input
-              type="checkbox"
-              checked={isPrivate}
-              onChange={(event) => setIsPrivate(event.target.checked)}
-            />
-            {t.private}
-          </label>
-
-          <div className="fan-group-form-actions">
-            <button type="submit" disabled={saving}>
-              {saving
-                ? '...'
-                : editingGroup
-                  ? t.update
-                  : t.save}
-            </button>
-
-            <button
-              type="button"
-              className="fan-group-cancel"
-              onClick={resetForm}
-            >
-              {t.cancel}
+            <button className="fan-create-main-btn" onClick={openCreateForm}>
+              {t.create}
             </button>
           </div>
-        </form>
-      )}
 
-      {message && <div className="fan-group-message">{message}</div>}
-      {error && <div className="fan-group-error">{error}</div>}
+          {showForm && (
+            <form
+              className="fan-group-form"
+              onSubmit={editingGroup ? updateGroup : createGroup}
+              noValidate
+            >
+              <h2>{editingGroup ? t.editTitle : t.createTitle}</h2>
 
-      <div className="fan-groups-tabs">
-        <button
-          className={activeTab === 'all' ? 'active' : ''}
-          onClick={() => setActiveTab('all')}
-        >
-          {t.all}
-        </button>
+              <input
+                type="text"
+                placeholder={t.groupName}
+                value={groupName}
+                onChange={(event) => {
+                  setGroupName(event.target.value)
+                  if (error) setError('')
+                }}
+              />
 
-        <button
-          className={activeTab === 'mine' ? 'active' : ''}
-          onClick={() => setActiveTab('mine')}
-        >
-          {t.mine}
-        </button>
-      </div>
+              <textarea
+                placeholder={t.description}
+                value={description}
+                onChange={(event) => {
+                  setDescription(event.target.value)
+                  if (error) setError('')
+                }}
+                rows="4"
+              />
 
-      {loading ? (
-        <p className="fan-groups-empty">Loading...</p>
-      ) : filteredGroups.length === 0 ? (
-        <p className="fan-groups-empty">{t.empty}</p>
-      ) : (
-        <div className="fan-groups-grid">
-          {filteredGroups.map((group) => {
-            const isOwner = group.created_by === user.id
-            const joined = myGroups.includes(group.id) || isOwner
+              <label className="fan-group-private">
+                <input
+                  type="checkbox"
+                  checked={isPrivate}
+                  onChange={(event) => setIsPrivate(event.target.checked)}
+                />
+                {t.private}
+              </label>
 
-            return (
-              <article className="fan-group-card" key={group.id}>
-                <div className="fan-group-card-top">
-                  <div className="fan-group-icon">💚</div>
-
-                  <span className="fan-group-visibility">
-                    {group.is_private ? t.privateLabel : t.public}
-                  </span>
-                </div>
-
-                <h2>{group.name}</h2>
-
-                <p className="fan-group-description">
-                  {group.description || ''}
-                </p>
+              <div className="fan-group-form-actions">
+                <button type="submit" disabled={saving}>
+                  {saving
+                    ? '...'
+                    : editingGroup
+                      ? t.update
+                      : t.save}
+                </button>
 
                 <button
                   type="button"
-                  className="fan-group-member-count"
-                  onClick={() => openMembersList(group)}
-                  aria-label={`${memberCounts[group.id] ?? 0} ${t.members}`}
+                  className="fan-group-cancel"
+                  onClick={resetForm}
                 >
-                  {memberCounts[group.id] ?? 0} {t.members}
+                  {t.cancel}
                 </button>
+              </div>
+            </form>
+          )}
 
-                {isOwner && (
-                  <p className="fan-group-owner">
-                    {t.owner}
-                  </p>
-                )}
+          {message && <div className="fan-group-message">{message}</div>}
+          {error && <div className="fan-group-error">{error}</div>}
 
-                <div className="fan-group-card-actions">
-                  {isOwner ? (
-                    <>
-                      <button
-                        className="fan-group-edit"
-                        onClick={() => openEditForm(group)}
-                      >
-                        {t.edit}
-                      </button>
-
-                      <button
-                        className="fan-group-delete"
-                        onClick={() => deleteGroup(group)}
-                      >
-                        {t.delete}
-                      </button>
-                    </>
-                  ) : joined ? (
-                    <>
-                      <button disabled>
-                        {t.joined}
-                      </button>
-
-                      <button
-                        className="fan-group-leave"
-                        onClick={() => leaveGroup(group)}
-                      >
-                        {t.leave}
-                      </button>
-                    </>
-                  ) : (
-                    <button
-                      onClick={() => joinGroup(group.id)}
-                      disabled={group.is_private}
-                    >
-                      {group.is_private ? t.privateLabel : t.join}
-                    </button>
-                  )}
-                </div>
-              </article>
-            )
-          })}
-        </div>
-      )}
-
-      {selectedGroup && (
-        <div
-          className="fan-group-members-overlay"
-          onClick={closeMembersList}
-        >
-          <section
-            className="fan-group-members-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="fan-group-members-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="fan-group-members-header">
-              <h2 id="fan-group-members-title">{t.memberList}</h2>
-
-              <button
-                type="button"
-                className="fan-group-members-close"
-                onClick={closeMembersList}
-                aria-label={t.close}
-              >
-                ×
-              </button>
-            </div>
-
-            <h3>{selectedGroup.name}</h3>
-
-            {membersLoading ? (
-              <p className="fan-group-members-status">
-                {t.loadingMembers}
-              </p>
-            ) : membersError ? (
-              <p className="fan-group-members-error">
-                {membersError}
-              </p>
-            ) : groupMembers.length === 0 ? (
-              <p className="fan-group-members-status">
-                {t.noMembers}
-              </p>
-            ) : (
-              <ul className="fan-group-members-list">
-                {groupMembers.map((member) => (
-                  <li key={member.id}>
-                    <span className="fan-group-member-avatar">♡</span>
-                    <span>{member.username}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
+          <div className="fan-groups-tabs">
+            <button
+              className={activeTab === 'all' ? 'active' : ''}
+              onClick={() => setActiveTab('all')}
+            >
+              {t.all}
+            </button>
 
             <button
-              type="button"
-              className="fan-group-members-close-button"
-              onClick={closeMembersList}
+              className={activeTab === 'mine' ? 'active' : ''}
+              onClick={() => setActiveTab('mine')}
             >
-              {t.close}
+              {t.mine}
             </button>
-          </section>
-        </div>
+          </div>
+
+          {loading ? (
+            <p className="fan-groups-empty">{t.loading}</p>
+          ) : filteredGroups.length === 0 ? (
+            <p className="fan-groups-empty">{t.empty}</p>
+          ) : (
+            <div className="fan-groups-grid">
+              {filteredGroups.map((group) => {
+                const isOwner = group.created_by === user.id
+                const joined = myGroups.includes(group.id) || isOwner
+                const membersOpen = openMembersGroupId === group.id
+                const membersList = groupMembersMap[group.id] || []
+
+                return (
+                  <article className="fan-group-card" key={group.id}>
+                    <div className="fan-group-card-top">
+                      <div className="fan-group-icon">💚</div>
+
+                      <span className="fan-group-visibility">
+                        {group.is_private ? t.privateLabel : t.public}
+                      </span>
+                    </div>
+
+                    <h2>{group.name}</h2>
+
+                    <p className="fan-group-description">
+                      {group.description || t.defaultDesc}
+                    </p>
+
+                    <button
+                      type="button"
+                      className="fan-group-member-count-btn"
+                      onClick={() => toggleMembersList(group)}
+                    >
+                      {memberCounts[group.id] ?? 0} {t.members}
+                    </button>
+
+                    {membersOpen && (
+                      <div className="fan-group-members-popover">
+                        {loadingMembersGroupId === group.id ? (
+                          <p className="fan-group-members-status">{t.loading}</p>
+                        ) : membersList.length === 0 ? (
+                          <p className="fan-group-members-status">{t.noMembersList}</p>
+                        ) : (
+                          <ul className="fan-group-members-list">
+                            {membersList.map((m) => (
+                              <li key={m.user_id}>
+                                <span>@{m.username}</span>
+                                {m.isOwner && (
+                                  <span className="fan-member-owner-tag">{t.owner}</span>
+                                )}
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </div>
+                    )}
+
+                    {isOwner && (
+                      <p className="fan-group-owner">
+                        {t.owner}
+                      </p>
+                    )}
+
+                    <div className="fan-group-card-actions">
+                      {isOwner ? (
+                        <>
+                          <button
+                            className="fan-group-edit"
+                            onClick={() => openEditForm(group)}
+                          >
+                            {t.edit}
+                          </button>
+
+                          <button
+                            className="fan-group-delete"
+                            onClick={() => deleteGroup(group)}
+                          >
+                            {t.delete}
+                          </button>
+                        </>
+                      ) : joined ? (
+                        <>
+                          <button disabled>
+                            {t.joined}
+                          </button>
+
+                          <button
+                            className="fan-group-leave"
+                            onClick={() => leaveGroup(group)}
+                          >
+                            {t.leave}
+                          </button>
+                        </>
+                      ) : (
+                        <button
+                          onClick={() => joinGroup(group.id)}
+                          disabled={group.is_private}
+                        >
+                          {group.is_private ? t.privateLabel : t.join}
+                        </button>
+                      )}
+                    </div>
+                  </article>
+                )
+              })}
+            </div>
+          )}
+        </>
       )}
     </main>
   )

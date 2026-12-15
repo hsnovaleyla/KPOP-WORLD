@@ -1,24 +1,28 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useNavigate } from 'react-router-dom'
 import { supabase } from '../supabaseClient'
 import './FanPosts.css'
 
 const translations = {
   az: {
-    pageBack: '← Geri',
-    title: 'Paylaşımlarını et',
-    subtitle: 'Fan icmanla fikirlərini, şəkillərini və K-pop maraqlarını bölüş.',
+    back: 'Geri',
+    communityBadge: 'KPOP DÜNYASI İCMASI',
+    title: 'PAYLAŞIMLARINI ET',
+    subtitle: 'Fan icmanı, fikirlərini, şəkillərini və K-pop mahnılarını dünya ilə bölüş.',
+    searchGroupPlaceholder: 'Qrup adını yaz (məsələn: BTS, BLACKPINK, STRAYKIDS)...',
+    clearGroupSearch: 'Axtarışı təmizlə',
+    allPosts: 'Bütün paylaşımlar',
+    myPosts: 'Mənim paylaşımlarım',
+    groupNameFilterPlaceholder: 'Qrupun adını yaz və axtar...',
+    clearSelectedGroups: 'Təmizlə',
     create: 'Yeni paylaşım',
+    searchInFormPlaceholder: 'Qrup axtar...',
     chooseGroup: 'Fan qrupunu seç',
     content: 'Nə paylaşmaq istəyirsən?',
     image: 'Şəkil əlavə et',
     publish: 'Paylaş',
     update: 'Yadda saxla',
     cancel: 'Ləğv et',
-    all: 'Bütün paylaşımlar',
-    mine: 'Mənim paylaşımlarım',
-    searchGroup: 'Qrupun adını axtar...',
-    noSearchResults: 'Bu qrup adına uyğun paylaşım tapılmadı.',
-    myPostsEmpty: 'Hələ heç bir paylaşım etməmisən.',
     likes: 'Bəyənmə',
     comments: 'Şərhlər',
     writeComment: 'Şərh yaz...',
@@ -31,10 +35,13 @@ const translations = {
     login: 'Paylaşımları görmək üçün hesabına daxil ol.',
     loading: 'Yüklənir...',
     error: 'Xəta baş verdi.',
-    success: 'Paylaşım uğurla yaradıldı!',
+    success: 'Paylaşım uğurla paylaşıldı!',
     updated: 'Paylaşım yeniləndi!',
     deleted: 'Paylaşım silindi!',
     imageError: 'Şəkil yüklənmədi. Yenidən yoxla.',
+    sizeError: 'Şəkil 5 MB-dan kiçik olmalıdır.',
+    currentImage: 'Cari şəkil',
+    defaultFan: 'K-pop Fan',
     groupRequired: 'Zəhmət olmasa fan qrupu seç.',
     contentRequired: 'Mətn və ya şəkil əlavə et.',
     removeImage: 'Şəkli sil',
@@ -43,23 +50,25 @@ const translations = {
     deleteComment: 'Şərhi sil',
     commentError: 'Şərh boş ola bilməz.'
   },
-
   en: {
-    pageBack: '← Back',
-    title: 'Share Your Posts',
-    subtitle: 'Share your thoughts, photos and K-pop interests with your fan community.',
+    back: 'Back',
+    communityBadge: 'KPOP WORLD COMMUNITY',
+    title: 'SHARE YOUR POSTS',
+    subtitle: 'Share your fan community, thoughts, photos and K-pop songs with the world.',
+    searchGroupPlaceholder: 'Type group name (e.g. BTS, BLACKPINK, STRAYKIDS)...',
+    clearGroupSearch: 'Clear search',
+    allPosts: 'All Posts',
+    myPosts: 'My Posts',
+    groupNameFilterPlaceholder: 'Type group name and search...',
+    clearSelectedGroups: 'Clear',
     create: 'Create Post',
+    searchInFormPlaceholder: 'Search group...',
     chooseGroup: 'Choose a fan group',
     content: 'What would you like to share?',
     image: 'Add Image',
     publish: 'Publish',
     update: 'Save Changes',
     cancel: 'Cancel',
-    all: 'All Posts',
-    mine: 'My Posts',
-    searchGroup: 'Search by group name...',
-    noSearchResults: 'No posts found for this group name.',
-    myPostsEmpty: 'You have not published any posts yet.',
     likes: 'Likes',
     comments: 'Comments',
     writeComment: 'Write a comment...',
@@ -76,6 +85,9 @@ const translations = {
     updated: 'Post updated!',
     deleted: 'Post deleted!',
     imageError: 'Image upload failed. Please try again.',
+    sizeError: 'Image must be smaller than 5 MB.',
+    currentImage: 'Current image',
+    defaultFan: 'K-pop Fan',
     groupRequired: 'Please choose a fan group.',
     contentRequired: 'Please add text or an image.',
     removeImage: 'Remove image',
@@ -84,105 +96,25 @@ const translations = {
     deleteComment: 'Delete comment',
     commentError: 'Comment cannot be empty.'
   },
-
-  ru: {
-    pageBack: '← Назад',
-    title: 'Поделись публикацией',
-    subtitle: 'Делись мыслями и фотографиями со своим фан-сообществом.',
-    create: 'Создать публикацию',
-    chooseGroup: 'Выбери фан-группу',
-    content: 'Чем хочешь поделиться?',
-    image: 'Добавить фото',
-    publish: 'Опубликовать',
-    update: 'Сохранить',
-    cancel: 'Отмена',
-    all: 'Все публикации',
-    mine: 'Мои публикации',
-    searchGroup: 'Поиск по названию группы...',
-    noSearchResults: 'Публикации для этой группы не найдены.',
-    myPostsEmpty: 'Ты ещё не опубликовал(а) ни одной записи.',
-    likes: 'Нравится',
-    comments: 'Комментарии',
-    writeComment: 'Написать комментарий...',
-    send: 'Отправить',
-    edit: 'Изменить',
-    delete: 'Удалить',
-    confirmDelete: 'Удалить эту публикацию?',
-    empty: 'Публикаций пока нет.',
-    noGroups: 'Сначала вступи в фан-группу.',
-    login: 'Войди в аккаунт.',
-    loading: 'Загрузка...',
-    error: 'Произошла ошибка.',
-    success: 'Публикация создана!',
-    updated: 'Публикация обновлена!',
-    deleted: 'Публикация удалена!',
-    imageError: 'Не удалось загрузить изображение.',
-    groupRequired: 'Выбери группу.',
-    contentRequired: 'Добавь текст или изображение.',
-    removeImage: 'Удалить фото',
-    noComments: 'Комментариев пока нет.',
-    group: 'Группа',
-    deleteComment: 'Удалить комментарий',
-    commentError: 'Комментарий не может быть пустым.'
-  },
-
-  es: {
-    pageBack: '← Volver',
-    title: 'Comparte tus publicaciones',
-    subtitle: 'Comparte tus ideas y fotos con tu comunidad de fans.',
-    create: 'Crear publicación',
-    chooseGroup: 'Elige un grupo de fans',
-    content: '¿Qué quieres compartir?',
-    image: 'Añadir imagen',
-    publish: 'Publicar',
-    update: 'Guardar cambios',
-    cancel: 'Cancelar',
-    all: 'Todas las publicaciones',
-    mine: 'Mis publicaciones',
-    searchGroup: 'Buscar por nombre del grupo...',
-    noSearchResults: 'No se encontraron publicaciones de este grupo.',
-    myPostsEmpty: 'Todavía no has publicado nada.',
-    likes: 'Me gusta',
-    comments: 'Comentarios',
-    writeComment: 'Escribe un comentario...',
-    send: 'Enviar',
-    edit: 'Editar',
-    delete: 'Eliminar',
-    confirmDelete: '¿Quieres eliminar esta publicación?',
-    empty: 'Todavía no hay publicaciones.',
-    noGroups: 'Únete a un grupo antes de publicar.',
-    login: 'Inicia sesión para ver las publicaciones.',
-    loading: 'Cargando...',
-    error: 'Ha ocurrido un error.',
-    success: '¡Publicación creada!',
-    updated: '¡Publicación actualizada!',
-    deleted: '¡Publicación eliminada!',
-    imageError: 'No se pudo subir la imagen.',
-    groupRequired: 'Elige un grupo.',
-    contentRequired: 'Añade texto o una imagen.',
-    removeImage: 'Eliminar imagen',
-    noComments: 'Todavía no hay comentarios.',
-    group: 'Grupo',
-    deleteComment: 'Eliminar comentario',
-    commentError: 'El comentario no puede estar vacío.'
-  },
-
   ko: {
-    pageBack: '← 뒤로',
+    back: '뒤로',
+    communityBadge: 'KPOP 월드 커뮤니티',
     title: '게시물 공유',
-    subtitle: '팬 커뮤니티와 생각과 사진을 공유하세요.',
+    subtitle: '팬 커뮤니티, 생각, 사진과 K-pop 노래를 세계와 공유하세요.',
+    searchGroupPlaceholder: '그룹 이름 입력 (예: BTS, BLACKPINK, STRAYKIDS)...',
+    clearGroupSearch: '검색 지우기',
+    allPosts: '모든 게시물',
+    myPosts: '내 게시물',
+    groupNameFilterPlaceholder: '그룹 이름을 입력하고 검색...',
+    clearSelectedGroups: '지우기',
     create: '게시물 작성',
+    searchInFormPlaceholder: '그룹 검색...',
     chooseGroup: '팬 그룹 선택',
     content: '무엇을 공유하고 싶으세요?',
     image: '사진 추가',
     publish: '게시',
     update: '저장',
     cancel: '취소',
-    all: '모든 게시물',
-    mine: '내 게시물',
-    searchGroup: '그룹 이름으로 검색...',
-    noSearchResults: '해당 그룹의 게시물을 찾을 수 없습니다.',
-    myPostsEmpty: '아직 작성한 게시물이 없습니다.',
     likes: '좋아요',
     comments: '댓글',
     writeComment: '댓글 작성...',
@@ -199,6 +131,9 @@ const translations = {
     updated: '게시물이 수정되었습니다!',
     deleted: '게시물이 삭제되었습니다!',
     imageError: '사진 업로드에 실패했습니다.',
+    sizeError: '이미지는 5 MB 미만이어야 합니다.',
+    currentImage: '현재 이미지',
+    defaultFan: 'K-pop 팬',
     groupRequired: '팬 그룹을 선택하세요.',
     contentRequired: '텍스트나 사진을 추가하세요.',
     removeImage: '사진 삭제',
@@ -206,21 +141,170 @@ const translations = {
     group: '그룹',
     deleteComment: '댓글 삭제',
     commentError: '댓글을 입력하세요.'
+  },
+  es: {
+    back: 'Atrás',
+    communityBadge: 'COMUNIDAD KPOP WORLD',
+    title: 'COMPARTE TUS PUBLICACIONES',
+    subtitle: 'Comparte tu comunidad fan, ideas, fotos y canciones de K-pop con el mundo.',
+    searchGroupPlaceholder: 'Escribe el nombre del grupo (ej. BTS, BLACKPINK)...',
+    clearGroupSearch: 'Borrar búsqueda',
+    allPosts: 'Todas las publicaciones',
+    myPosts: 'Mis publicaciones',
+    groupNameFilterPlaceholder: 'Escribe el nombre del grupo y busca...',
+    clearSelectedGroups: 'Limpiar',
+    create: 'Crear publicación',
+    searchInFormPlaceholder: 'Buscar grupo...',
+    chooseGroup: 'Elige un grupo de fans',
+    content: '¿Qué quieres compartir?',
+    image: 'Añadir imagen',
+    publish: 'Publicar',
+    update: 'Guardar cambios',
+    cancel: 'Cancelar',
+    likes: 'Me gusta',
+    comments: 'Comentarios',
+    writeComment: 'Escribe un comentario...',
+    send: 'Enviar',
+    edit: 'Editar',
+    delete: 'Eliminar',
+    confirmDelete: '¿Quieres eliminar esta publicación?',
+    empty: 'Todavía no hay publicaciones.',
+    noGroups: 'Únete a un grupo antes de publicar.',
+    login: 'Inicia sesión para ver las publicaciones.',
+    loading: 'Cargando...',
+    error: 'Ha ocurrido un error.',
+    success: '¡Publicación creada!',
+    updated: '¡Publicación actualizada!',
+    deleted: '¡Publicación eliminada!',
+    imageError: 'No se pudo subir la imagen.',
+    sizeError: 'La imagen debe pesar menos de 5 MB.',
+    currentImage: 'Imagen actual',
+    defaultFan: 'Fan de K-pop',
+    groupRequired: 'Elige un grupo.',
+    contentRequired: 'Añade texto o una imagen.',
+    removeImage: 'Eliminar imagen',
+    noComments: 'Todavía no hay comentarios.',
+    group: 'Grupo',
+    deleteComment: 'Eliminar comentario',
+    commentError: 'El comentario no puede estar vacío.'
+  },
+  ru: {
+    back: 'Назад',
+    communityBadge: 'СООБЩЕСТВО KPOP WORLD',
+    title: 'ДЕЛИСЬ ПУБЛИКАЦИЯМИ',
+    subtitle: 'Делись фан-сообществом, мыслями, фото и песнями K-pop со всем миром.',
+    searchGroupPlaceholder: 'Введите название группы (например: BTS, BLACKPINK)...',
+    clearGroupSearch: 'Очистить поиск',
+    allPosts: 'Все публикации',
+    myPosts: 'Мои публикации',
+    groupNameFilterPlaceholder: 'Введите название группы и найдите...',
+    clearSelectedGroups: 'Очистить',
+    create: 'Создать публикацию',
+    searchInFormPlaceholder: 'Поиск группы...',
+    chooseGroup: 'Выбери фан-группу',
+    content: 'Чем хочешь поделиться?',
+    image: 'Добавить фото',
+    publish: 'Опубликовать',
+    update: 'Сохранить',
+    cancel: 'Отмена',
+    likes: 'Нравится',
+    comments: 'Комментарии',
+    writeComment: 'Написать комментарий...',
+    send: 'Отправить',
+    edit: 'Изменить',
+    delete: 'Удалить',
+    confirmDelete: 'Удалить эту публикацию?',
+    empty: 'Публикаций пока нет.',
+    noGroups: 'Сначала вступи в фан-группу.',
+    login: 'Войди в аккаунт.',
+    loading: 'Загрузка...',
+    error: 'Произошла ошибка.',
+    success: 'Публикация создана!',
+    updated: 'Публикация обновлена!',
+    deleted: 'Публикация удалена!',
+    imageError: 'Не удалось загрузить изображение.',
+    sizeError: 'Размер изображения должен быть меньше 5 МБ.',
+    currentImage: 'Текущее изображение',
+    defaultFan: 'K-pop фанат',
+    groupRequired: 'Выбери фан-группу.',
+    contentRequired: 'Добавь текст или изображение.',
+    removeImage: 'Удалить фото',
+    noComments: 'Комментариев пока нет.',
+    group: 'Группа',
+    deleteComment: 'Удалить комментарий',
+    commentError: 'Комментарий не может быть пустым.'
   }
 }
 
+function ColumnOrnateFlower({ variantClass = '' }) {
+  const [manualSpinDeg, setManualSpinDeg] = useState(0)
+
+  const handleInteractSpin = () => {
+    setManualSpinDeg((prev) => prev + 72)
+  }
+
+  return (
+    <div
+      className={`posts-flower-column-item ${variantClass}`}
+      onMouseEnter={handleInteractSpin}
+      onClick={handleInteractSpin}
+      title="Fırlat"
+    >
+      <div
+        className="posts-flower-manual-rotator"
+        style={{ transform: `rotate(${manualSpinDeg}deg)` }}
+      >
+        <svg
+          viewBox="0 0 140 140"
+          className="posts-five-petal-svg"
+          aria-hidden="true"
+        >
+          <g transform="translate(70, 70)">
+            <g transform="rotate(0)">
+              <path d="M0 -8 C14 -20, 22 -48, 0 -62 C-22 -48, -14 -20, 0 -8 Z" />
+              <line x1="0" y1="-12" x2="0" y2="-50" stroke="#e9f7ee" strokeWidth="2" strokeLinecap="round" />
+            </g>
+            <g transform="rotate(72)">
+              <path d="M0 -8 C14 -20, 22 -48, 0 -62 C-22 -48, -14 -20, 0 -8 Z" />
+              <line x1="0" y1="-12" x2="0" y2="-50" stroke="#e9f7ee" strokeWidth="2" strokeLinecap="round" />
+            </g>
+            <g transform="rotate(144)">
+              <path d="M0 -8 C14 -20, 22 -48, 0 -62 C-22 -48, -14 -20, 0 -8 Z" />
+              <line x1="0" y1="-12" x2="0" y2="-50" stroke="#e9f7ee" strokeWidth="2" strokeLinecap="round" />
+            </g>
+            <g transform="rotate(216)">
+              <path d="M0 -8 C14 -20, 22 -48, 0 -62 C-22 -48, -14 -20, 0 -8 Z" />
+              <line x1="0" y1="-12" x2="0" y2="-50" stroke="#e9f7ee" strokeWidth="2" strokeLinecap="round" />
+            </g>
+            <g transform="rotate(288)">
+              <path d="M0 -8 C14 -20, 22 -48, 0 -62 C-22 -48, -14 -20, 0 -8 Z" />
+              <line x1="0" y1="-12" x2="0" y2="-50" stroke="#e9f7ee" strokeWidth="2" strokeLinecap="round" />
+            </g>
+            <circle cx="0" cy="0" r="14" />
+            <circle cx="0" cy="0" r="6" fill="#d9f2e3" />
+          </g>
+        </svg>
+      </div>
+    </div>
+  )
+}
+
 function FanPosts() {
+  const navigate = useNavigate()
   const [user, setUser] = useState(null)
   const [groups, setGroups] = useState([])
   const [posts, setPosts] = useState([])
   const [likes, setLikes] = useState([])
   const [comments, setComments] = useState([])
   const [authorNames, setAuthorNames] = useState({})
-  const [language, setLanguage] = useState('en')
+  const [language, setLanguage] = useState('az')
 
-  const [selectedGroup, setSelectedGroup] = useState('')
-  const [activeTab, setActiveTab] = useState('all')
-  const [groupSearch, setGroupSearch] = useState('')
+  const [groupSearchQuery, setGroupSearchQuery] = useState('')
+  const [postScope, setPostScope] = useState('all')
+  const [customGroupInput, setCustomGroupInput] = useState('')
+
+  const [formGroupSearch, setFormGroupSearch] = useState('')
+  const [formGroupId, setFormGroupId] = useState('')
 
   const [showForm, setShowForm] = useState(false)
   const [editingPost, setEditingPost] = useState(null)
@@ -237,16 +321,48 @@ function FanPosts() {
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
 
-  const t = translations[language] || translations.en
+  const t = translations[language] || translations.az
+
+  const showTempMessage = useCallback((text) => {
+    setError('')
+    setMessage(text)
+  }, [])
+
+  const showTempError = useCallback((text) => {
+    setMessage('')
+    setError(text)
+  }, [])
 
   useEffect(() => {
-    const savedLanguage =
-      localStorage.getItem('kpop-world-language') ||
-      localStorage.getItem('kpopLanguage')
+    if (!message) return
+    const timer = setTimeout(() => {
+      setMessage('')
+    }, 2000)
+    return () => clearTimeout(timer)
+  }, [message])
 
-    if (savedLanguage && translations[savedLanguage]) {
-      setLanguage(savedLanguage)
+  useEffect(() => {
+    if (!error) return
+    const timer = setTimeout(() => {
+      setError('')
+    }, 2000)
+    return () => clearTimeout(timer)
+  }, [error])
+
+  useEffect(() => {
+    const syncLang = () => {
+      const savedLanguage =
+        localStorage.getItem('kpop-world-language') ||
+        localStorage.getItem('kpopLanguage')
+
+      if (savedLanguage && translations[savedLanguage]) {
+        setLanguage(savedLanguage)
+      }
     }
+
+    syncLang()
+    window.addEventListener('storage', syncLang)
+    const interval = setInterval(syncLang, 300)
 
     supabase.auth.getUser().then(({ data }) => {
       setUser(data?.user || null)
@@ -256,16 +372,22 @@ function FanPosts() {
       (_event, session) => setUser(session?.user || null)
     )
 
-    return () => listener.subscription.unsubscribe()
+    return () => {
+      window.removeEventListener('storage', syncLang)
+      clearInterval(interval)
+      listener.subscription.unsubscribe()
+    }
   }, [])
 
-  const loadData = useCallback(async () => {
+  const loadData = useCallback(async (silent = false) => {
     if (!user) {
       setLoading(false)
       return
     }
 
-    setLoading(true)
+    if (!silent) {
+      setLoading(true)
+    }
     setError('')
 
     try {
@@ -351,7 +473,7 @@ function FanPosts() {
           names[profile.auth_user_id] = profile.username
         })
 
-        setAuthorNames(names)
+        setAuthorNames((prev) => ({ ...prev, ...names }))
       } else {
         setAuthorNames({})
       }
@@ -375,11 +497,13 @@ function FanPosts() {
       setLikes(likeResult.data || [])
       setComments(commentResult.data || [])
     } catch (loadError) {
-      setError(loadError.message || t.error)
+      showTempError(loadError.message || t.error)
     } finally {
-      setLoading(false)
+      if (!silent) {
+        setLoading(false)
+      }
     }
-  }, [user, t.error])
+  }, [user, t.error, showTempError])
 
   useEffect(() => {
     if (user) {
@@ -394,6 +518,12 @@ function FanPosts() {
     }
   }, [user, loadData])
 
+  const filteredGroupsInForm = useMemo(() => {
+    const q = formGroupSearch.trim().toLowerCase()
+    if (!q) return groups
+    return groups.filter((g) => (g.name || '').toLowerCase().includes(q))
+  }, [groups, formGroupSearch])
+
   const resetForm = () => {
     setShowForm(false)
     setEditingPost(null)
@@ -401,7 +531,8 @@ function FanPosts() {
     setSelectedImage(null)
     setExistingImage(null)
     setRemoveExistingImage(false)
-    setSelectedGroup('')
+    setFormGroupSearch('')
+    setError('')
   }
 
   const openCreateForm = () => {
@@ -410,7 +541,8 @@ function FanPosts() {
     setSelectedImage(null)
     setExistingImage(null)
     setRemoveExistingImage(false)
-    setSelectedGroup('')
+    setFormGroupSearch('')
+    setFormGroupId('')
     setShowForm(true)
     setMessage('')
     setError('')
@@ -422,7 +554,8 @@ function FanPosts() {
     setExistingImage(post.image_url || null)
     setSelectedImage(null)
     setRemoveExistingImage(false)
-    setSelectedGroup(post.group_id)
+    setFormGroupSearch('')
+    setFormGroupId(post.group_id)
     setShowForm(true)
     setMessage('')
     setError('')
@@ -433,12 +566,12 @@ function FanPosts() {
     if (!file) return
 
     if (!file.type.startsWith('image/')) {
-      setError(t.imageError)
+      showTempError(t.imageError)
       return
     }
 
     if (file.size > 5 * 1024 * 1024) {
-      setError('Image must be smaller than 5 MB.')
+      showTempError(t.sizeError)
       return
     }
 
@@ -453,19 +586,19 @@ function FanPosts() {
     setError('')
 
     if (!user) {
-      setError(t.login)
+      showTempError(t.login)
       return
     }
 
-    const groupId = editingPost?.group_id || selectedGroup
-
+    const groupId = editingPost?.group_id || formGroupId
     if (!groupId) {
-      setError(t.groupRequired)
+      showTempError(t.groupRequired)
       return
     }
 
-    if (!postText.trim() && !selectedImage && (!existingImage || removeExistingImage)) {
-      setError(t.contentRequired)
+    const hasImage = Boolean(selectedImage || (existingImage && !removeExistingImage))
+    if (!postText.trim() && !hasImage) {
+      showTempError(t.contentRequired)
       return
     }
 
@@ -473,6 +606,7 @@ function FanPosts() {
 
     try {
       const postId = editingPost?.id || crypto.randomUUID()
+      const trimmedText = postText.trim() || null
       let imagePath = editingPost?.image_url || null
       let uploadedPath = null
 
@@ -501,7 +635,7 @@ function FanPosts() {
         const { error: updateError } = await supabase
           .from('fan_posts')
           .update({
-            content: postText.trim() || null,
+            content: trimmedText,
             image_url: imagePath,
             updated_at: new Date().toISOString()
           })
@@ -515,19 +649,36 @@ function FanPosts() {
           throw updateError
         }
 
+        const oldImagesToRemove = []
         if (removeExistingImage && editingPost.image_url) {
-          await supabase.storage
-            .from('fan-post-images')
-            .remove([editingPost.image_url])
+          oldImagesToRemove.push(editingPost.image_url)
         }
-
         if (selectedImage && editingPost.image_url) {
-          await supabase.storage
-            .from('fan-post-images')
-            .remove([editingPost.image_url])
+          oldImagesToRemove.push(editingPost.image_url)
+        }
+        if (oldImagesToRemove.length > 0) {
+          supabase.storage.from('fan-post-images').remove(oldImagesToRemove).catch(() => {})
         }
 
-        setMessage(t.updated)
+        resetForm()
+        showTempMessage(t.updated)
+        setPosts((prev) =>
+          prev.map((item) =>
+            item.id === editingPost.id
+              ? {
+                  ...item,
+                  content: trimmedText,
+                  image_url: imagePath,
+                  imageDisplayUrl: selectedImage
+                    ? URL.createObjectURL(selectedImage)
+                    : imagePath
+                      ? item.imageDisplayUrl
+                      : null
+                }
+              : item
+          )
+        )
+        loadData(true)
       } else {
         const { error: insertError } = await supabase
           .from('fan_posts')
@@ -535,7 +686,7 @@ function FanPosts() {
             id: postId,
             group_id: groupId,
             user_id: user.id,
-            content: postText.trim() || null,
+            content: trimmedText,
             image_url: imagePath
           })
 
@@ -546,13 +697,24 @@ function FanPosts() {
           throw insertError
         }
 
-        setMessage(t.success)
-      }
+        const previewUrl = selectedImage ? URL.createObjectURL(selectedImage) : null
+        const optimisticPost = {
+          id: postId,
+          group_id: groupId,
+          user_id: user.id,
+          content: trimmedText,
+          image_url: imagePath,
+          imageDisplayUrl: previewUrl,
+          created_at: new Date().toISOString()
+        }
 
-      resetForm()
-      await loadData()
+        resetForm()
+        showTempMessage(t.success)
+        setPosts((prev) => [optimisticPost, ...prev])
+        loadData(true)
+      }
     } catch (saveError) {
-      setError(saveError.message || t.error)
+      showTempError(saveError.message || t.error)
     } finally {
       setSaving(false)
     }
@@ -565,10 +727,15 @@ function FanPosts() {
     setMessage('')
     setError('')
 
+    const prevPosts = posts
+    setPosts((current) => current.filter((item) => item.id !== post.id))
+    showTempMessage(t.deleted)
+
     if (post.image_url) {
-      await supabase.storage
+      supabase.storage
         .from('fan-post-images')
         .remove([post.image_url])
+        .catch(() => {})
     }
 
     const { error: deleteError } = await supabase
@@ -578,12 +745,12 @@ function FanPosts() {
       .eq('user_id', user.id)
 
     if (deleteError) {
-      setError(deleteError.message)
+      setPosts(prevPosts)
+      showTempError(deleteError.message)
       return
     }
 
-    setMessage(t.deleted)
-    await loadData()
+    loadData(true)
   }
 
   const toggleLike = async (post) => {
@@ -594,6 +761,7 @@ function FanPosts() {
     setError('')
 
     if (existingLike) {
+      setLikes((prev) => prev.filter((item) => item.id !== existingLike.id))
       const { error: deleteError } = await supabase
         .from('fan_post_likes')
         .delete()
@@ -601,10 +769,12 @@ function FanPosts() {
         .eq('user_id', user.id)
 
       if (deleteError) {
-        setError(deleteError.message)
-        return
+        showTempError(deleteError.message)
+        loadData(true)
       }
     } else {
+      const tempId = `temp-like-${Date.now()}`
+      setLikes((prev) => [...prev, { id: tempId, post_id: post.id, user_id: user.id }])
       const { error: insertError } = await supabase
         .from('fan_post_likes')
         .insert({
@@ -613,21 +783,33 @@ function FanPosts() {
         })
 
       if (insertError) {
-        setError(insertError.message)
-        return
+        showTempError(insertError.message)
+        loadData(true)
+      } else {
+        loadData(true)
       }
     }
-
-    await loadData()
   }
 
   const addComment = async (postId) => {
     const content = (commentInputs[postId] || '').trim()
 
     if (!content) {
-      setError(t.commentError)
+      showTempError(t.commentError)
       return
     }
+
+    setCommentInputs((previous) => ({ ...previous, [postId]: '' }))
+    setError('')
+
+    const tempComment = {
+      id: `temp-c-${Date.now()}`,
+      post_id: postId,
+      user_id: user.id,
+      content,
+      created_at: new Date().toISOString()
+    }
+    setComments((prev) => [...prev, tempComment])
 
     const { error: insertError } = await supabase
       .from('fan_post_comments')
@@ -638,17 +820,18 @@ function FanPosts() {
       })
 
     if (insertError) {
-      setError(insertError.message)
+      showTempError(insertError.message)
+      loadData(true)
       return
     }
 
-    setCommentInputs((previous) => ({ ...previous, [postId]: '' }))
-    setError('')
-    await loadData()
+    loadData(true)
   }
 
   const deleteComment = async (comment) => {
     if (comment.user_id !== user?.id) return
+
+    setComments((prev) => prev.filter((item) => item.id !== comment.id))
 
     const { error: deleteError } = await supabase
       .from('fan_post_comments')
@@ -657,302 +840,345 @@ function FanPosts() {
       .eq('user_id', user.id)
 
     if (deleteError) {
-      setError(deleteError.message)
-      return
+      showTempError(deleteError.message)
+      loadData(true)
+    }
+  }
+
+  const visiblePosts = useMemo(() => {
+    let baseList = posts
+
+    if (postScope === 'mine') {
+      baseList = posts.filter((post) => post.user_id === user?.id)
+
+      if (customGroupInput.trim()) {
+        const typedMine = customGroupInput.trim().toLowerCase()
+        baseList = baseList.filter((post) => {
+          const g = groups.find((item) => item.id === post.group_id)
+          return (g?.name || '').toLowerCase().includes(typedMine)
+        })
+      }
     }
 
-    await loadData()
-  }
+    const topQuery = groupSearchQuery.trim().toLowerCase()
+    if (topQuery) {
+      baseList = baseList.filter((post) => {
+        const g = groups.find((item) => item.id === post.group_id)
+        return (g?.name || '').toLowerCase().includes(topQuery)
+      })
+    }
 
-  const normalizedSearch = groupSearch.trim().toLowerCase()
-
-  const visiblePosts = posts.filter((post) => {
-    const group = groups.find((item) => item.id === post.group_id)
-    const matchesTab = activeTab === 'all' || post.user_id === user?.id
-    const matchesSearch = !normalizedSearch ||
-      (group?.name || '').toLowerCase().includes(normalizedSearch)
-
-    return matchesTab && matchesSearch
-  })
-
-  if (!user) {
-    return (
-      <main className="fan-posts-page">
-        <button
-          type="button"
-          onClick={() => window.history.back()}
-          style={{
-            color: '#214b39',
-            background: 'transparent',
-            fontSize: '20px',
-            fontWeight: 600,
-            padding: '0',
-            cursor: 'pointer'
-          }}
-        >
-          {t.pageBack}
-        </button>
-
-        <header className="fan-posts-header">
-          <h1>{t.title}</h1>
-          <p>{t.login}</p>
-        </header>
-      </main>
-    )
-  }
+    return baseList
+  }, [posts, postScope, user, customGroupInput, groupSearchQuery, groups])
 
   return (
     <main className="fan-posts-page">
-      <button
-        type="button"
-        onClick={() => window.history.back()}
-        style={{
-          color: '#214b39',
-          background: 'transparent',
-          fontSize: '20px',
-          fontWeight: 600,
-          padding: '0',
-          cursor: 'pointer'
-        }}
-      >
-        {t.pageBack}
-      </button>
+      <aside className="posts-flowers-column posts-flowers-left" aria-hidden="true">
+        <ColumnOrnateFlower variantClass="flower-anim-1" />
+        <ColumnOrnateFlower variantClass="flower-anim-2" />
+        <ColumnOrnateFlower variantClass="flower-anim-3" />
+      </aside>
 
-      <header className="fan-posts-header">
-        <span className="fan-posts-label">KPOP WORLD COMMUNITY</span>
-        <h1>{t.title}</h1>
-        <p>{t.subtitle}</p>
-      </header>
-
-      {groups.length > 0 && (
-        <div className="fan-posts-toolbar">
-          <div className="fan-posts-filter-controls">
-            <div className="fan-posts-tabs">
-              <button
-                type="button"
-                className={activeTab === 'all' ? 'active' : ''}
-                onClick={() => setActiveTab('all')}
-              >
-                {t.all}
-              </button>
-
-              <button
-                type="button"
-                className={activeTab === 'mine' ? 'active' : ''}
-                onClick={() => setActiveTab('mine')}
-              >
-                {t.mine}
-              </button>
-            </div>
-
-            <div className="fan-posts-search">
-              <input
-                type="search"
-                value={groupSearch}
-                onChange={(event) => setGroupSearch(event.target.value)}
-                placeholder={t.searchGroup}
-                aria-label={t.searchGroup}
-              />
-            </div>
-          </div>
-
-          <button className="fan-post-create-button" onClick={openCreateForm}>
-            + {t.create}
+      <div className="fan-posts-center-content">
+        <div className="fan-posts-top-bar">
+          <button
+            type="button"
+            className="posts-back-rect-btn"
+            onClick={() => navigate(-1)}
+          >
+            <span className="posts-back-arrow">←</span>
+            <span>{t.back}</span>
           </button>
         </div>
-      )}
 
-      {showForm && (
-        <form className="fan-post-form" onSubmit={savePost}>
-          <h2>{editingPost ? t.edit : t.create}</h2>
+        <header className="fan-posts-header">
+          <span className="fan-posts-label">{t.communityBadge}</span>
+          <h1>{t.title}</h1>
+          <p className="fan-posts-subtitle">{t.subtitle}</p>
+        </header>
 
-          {!editingPost && (
-            <label>
-              <span>{t.chooseGroup}</span>
-              <select
-                value={selectedGroup}
-                onChange={(event) => setSelectedGroup(event.target.value)}
-                required
-              >
-                <option value="">-- {t.chooseGroup} --</option>
-                {groups.map((group) => (
-                  <option key={group.id} value={group.id}>
-                    {group.name}
-                  </option>
-                ))}
-              </select>
-            </label>
-          )}
-
-          <textarea
-            value={postText}
-            onChange={(event) => setPostText(event.target.value)}
-            placeholder={t.content}
-            rows="5"
-          />
-
-          {existingImage && !removeExistingImage && !selectedImage && (
-            <div className="fan-post-existing-image">
-              <span>Current image</span>
-              <button
-                type="button"
-                onClick={() => setRemoveExistingImage(true)}
-              >
-                {t.removeImage}
-              </button>
-            </div>
-          )}
-
-          {selectedImage && (
-            <p className="fan-post-selected-file">
-              {selectedImage.name}
-              <button type="button" onClick={() => setSelectedImage(null)}>
-                ×
-              </button>
-            </p>
-          )}
-
-          <label className="fan-post-image-picker">
-            <span>＋ {t.image}</span>
-            <input
-              type="file"
-              accept="image/*"
-              onChange={handleImageChange}
-            />
-          </label>
-
-          <div className="fan-post-form-actions">
-            <button type="submit" disabled={saving}>
-              {saving ? '...' : editingPost ? t.update : t.publish}
-            </button>
-            <button type="button" className="fan-post-cancel" onClick={resetForm}>
-              {t.cancel}
-            </button>
-          </div>
-        </form>
-      )}
-
-      {message && <div className="fan-post-message">{message}</div>}
-      {error && <div className="fan-post-error">{error}</div>}
-
-      {loading ? (
-        <p className="fan-post-empty">{t.loading}</p>
-      ) : groups.length === 0 ? (
-        <p className="fan-post-empty">{t.noGroups}</p>
-      ) : visiblePosts.length === 0 ? (
-        <p className="fan-post-empty">
-          {normalizedSearch
-            ? t.noSearchResults
-            : activeTab === 'mine'
-              ? t.myPostsEmpty
-              : t.empty}
-        </p>
-      ) : (
-        <section className="fan-post-feed">
-          {visiblePosts.map((post) => {
-            const group = groups.find((item) => item.id === post.group_id)
-            const postLikes = likes.filter((like) => like.post_id === post.id)
-            const postComments = comments.filter((comment) => comment.post_id === post.id)
-            const liked = postLikes.some((like) => like.user_id === user.id)
-            const ownPost = post.user_id === user.id
-            const postOwner = authorNames[post.user_id] || 'K-pop Fan'
-
-            return (
-              <article className="fan-post-card" key={post.id}>
-                <div className="fan-post-card-header">
-                  <div className="fan-post-avatar">♡</div>
-                  <div className="fan-post-author">
-                    <strong>{postOwner}</strong>
-                    <span>{group?.name || t.group}</span>
-                    <small>{new Date(post.created_at).toLocaleString()}</small>
-                  </div>
-
-                  {ownPost && (
-                    <div className="fan-post-owner-actions">
-                      <button onClick={() => openEditForm(post)}>{t.edit}</button>
-                      <button onClick={() => deletePost(post)}>{t.delete}</button>
-                    </div>
+        {!user ? (
+          <p className="fan-post-empty">{t.login}</p>
+        ) : (
+          <>
+            {groups.length > 0 && (
+              <div className="fan-posts-scope-panel">
+                <div className="fan-posts-group-search-box">
+                  <input
+                    type="text"
+                    className="fan-posts-group-search-input"
+                    placeholder={t.searchGroupPlaceholder}
+                    value={groupSearchQuery}
+                    onChange={(e) => setGroupSearchQuery(e.target.value)}
+                  />
+                  {groupSearchQuery && (
+                    <button
+                      type="button"
+                      className="fan-posts-search-clear-btn"
+                      aria-label={t.clearGroupSearch}
+                      onClick={() => setGroupSearchQuery('')}
+                    >
+                      ×
+                    </button>
                   )}
                 </div>
 
-                {post.content && <p className="fan-post-content">{post.content}</p>}
-
-                {post.imageDisplayUrl && (
-                  <img
-                    className="fan-post-image"
-                    src={post.imageDisplayUrl}
-                    alt="Fan post"
-                  />
-                )}
-
-                <div className="fan-post-actions">
+                <div className="fan-posts-scope-tabs">
                   <button
-                    className={liked ? 'liked' : ''}
-                    onClick={() => toggleLike(post)}
+                    type="button"
+                    className={`fan-scope-tab ${postScope === 'all' ? 'active' : ''}`}
+                    onClick={() => setPostScope('all')}
                   >
-                    {liked ? '♥' : '♡'} {postLikes.length} {t.likes}
+                    {t.allPosts}
                   </button>
 
                   <button
-                    onClick={() => setExpandedComments((previous) => ({
-                      ...previous,
-                      [post.id]: !previous[post.id]
-                    }))}
+                    type="button"
+                    className={`fan-scope-tab ${postScope === 'mine' ? 'active' : ''}`}
+                    onClick={() => setPostScope('mine')}
                   >
-                    ◌ {postComments.length} {t.comments}
+                    {t.myPosts}
+                  </button>
+
+                  <button
+                    type="button"
+                    className="fan-post-create-button"
+                    onClick={openCreateForm}
+                  >
+                    + {t.create}
                   </button>
                 </div>
 
-                {expandedComments[post.id] && (
-                  <div className="fan-post-comments">
-                    {postComments.length === 0 ? (
-                      <p className="fan-post-no-comments">{t.noComments}</p>
-                    ) : (
-                      postComments.map((comment) => (
-                        <div className="fan-post-comment" key={comment.id}>
-                          <div>
-                            <strong>
-                              {authorNames[comment.user_id] || 'K-pop Fan'}
-                            </strong>
-                            <p>{comment.content}</p>
-                            <small>{new Date(comment.created_at).toLocaleString()}</small>
-                          </div>
+                {postScope === 'mine' && (
+                  <div className="my-posts-input-row">
+                    <input
+                      type="text"
+                      className="my-posts-group-input"
+                      placeholder={t.groupNameFilterPlaceholder}
+                      value={customGroupInput}
+                      onChange={(e) => setCustomGroupInput(e.target.value)}
+                    />
 
-                          {comment.user_id === user.id && (
-                            <button onClick={() => deleteComment(comment)}>
-                              {t.deleteComment}
-                            </button>
-                          )}
-                        </div>
-                      ))
-                    )}
-
-                    <div className="fan-post-comment-form">
-                      <input
-                        value={commentInputs[post.id] || ''}
-                        onChange={(event) => setCommentInputs((previous) => ({
-                          ...previous,
-                          [post.id]: event.target.value
-                        }))}
-                        placeholder={t.writeComment}
-                        onKeyDown={(event) => {
-                          if (event.key === 'Enter') {
-                            event.preventDefault()
-                            addComment(post.id)
-                          }
-                        }}
-                      />
-                      <button onClick={() => addComment(post.id)}>
-                        {t.send}
+                    {customGroupInput && (
+                      <button
+                        type="button"
+                        className="my-posts-clear-btn"
+                        onClick={() => setCustomGroupInput('')}
+                      >
+                        {t.clearSelectedGroups}
                       </button>
-                    </div>
+                    )}
                   </div>
                 )}
-              </article>
-            )
-          })}
-        </section>
-      )}
+              </div>
+            )}
+
+            {showForm && (
+              <form className="fan-post-form" onSubmit={savePost} noValidate>
+                <h2>{editingPost ? t.edit : t.create}</h2>
+
+                {!editingPost && (
+                  <div className="fan-post-form-group-picker">
+                    <span>{t.chooseGroup}</span>
+                    <input
+                      type="text"
+                      className="fan-post-mini-search"
+                      placeholder={t.searchInFormPlaceholder}
+                      value={formGroupSearch}
+                      onChange={(e) => setFormGroupSearch(e.target.value)}
+                    />
+                    <select
+                      value={formGroupId}
+                      onChange={(event) => {
+                        setFormGroupId(event.target.value)
+                        if (error) setError('')
+                      }}
+                    >
+                      <option value="">-- {t.chooseGroup} --</option>
+                      {filteredGroupsInForm.map((group) => (
+                        <option key={group.id} value={group.id}>
+                          {group.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                )}
+
+                <textarea
+                  value={postText}
+                  onChange={(event) => {
+                    setPostText(event.target.value)
+                    if (error) setError('')
+                  }}
+                  placeholder={t.content}
+                  rows="5"
+                />
+
+                {existingImage && !removeExistingImage && !selectedImage && (
+                  <div className="fan-post-existing-image">
+                    <span>{t.currentImage}</span>
+                    <button
+                      type="button"
+                      onClick={() => setRemoveExistingImage(true)}
+                    >
+                      {t.removeImage}
+                    </button>
+                  </div>
+                )}
+
+                {selectedImage && (
+                  <p className="fan-post-selected-file">
+                    {selectedImage.name}
+                    <button type="button" onClick={() => setSelectedImage(null)}>
+                      ×
+                    </button>
+                  </p>
+                )}
+
+                <label className="fan-post-image-picker">
+                  <span>＋ {t.image}</span>
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleImageChange}
+                  />
+                </label>
+
+                <div className="fan-post-form-actions">
+                  <button type="submit" disabled={saving}>
+                    {saving ? '...' : editingPost ? t.update : t.publish}
+                  </button>
+                  <button type="button" className="fan-post-cancel" onClick={resetForm}>
+                    {t.cancel}
+                  </button>
+                </div>
+              </form>
+            )}
+
+            {message && <div className="fan-post-message">{message}</div>}
+            {error && <div className="fan-post-error">{error}</div>}
+
+            {loading ? (
+              <p className="fan-post-empty">{t.loading}</p>
+            ) : groups.length === 0 ? (
+              <p className="fan-post-empty">{t.noGroups}</p>
+            ) : visiblePosts.length === 0 ? (
+              <p className="fan-post-empty">{t.empty}</p>
+            ) : (
+              <section className="fan-post-feed">
+                {visiblePosts.map((post) => {
+                  const group = groups.find((item) => item.id === post.group_id)
+                  const postLikes = likes.filter((like) => like.post_id === post.id)
+                  const postComments = comments.filter((comment) => comment.post_id === post.id)
+                  const liked = postLikes.some((like) => like.user_id === user.id)
+                  const ownPost = post.user_id === user.id
+                  const postOwner = authorNames[post.user_id] || t.defaultFan
+
+                  return (
+                    <article className="fan-post-card" key={post.id}>
+                      <div className="fan-post-card-header">
+                        <div className="fan-post-avatar">♡</div>
+                        <div className="fan-post-author">
+                          <strong>{postOwner}</strong>
+                          <span>{group?.name || t.group}</span>
+                          <small>{new Date(post.created_at).toLocaleString()}</small>
+                        </div>
+
+                        {ownPost && (
+                          <div className="fan-post-owner-actions">
+                            <button onClick={() => openEditForm(post)}>{t.edit}</button>
+                            <button onClick={() => deletePost(post)}>{t.delete}</button>
+                          </div>
+                        )}
+                      </div>
+
+                      {post.content && <p className="fan-post-content">{post.content}</p>}
+
+                      {post.imageDisplayUrl && (
+                        <img
+                          className="fan-post-image"
+                          src={post.imageDisplayUrl}
+                          alt="Fan post"
+                        />
+                      )}
+
+                      <div className="fan-post-actions">
+                        <button
+                          className={liked ? 'liked' : ''}
+                          onClick={() => toggleLike(post)}
+                        >
+                          {liked ? '♥' : '♡'} {postLikes.length} {t.likes}
+                        </button>
+
+                        <button
+                          onClick={() => setExpandedComments((previous) => ({
+                            ...previous,
+                            [post.id]: !previous[post.id]
+                          }))}
+                        >
+                          ◌ {postComments.length} {t.comments}
+                        </button>
+                      </div>
+
+                      {expandedComments[post.id] && (
+                        <div className="fan-post-comments">
+                          {postComments.length === 0 ? (
+                            <p className="fan-post-no-comments">{t.noComments}</p>
+                          ) : (
+                            postComments.map((comment) => (
+                              <div className="fan-post-comment" key={comment.id}>
+                                <div>
+                                  <strong>
+                                    {authorNames[comment.user_id] || t.defaultFan}
+                                  </strong>
+                                  <p>{comment.content}</p>
+                                  <small>{new Date(comment.created_at).toLocaleString()}</small>
+                                </div>
+
+                                {comment.user_id === user.id && (
+                                  <button onClick={() => deleteComment(comment)}>
+                                    {t.deleteComment}
+                                  </button>
+                                )}
+                              </div>
+                            ))
+                          )}
+
+                          <div className="fan-post-comment-form">
+                            <input
+                              value={commentInputs[post.id] || ''}
+                              onChange={(event) => setCommentInputs((previous) => ({
+                                ...previous,
+                                [post.id]: event.target.value
+                              }))}
+                              placeholder={t.writeComment}
+                              onKeyDown={(event) => {
+                                if (event.key === 'Enter') {
+                                  event.preventDefault()
+                                  addComment(post.id)
+                                }
+                              }}
+                            />
+                            <button onClick={() => addComment(post.id)}>
+                              {t.send}
+                            </button>
+                          </div>
+                        </div>
+                      )}
+                    </article>
+                  )
+                })}
+              </section>
+            )}
+          </>
+        )}
+      </div>
+
+      <aside className="posts-flowers-column posts-flowers-right" aria-hidden="true">
+        <ColumnOrnateFlower variantClass="flower-anim-2" />
+        <ColumnOrnateFlower variantClass="flower-anim-3" />
+        <ColumnOrnateFlower variantClass="flower-anim-1" />
+      </aside>
     </main>
   )
 }

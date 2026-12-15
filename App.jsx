@@ -1,5 +1,4 @@
-
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { Routes, Route, Navigate, useNavigate } from 'react-router-dom'
 import { supabase } from './supabaseClient'
 import Profile from './pages/Profile'
@@ -409,7 +408,7 @@ const translations = {
     haveAccount: 'Уже есть аккаунт?',
     signUp: 'Регистрация',
     close: 'Закрыть',
-    featurePreparing: 'Эта функция находится в разработке и пока недоступна.',
+    featurePreparing: 'Эта función está en preparación y todavía no está activa.',
     featureClose: 'Закрыть',
     loginError: 'Не удалось войти. Если ты здесь впервые, создай аккаунт.',
     emailConfirm: 'Аккаунт создан. Подтверди электронную почту перед входом.',
@@ -452,10 +451,9 @@ function HomePage({
   const [wikiResults, setWikiResults] = useState([])
   const [wikiLoading, setWikiLoading] = useState(false)
   const [wikiError, setWikiError] = useState('')
-  const [selectedFeature, setSelectedFeature] = useState(null)
 
-  const t = translations[language]
-  const wikiDomain = wikipediaDomains[language]
+  const t = translations[language] || translations.az
+  const wikiDomain = wikipediaDomains[language] || wikipediaDomains.az
 
   useEffect(() => {
     const query = search.trim()
@@ -526,10 +524,6 @@ function HomePage({
     { icon: '🔔', title: t.notifications, description: t.notificationsDesc },
     { icon: '🎟️', title: t.tickets, description: t.ticketsDesc }
   ]
-
-  const showFeature = (title, description) => {
-    setSelectedFeature({ title, description })
-  }
 
   const cleanSnippet = (snippet) => {
     const temporaryElement = document.createElement('div')
@@ -774,32 +768,6 @@ function HomePage({
         <span>© 2026 KPOP WORLD</span>
       </footer>
 
-      {selectedFeature && (
-        <div className="feature-modal-overlay" onClick={() => setSelectedFeature(null)}>
-          <div
-            className="feature-modal-card"
-            onClick={(e) => e.stopPropagation()}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="feature-modal-title"
-          >
-            <button
-              className="close-btn"
-              onClick={() => setSelectedFeature(null)}
-              aria-label={t.close}
-            >
-              ×
-            </button>
-            <div className="feature-modal-icon">✦</div>
-            <h2 id="feature-modal-title">{selectedFeature.title}</h2>
-            <p>{selectedFeature.description}</p>
-            <button className="card-action" onClick={() => setSelectedFeature(null)}>
-              {t.featureClose}
-            </button>
-          </div>
-        </div>
-      )}
-
       {page !== 'welcome' && (
         <div className="auth-overlay">
           <div className="auth-card">
@@ -914,6 +882,12 @@ function App() {
     const savedLanguage = localStorage.getItem('kpop-world-language')
     return translations[savedLanguage] ? savedLanguage : 'az'
   })
+
+  const handleLanguageChange = (nextLanguage) => {
+    const validLang = translations[nextLanguage] ? nextLanguage : 'az'
+    setLanguage(validLang)
+    localStorage.setItem('kpop-world-language', validLang)
+  }
 
   useEffect(() => {
     localStorage.setItem('kpop-world-language', language)
@@ -1038,7 +1012,7 @@ function App() {
               handleSignUp={handleSignUp}
               navigate={navigate}
               language={language}
-              setLanguage={setLanguage}
+              setLanguage={handleLanguageChange}
             />
           }
         />
@@ -1064,7 +1038,10 @@ function App() {
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
 
-      <FeedbackWidget user={user} />
+      <FeedbackWidget
+        user={user}
+        language={language}
+      />
     </div>
   )
 }

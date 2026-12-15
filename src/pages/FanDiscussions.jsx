@@ -5,13 +5,10 @@ import './FanDiscussions.css'
 
 const translations = {
   en: {
-    pageBack: '← Back',
     title: 'Fan Discussions',
     subtitle: 'Choose your group and chat with other K-pop fans.',
     active: 'Active Groups',
     myGroups: 'My Groups',
-    searchGroups: 'Search groups by name...',
-    noSearchResults: 'No groups found matching your search.',
     openChat: 'Open Chat',
     noGroups: 'You have not joined any groups yet.',
     joinFirst: 'Join a Fan Group first to participate in discussions.',
@@ -21,7 +18,8 @@ const translations = {
     online: 'Group discussion',
     placeholder: 'Write a message...',
     send: 'Send',
-    back: 'Back to Groups',
+    back: 'Back',
+    backToGroups: 'Back to Groups',
     empty: 'No messages yet. Start the conversation!',
     login: 'Please log in to use Fan Discussions.',
     loading: 'Loading...',
@@ -41,17 +39,14 @@ const translations = {
     typing: 'is typing...',
     unread: 'unread',
     edited: 'edited',
-    more: 'Message options'
+    more: 'Message options',
+    defaultDesc: 'kpopfans'
   },
-
   az: {
-    pageBack: '← Geri',
     title: 'Fan Müzakirələri',
     subtitle: 'Qrupunu seç və digər K-pop fanları ilə söhbət et.',
     active: 'Aktiv qruplar',
     myGroups: 'Qruplarım',
-    searchGroups: 'Qrupun adını axtar...',
-    noSearchResults: 'Axtarışınıza uyğun qrup tapılmadı.',
     openChat: 'Çata daxil ol',
     noGroups: 'Hələ heç bir qrupa qoşulmamısan.',
     joinFirst: 'Müzakirələrə qoşulmaq üçün əvvəlcə Fan Qruplarına üzv ol.',
@@ -61,7 +56,8 @@ const translations = {
     online: 'Qrup müzakirəsi',
     placeholder: 'Mesajını yaz...',
     send: 'Göndər',
-    back: 'Qruplara qayıt',
+    back: 'Geri',
+    backToGroups: 'Qruplara qayıt',
     empty: 'Hələ mesaj yoxdur. İlk mesajı sən yaz!',
     login: 'Fan Müzakirələrindən istifadə etmək üçün hesaba daxil ol.',
     loading: 'Yüklənir...',
@@ -81,17 +77,14 @@ const translations = {
     typing: 'yazır...',
     unread: 'oxunmamış',
     edited: 'redaktə edilib',
-    more: 'Mesaj seçimləri'
+    more: 'Mesaj seçimləri',
+    defaultDesc: 'kpopfans'
   },
-
   ko: {
-    pageBack: '← 뒤로',
     title: '팬 토론',
     subtitle: '그룹을 선택하고 다른 K-pop 팬들과 대화하세요.',
     active: '활성 그룹',
     myGroups: '내 그룹',
-    searchGroups: '그룹 이름 검색...',
-    noSearchResults: '검색 결과가 없습니다.',
     openChat: '채팅 참여',
     noGroups: '아직 가입한 그룹이 없습니다.',
     joinFirst: '먼저 팬 그룹에 가입하세요.',
@@ -101,7 +94,8 @@ const translations = {
     online: '그룹 토론',
     placeholder: '메시지를 입력하세요...',
     send: '보내기',
-    back: '그룹으로 돌아가기',
+    back: '뒤로',
+    backToGroups: '그룹으로 돌아가기',
     empty: '아직 메시지가 없습니다.',
     login: '로그인해 주세요.',
     loading: '불러오는 중...',
@@ -121,57 +115,52 @@ const translations = {
     typing: '입력 중...',
     unread: '읽지 않음',
     edited: '수정됨',
-    more: '메시지 옵션'
+    more: '메시지 옵션',
+    defaultDesc: 'kpopfans'
   },
-
-  tr: {
-    pageBack: '← Geri',
-    title: 'Hayran Tartışmaları',
-    subtitle: 'Grubunu seç ve diğer K-pop hayranlarıyla sohbet et.',
-    active: 'Aktif Gruplar',
-    myGroups: 'Gruplarım',
-    searchGroups: 'Grup adına göre ara...',
-    noSearchResults: 'Aramanızla eşleşen grup bulunamadı.',
-    openChat: 'Sohbete Katıl',
-    noGroups: 'Henüz hiçbir gruba katılmadınız.',
-    joinFirst: 'Tartışmalara katılmak için önce bir hayran grubuna katılın.',
-    findGroups: 'Hayran Gruplarını Bul',
-    noActive: 'Şu anda aktif tartışma yok.',
-    chat: 'Grup Sohbeti',
-    online: 'Grup tartışması',
-    placeholder: 'Bir mesaj yaz...',
-    send: 'Gönder',
-    back: 'Gruplara Dön',
-    empty: 'Henüz mesaj yok. İlk mesajı sen gönder!',
-    login: 'Hayran Tartışmalarını kullanmak için giriş yapın.',
-    loading: 'Yükleniyor...',
-    memberOnly: 'Sohbete yalnızca grup üyeleri katılabilir.',
-    error: 'Bir hata oluştu.',
-    you: 'Sen',
-    fan: 'Hayran',
-    sending: 'Gönderiliyor...',
-    minute: 'Şu anda aktif',
-    edit: 'Mesajı düzenle',
-    save: 'Kaydet',
-    cancel: 'İptal',
-    delete: 'Mesajı sil',
-    pin: 'Mesajı sabitle',
-    unpin: 'Sabitlemeyi kaldır',
-    pinned: 'Sabitlenmiş mesajlar',
-    typing: 'yazıyor...',
-    unread: 'okunmamış',
-    edited: 'düzenlendi',
-    more: 'Mesaj seçenekleri'
+  es: {
+    title: 'Debates de Fans',
+    subtitle: 'Elige tu grupo y habla con otros fans de K-pop.',
+    active: 'Grupos activos',
+    myGroups: 'Mis grupos',
+    openChat: 'Abrir chat',
+    noGroups: 'Todavía no te has unido a ningún grupo.',
+    joinFirst: 'Únete primero a un grupo de fans.',
+    findGroups: 'Buscar grupos',
+    noActive: 'No hay debates activos ahora.',
+    chat: 'Chat del grupo',
+    online: 'Debate del grupo',
+    placeholder: 'Escribe un mensaje...',
+    send: 'Enviar',
+    back: 'Atrás',
+    backToGroups: 'Volver a grupos',
+    empty: 'Todavía no hay mensajes.',
+    login: 'Inicia sesión para continuar.',
+    loading: 'Cargando...',
+    memberOnly: 'Solo los miembros pueden entrar al chat.',
+    error: 'Ha ocurrido un error.',
+    you: 'Tú',
+    fan: 'Fan',
+    sending: 'Enviando...',
+    minute: 'Activo ahora',
+    edit: 'Editar mensaje',
+    save: 'Guardar',
+    cancel: 'Cancelar',
+    delete: 'Eliminar mensaje',
+    pin: 'Fijar mensaje',
+    unpin: 'Desfijar mensaje',
+    pinned: 'Mensajes fijados',
+    typing: 'está escribiendo...',
+    unread: 'sin leer',
+    edited: 'editado',
+    more: 'Opciones del mensaje',
+    defaultDesc: 'kpopfans'
   },
-
   ru: {
-    pageBack: '← Назад',
     title: 'Обсуждения фанатов',
     subtitle: 'Выберите группу и общайтесь с другими фанатами K-pop.',
     active: 'Активные группы',
     myGroups: 'Мои группы',
-    searchGroups: 'Поиск по названию группы...',
-    noSearchResults: 'По вашему запросу группы не найдены.',
     openChat: 'Открыть чат',
     noGroups: 'Вы ещё не вступили ни в одну группу.',
     joinFirst: 'Сначала вступите в фан-группу.',
@@ -181,7 +170,8 @@ const translations = {
     online: 'Обсуждение группы',
     placeholder: 'Напишите сообщение...',
     send: 'Отправить',
-    back: 'Назад к группам',
+    back: 'Назад',
+    backToGroups: 'Назад к группам',
     empty: 'Сообщений пока нет.',
     login: 'Войдите в аккаунт.',
     loading: 'Загрузка...',
@@ -201,8 +191,44 @@ const translations = {
     typing: 'печатает...',
     unread: 'непрочитанных',
     edited: 'изменено',
-    more: 'Параметры сообщения'
+    more: 'Параметры сообщения',
+    defaultDesc: 'kpopfans'
   }
+}
+
+function DiscussionOrnateFlower({ className = '' }) {
+  return (
+    <svg
+      viewBox="0 0 140 140"
+      className={`discussion-flower ${className}`}
+      aria-hidden="true"
+    >
+      <g transform="translate(70, 70)">
+        <g transform="rotate(0)">
+          <path d="M0 -8 C14 -20, 22 -48, 0 -62 C-22 -48, -14 -20, 0 -8 Z" />
+          <line x1="0" y1="-12" x2="0" y2="-50" stroke="#e9f7ee" strokeWidth="2" strokeLinecap="round" />
+        </g>
+        <g transform="rotate(72)">
+          <path d="M0 -8 C14 -20, 22 -48, 0 -62 C-22 -48, -14 -20, 0 -8 Z" />
+          <line x1="0" y1="-12" x2="0" y2="-50" stroke="#e9f7ee" strokeWidth="2" strokeLinecap="round" />
+        </g>
+        <g transform="rotate(144)">
+          <path d="M0 -8 C14 -20, 22 -48, 0 -62 C-22 -48, -14 -20, 0 -8 Z" />
+          <line x1="0" y1="-12" x2="0" y2="-50" stroke="#e9f7ee" strokeWidth="2" strokeLinecap="round" />
+        </g>
+        <g transform="rotate(216)">
+          <path d="M0 -8 C14 -20, 22 -48, 0 -62 C-22 -48, -14 -20, 0 -8 Z" />
+          <line x1="0" y1="-12" x2="0" y2="-50" stroke="#e9f7ee" strokeWidth="2" strokeLinecap="round" />
+        </g>
+        <g transform="rotate(288)">
+          <path d="M0 -8 C14 -20, 22 -48, 0 -62 C-22 -48, -14 -20, 0 -8 Z" />
+          <line x1="0" y1="-12" x2="0" y2="-50" stroke="#e9f7ee" strokeWidth="2" strokeLinecap="round" />
+        </g>
+        <circle cx="0" cy="0" r="14" />
+        <circle cx="0" cy="0" r="6" fill="#d9f2e3" />
+      </g>
+    </svg>
+  )
 }
 
 function FanDiscussions() {
@@ -226,30 +252,23 @@ function FanDiscussions() {
   const [typingUsers, setTypingUsers] = useState([])
   const [unreadCounts, setUnreadCounts] = useState({})
   const [openMenuId, setOpenMenuId] = useState(null)
-  const [searchQuery, setSearchQuery] = useState('')
 
   const t = translations[language] || translations.en
 
-  const filteredGroups = groups.filter((group) =>
-    (group.name || '')
-      .toLowerCase()
-      .includes(searchQuery.trim().toLowerCase())
-  )
-
-  const filteredActiveGroups = activeGroups.filter((group) =>
-    (group.name || '')
-      .toLowerCase()
-      .includes(searchQuery.trim().toLowerCase())
-  )
-
   useEffect(() => {
-    const savedLanguage =
-      localStorage.getItem('kpop-world-language') ||
-      localStorage.getItem('kpopLanguage')
+    const syncLang = () => {
+      const savedLanguage =
+        localStorage.getItem('kpop-world-language') ||
+        localStorage.getItem('kpopLanguage')
 
-    if (savedLanguage && translations[savedLanguage]) {
-      setLanguage(savedLanguage)
+      if (savedLanguage && translations[savedLanguage]) {
+        setLanguage(savedLanguage)
+      }
     }
+
+    syncLang()
+    window.addEventListener('storage', syncLang)
+    const interval = setInterval(syncLang, 300)
 
     const getUser = async () => {
       const { data } = await supabase.auth.getUser()
@@ -264,7 +283,11 @@ function FanDiscussions() {
       }
     )
 
-    return () => listener.subscription.unsubscribe()
+    return () => {
+      window.removeEventListener('storage', syncLang)
+      clearInterval(interval)
+      listener.subscription.unsubscribe()
+    }
   }, [])
 
   useEffect(() => {
@@ -438,10 +461,12 @@ function FanDiscussions() {
     }
   }, [user])
 
-  const loadMessages = useCallback(async (group) => {
+  const loadMessages = useCallback(async (group, silent = false) => {
     if (!user || !group) return
 
-    setMessagesLoading(true)
+    if (!silent) {
+      setMessagesLoading(true)
+    }
     setError('')
 
     const { data: membership, error: membershipError } =
@@ -482,7 +507,9 @@ function FanDiscussions() {
       await markGroupAsRead(group.id)
     }
 
-    setMessagesLoading(false)
+    if (!silent) {
+      setMessagesLoading(false)
+    }
   }, [user, t.memberOnly, markGroupAsRead])
 
   useEffect(() => {
@@ -503,7 +530,6 @@ function FanDiscussions() {
     loadUnreadCounts()
   }, [loadActiveGroups, loadUnreadCounts])
 
-  // Real-time listener for messages in ALL groups the user belongs to.
   useEffect(() => {
     if (!user || groups.length === 0) return
 
@@ -535,7 +561,6 @@ function FanDiscussions() {
     }
   }, [user, groups, loadActiveGroups, loadUnreadCounts])
 
-  // Real-time listener for the currently selected group's chat and typing status.
   useEffect(() => {
     if (!user || !selectedGroup) return
 
@@ -556,7 +581,7 @@ function FanDiscussions() {
           filter: `group_id=eq.${selectedGroup.id}`
         },
         async () => {
-          await loadMessages(selectedGroup)
+          await loadMessages(selectedGroup, true)
           await loadActiveGroups()
           await loadUnreadCounts()
         }
@@ -609,96 +634,102 @@ function FanDiscussions() {
     await loadMessages(group)
   }
 
-  const handleTyping = async (value) => {
+  const handleTyping = (value) => {
     setNewMessage(value)
 
     const channel = typingChannelRef.current
-
     if (!channel || !user) return
 
-    await channel.track({
+    channel.track({
       user_id: user.id,
       typing: Boolean(value.trim())
-    })
+    }).catch(() => {})
 
     if (typingTimeoutRef.current) {
       clearTimeout(typingTimeoutRef.current)
     }
 
-    typingTimeoutRef.current = setTimeout(async () => {
+    typingTimeoutRef.current = setTimeout(() => {
       if (typingChannelRef.current) {
-        await typingChannelRef.current.track({
+        typingChannelRef.current.track({
           user_id: user.id,
           typing: false
-        })
+        }).catch(() => {})
       }
     }, 2000)
   }
 
-  const sendMessage = async (event) => {
-    event.preventDefault()
-
-    if (!user || !selectedGroup || !newMessage.trim()) return
+  const submitMessage = async () => {
+    const trimmed = newMessage.trim()
+    if (!user || !selectedGroup || !trimmed || sending) return
 
     setSending(true)
     setError('')
 
-    const { data: membership, error: membershipError } =
-      await supabase
-        .from('fan_group_members')
-        .select('group_id')
-        .eq('group_id', selectedGroup.id)
-        .eq('user_id', user.id)
-        .maybeSingle()
-
-    if (membershipError) {
-      setError(membershipError.message)
-      setSending(false)
-      return
+    const optimisticId = `temp-${Date.now()}`
+    const optimisticMsg = {
+      id: optimisticId,
+      group_id: selectedGroup.id,
+      user_id: user.id,
+      content: trimmed,
+      created_at: new Date().toISOString(),
+      is_pinned: false
     }
 
-    const isOwner = selectedGroup.created_by === user.id
+    setNewMessage('')
+    setMessages((prev) => [...prev, optimisticMsg])
+    setSending(false)
 
-    if (!membership && !isOwner) {
-      setError(t.memberOnly)
-      setSelectedGroup(null)
-      setMessages([])
-      setSending(false)
-      return
+    if (typingChannelRef.current) {
+      typingChannelRef.current.track({
+        user_id: user.id,
+        typing: false
+      }).catch(() => {})
     }
 
-    const { error: insertError } = await supabase
+    const { data: insertedRow, error: insertError } = await supabase
       .from('fan_group_messages')
       .insert({
         group_id: selectedGroup.id,
         user_id: user.id,
-        content: newMessage.trim()
+        content: trimmed
       })
+      .select()
+      .single()
 
     if (insertError) {
+      setMessages((prev) => prev.filter((m) => m.id !== optimisticId))
       setError(insertError.message)
-    } else {
-      setNewMessage('')
-
-      if (typingChannelRef.current) {
-        await typingChannelRef.current.track({
-          user_id: user.id,
-          typing: false
-        })
-      }
-
-      await loadMessages(selectedGroup)
-      await loadActiveGroups()
-      await loadUnreadCounts()
+      return
     }
 
-    setSending(false)
+    if (insertedRow) {
+      setMessages((prev) =>
+        prev.map((m) => (m.id === optimisticId ? insertedRow : m))
+      )
+    }
+
+    await markGroupAsRead(selectedGroup.id)
+    await loadActiveGroups()
+  }
+
+  const sendMessage = async (event) => {
+    event.preventDefault()
+    await submitMessage()
+  }
+
+  const handleComposerKeyDown = async (event) => {
+    if (event.key === 'Enter' && !event.shiftKey) {
+      event.preventDefault()
+      await submitMessage()
+    }
   }
 
   const deleteMessage = async (message) => {
     if (message.user_id !== user?.id) return
 
     setOpenMenuId(null)
+    setMessages((prev) => prev.filter((m) => m.id !== message.id))
 
     const { error: deleteError } = await supabase
       .from('fan_group_messages')
@@ -708,8 +739,8 @@ function FanDiscussions() {
 
     if (deleteError) {
       setError(deleteError.message)
+      await loadMessages(selectedGroup, true)
     } else {
-      await loadMessages(selectedGroup)
       await loadActiveGroups()
       await loadUnreadCounts()
     }
@@ -724,36 +755,48 @@ function FanDiscussions() {
   const saveEditedMessage = async (message) => {
     if (!editingText.trim()) return
 
+    const updatedContent = editingText.trim()
+    setEditingMessageId(null)
+    setEditingText('')
+    setMessages((prev) =>
+      prev.map((m) =>
+        m.id === message.id
+          ? { ...m, content: updatedContent, updated_at: new Date().toISOString() }
+          : m
+      )
+    )
+
     const { error: updateError } = await supabase
       .from('fan_group_messages')
-      .update({ content: editingText.trim() })
+      .update({ content: updatedContent })
       .eq('id', message.id)
       .eq('user_id', user.id)
 
     if (updateError) {
       setError(updateError.message)
-    } else {
-      setEditingMessageId(null)
-      setEditingText('')
-      await loadMessages(selectedGroup)
+      await loadMessages(selectedGroup, true)
     }
   }
 
   const togglePin = async (message) => {
     setOpenMenuId(null)
+    const nextPin = !message.is_pinned
+
+    setMessages((prev) =>
+      prev.map((m) => (m.id === message.id ? { ...m, is_pinned: nextPin } : m))
+    )
 
     const { error: pinError } = await supabase.rpc(
       'set_group_message_pin',
       {
         p_message_id: message.id,
-        p_is_pinned: !message.is_pinned
+        p_is_pinned: nextPin
       }
     )
 
     if (pinError) {
       setError(pinError.message)
-    } else {
-      await loadMessages(selectedGroup)
+      await loadMessages(selectedGroup, true)
     }
   }
 
@@ -768,361 +811,353 @@ function FanDiscussions() {
     (message) => message.is_pinned
   )
 
-  if (!user) {
-    return (
-      <main className="fan-discussions-page">
-        <button
-          type="button"
-          onClick={() => navigate(-1)}
-          style={{
-            color: '#214b39',
-            background: 'transparent',
-            fontSize: '20px',
-            fontWeight: 600,
-            padding: '0',
-            cursor: 'pointer'
-          }}
-        >
-          {t.pageBack}
-        </button>
-
-        <header className="fan-discussions-header">
-          <h1>{t.title}</h1>
-          <p>{t.login}</p>
-        </header>
-      </main>
-    )
-  }
-
   return (
     <main className="fan-discussions-page">
-      <button
-        type="button"
-        onClick={() => navigate(-1)}
-        style={{
-          color: '#214b39',
-          background: 'transparent',
-          fontSize: '20px',
-          fontWeight: 600,
-          padding: '0',
-          cursor: 'pointer'
-        }}
-      >
-        {t.pageBack}
-      </button>
+      <div className="fan-discussions-top-bar">
+        <button
+          type="button"
+          className="discussion-back-rect-btn"
+          onClick={() => {
+            if (selectedGroup) {
+              setSelectedGroup(null)
+              setMessages([])
+              setError('')
+              setTypingUsers([])
+              setEditingMessageId(null)
+              setOpenMenuId(null)
+            } else {
+              navigate(-1)
+            }
+          }}
+        >
+          <span className="discussion-back-arrow">←</span>
+          <span>{selectedGroup ? t.backToGroups : t.back}</span>
+        </button>
+      </div>
 
-      <header className="fan-discussions-header">
-        <h1>{t.title}</h1>
-        <p>{t.subtitle}</p>
+      <header className="fan-discussions-header-row">
+        <div className="discussion-flower-orbit-box">
+          <DiscussionOrnateFlower className="discussion-side-flower" />
+        </div>
+
+        <div className="fan-discussions-header">
+          <h1>{t.title}</h1>
+          <p>{t.subtitle}</p>
+        </div>
+
+        <div className="discussion-flower-orbit-box">
+          <DiscussionOrnateFlower className="discussion-side-flower" />
+        </div>
       </header>
 
-      {error && (
-        <div className="discussion-error">
-          {error}
+      {!user ? (
+        <div className="discussion-login-box">
+          <p>{t.login}</p>
         </div>
-      )}
-
-      {selectedGroup ? (
-        <section className="group-chat">
-          <div className="group-chat-header">
-            <div>
-              <h2>{selectedGroup.name}</h2>
-              <p>{t.online}</p>
+      ) : (
+        <>
+          {error && (
+            <div className="discussion-error">
+              {error}
             </div>
-
-            <button
-              className="chat-back-button"
-              onClick={() => {
-                setSelectedGroup(null)
-                setMessages([])
-                setError('')
-                setTypingUsers([])
-                setEditingMessageId(null)
-                setOpenMenuId(null)
-              }}
-            >
-              {t.back}
-            </button>
-          </div>
-
-          {pinnedMessages.length > 0 && (
-            <section className="pinned-messages-section">
-              <h3>📌 {t.pinned}</h3>
-
-              {pinnedMessages.map((message) => (
-                <div className="pinned-message-item" key={message.id}>
-                  <span>
-                    {message.user_id === user.id
-                      ? t.you
-                      : `${t.fan} ${message.user_id.slice(0, 6)}`}
-                  </span>
-                  <p>{message.content}</p>
-                </div>
-              ))}
-            </section>
           )}
 
-          <div className="chat-messages">
-            {messagesLoading ? (
-              <p className="discussion-empty">{t.loading}</p>
-            ) : messages.length === 0 ? (
-              <p className="discussion-empty">{t.empty}</p>
-            ) : (
-              messages.map((message) => {
-                const isMine = message.user_id === user.id
-                const isEditing = editingMessageId === message.id
-                const menuIsOpen = openMenuId === message.id
+          {selectedGroup ? (
+            <section className="group-chat">
+              <div className="group-chat-header">
+                <div>
+                  <h2>{selectedGroup.name}</h2>
+                  <p>{t.online}</p>
+                </div>
 
-                return (
-                  <div
-                    className={`chat-message-row ${
-                      isMine ? 'my-message-row' : ''
-                    }`}
-                    key={message.id}
-                  >
-                    <div
-                      className={`chat-message ${
-                        isMine ? 'my-message' : 'other-message'
-                      }`}
-                    >
-                      <div className="chat-message-top">
-                        <div className="chat-message-meta">
-                          <span>
-                            {isMine
-                              ? t.you
-                              : `${t.fan} ${message.user_id.slice(0, 6)}`}
-                          </span>
+                <button
+                  className="chat-back-button"
+                  onClick={() => {
+                    setSelectedGroup(null)
+                    setMessages([])
+                    setError('')
+                    setTypingUsers([])
+                    setEditingMessageId(null)
+                    setOpenMenuId(null)
+                  }}
+                >
+                  {t.backToGroups}
+                </button>
+              </div>
 
-                          <span>
-                            {formatTime(message.created_at)}
-                            {message.updated_at &&
-                              message.updated_at !== message.created_at &&
-                              ` · ${t.edited}`}
-                          </span>
-                        </div>
+              {pinnedMessages.length > 0 && (
+                <section className="pinned-messages-section">
+                  <h3>📌 {t.pinned}</h3>
 
-                        {!isEditing && (
-                          <div className="message-menu-container">
-                            <button
-                              type="button"
-                              className="message-menu-trigger"
-                              aria-label={t.more}
-                              aria-expanded={menuIsOpen}
-                              title={t.more}
-                              onClick={(event) => {
-                                event.stopPropagation()
-                                setOpenMenuId(
-                                  menuIsOpen ? null : message.id
-                                )
-                              }}
-                            >
-                              ⋮
-                            </button>
+                  {pinnedMessages.map((message) => (
+                    <div className="pinned-message-item" key={message.id}>
+                      <span>
+                        {message.user_id === user.id
+                          ? t.you
+                          : `${t.fan} ${message.user_id.slice(0, 6)}`}
+                      </span>
+                      <p>{message.content}</p>
+                    </div>
+                  ))}
+                </section>
+              )}
 
-                            {menuIsOpen && (
-                              <div
-                                className="message-options-menu"
-                                onClick={(event) => event.stopPropagation()}
-                              >
-                                {isMine && (
-                                  <button
-                                    type="button"
-                                    onClick={() => startEditing(message)}
-                                  >
-                                    <span>✏️</span>
-                                    {t.edit}
-                                  </button>
-                                )}
+              <div className="chat-messages">
+                {messagesLoading ? (
+                  <p className="discussion-empty">{t.loading}</p>
+                ) : messages.length === 0 ? (
+                  <p className="chat-plain-empty">{t.empty}</p>
+                ) : (
+                  messages.map((message) => {
+                    const isMine = message.user_id === user.id
+                    const isEditing = editingMessageId === message.id
+                    const menuIsOpen = openMenuId === message.id
 
+                    return (
+                      <div
+                        className={`chat-message-row ${
+                          isMine ? 'my-message-row' : ''
+                        }`}
+                        key={message.id}
+                      >
+                        <div
+                          className={`chat-message ${
+                            isMine ? 'my-message' : 'other-message'
+                          }`}
+                        >
+                          <div className="chat-message-top">
+                            <div className="chat-message-meta">
+                              <span>
+                                {isMine
+                                  ? t.you
+                                  : `${t.fan} ${message.user_id.slice(0, 6)}`}
+                              </span>
+
+                              <span>
+                                {formatTime(message.created_at)}
+                                {message.updated_at &&
+                                  message.updated_at !== message.created_at &&
+                                  ` · ${t.edited}`}
+                              </span>
+                            </div>
+
+                            {!isEditing && (
+                              <div className="message-menu-container">
                                 <button
                                   type="button"
-                                  onClick={() => togglePin(message)}
+                                  className="message-menu-trigger"
+                                  aria-label={t.more}
+                                  aria-expanded={menuIsOpen}
+                                  title={t.more}
+                                  onClick={(event) => {
+                                    event.stopPropagation()
+                                    setOpenMenuId(
+                                      menuIsOpen ? null : message.id
+                                    )
+                                  }}
                                 >
-                                  <span>📌</span>
-                                  {message.is_pinned ? t.unpin : t.pin}
+                                  ⋮
                                 </button>
 
-                                {isMine && (
-                                  <button
-                                    type="button"
-                                    className="delete-menu-option"
-                                    onClick={() => deleteMessage(message)}
+                                {menuIsOpen && (
+                                  <div
+                                    className="message-options-menu"
+                                    onClick={(event) => event.stopPropagation()}
                                   >
-                                    <span>🗑️</span>
-                                    {t.delete}
-                                  </button>
+                                    {isMine && (
+                                      <button
+                                        type="button"
+                                        onClick={() => startEditing(message)}
+                                      >
+                                        <span>✏️</span>
+                                        {t.edit}
+                                      </button>
+                                    )}
+
+                                    <button
+                                      type="button"
+                                      onClick={() => togglePin(message)}
+                                    >
+                                      <span>📌</span>
+                                      {message.is_pinned ? t.unpin : t.pin}
+                                    </button>
+
+                                    {isMine && (
+                                      <button
+                                        type="button"
+                                        className="delete-menu-option"
+                                        onClick={() => deleteMessage(message)}
+                                      >
+                                        <span>🗑️</span>
+                                        {t.delete}
+                                      </button>
+                                    )}
+                                  </div>
                                 )}
                               </div>
                             )}
                           </div>
-                        )}
-                      </div>
 
-                      {isEditing ? (
-                        <div className="edit-message-area">
-                          <textarea
-                            value={editingText}
-                            onChange={(event) =>
-                              setEditingText(event.target.value)
-                            }
-                            maxLength="2000"
-                            rows="3"
-                          />
+                          {isEditing ? (
+                            <div className="edit-message-area">
+                              <textarea
+                                value={editingText}
+                                onChange={(event) =>
+                                  setEditingText(event.target.value)
+                                }
+                                maxLength="2000"
+                                rows="3"
+                              />
 
-                          <div className="message-action-buttons">
-                            <button
-                              onClick={() => saveEditedMessage(message)}
-                              disabled={!editingText.trim()}
-                            >
-                              {t.save}
-                            </button>
+                              <div className="message-action-buttons">
+                                <button
+                                  onClick={() => saveEditedMessage(message)}
+                                  disabled={!editingText.trim()}
+                                >
+                                  {t.save}
+                                </button>
 
-                            <button
-                              onClick={() => {
-                                setEditingMessageId(null)
-                                setEditingText('')
-                              }}
-                            >
-                              {t.cancel}
-                            </button>
-                          </div>
+                                <button
+                                  onClick={() => {
+                                    setEditingMessageId(null)
+                                    setEditingText('')
+                                  }}
+                                >
+                                  {t.cancel}
+                                </button>
+                              </div>
+                            </div>
+                          ) : (
+                            <p>{message.content}</p>
+                          )}
+
+                          {message.is_pinned && (
+                            <span className="message-pinned-label">
+                              📌 {t.pinned}
+                            </span>
+                          )}
                         </div>
-                      ) : (
-                        <p>{message.content}</p>
-                      )}
-
-                      {message.is_pinned && (
-                        <span className="message-pinned-label">
-                          📌 {t.pinned}
-                        </span>
-                      )}
-                    </div>
-                  </div>
-                )
-              })
-            )}
-          </div>
-
-          {typingUsers.length > 0 && (
-            <div className="typing-indicator">
-              {t.fan} {typingUsers.length === 1 ? '' : `(${typingUsers.length})`}
-              {' '}{t.typing}
-            </div>
-          )}
-
-          <form className="chat-input-area" onSubmit={sendMessage}>
-            <textarea
-              value={newMessage}
-              onChange={(event) => handleTyping(event.target.value)}
-              placeholder={t.placeholder}
-              rows="2"
-              maxLength="2000"
-              required
-            />
-
-            <button
-              type="submit"
-              disabled={sending || !newMessage.trim()}
-            >
-              {sending ? t.sending : t.send}
-            </button>
-          </form>
-        </section>
-      ) : (
-        <>
-          <div className="discussion-search">
-            <input
-              type="search"
-              value={searchQuery}
-              onChange={(event) => setSearchQuery(event.target.value)}
-              placeholder={t.searchGroups}
-              aria-label={t.searchGroups}
-            />
-          </div>
-
-          <section className="active-groups-section">
-            <div className="discussion-section-heading">
-              <h2>
-                <span className="active-indicator"></span>
-                {t.active}
-              </h2>
-            </div>
-
-            {activeGroups.length === 0 ? (
-              <p className="discussion-empty">{t.noActive}</p>
-            ) : filteredActiveGroups.length === 0 ? (
-              <p className="discussion-empty">{t.noSearchResults}</p>
-            ) : (
-              <div className="discussion-groups-grid">
-                {filteredActiveGroups.map((group) => (
-                  <article
-                    className="discussion-group-card active-group-card"
-                    key={group.id}
-                  >
-                    <div className="discussion-group-icon">💬</div>
-                    <span className="active-group-label">
-                      {t.minute}
-                    </span>
-                    <h3>{group.name}</h3>
-                    <p>{group.description || ''}</p>
-
-                    {unreadCounts[group.id] > 0 && (
-                      <span className="unread-count">
-                        {unreadCounts[group.id]} {t.unread}
-                      </span>
-                    )}
-
-                    <button onClick={() => openGroup(group)}>
-                      {t.openChat}
-                    </button>
-                  </article>
-                ))}
+                      </div>
+                    )
+                  })
+                )}
               </div>
-            )}
-          </section>
 
-          <section className="my-discussion-groups">
-            <div className="discussion-section-heading">
-              <h2>{t.myGroups}</h2>
-            </div>
+              {typingUsers.length > 0 && (
+                <div className="typing-indicator">
+                  {t.fan} {typingUsers.length === 1 ? '' : `(${typingUsers.length})`}
+                  {' '}{t.typing}
+                </div>
+              )}
 
-            {loading ? (
-              <p className="discussion-empty">{t.loading}</p>
-            ) : groups.length === 0 ? (
-              <div className="no-discussion-groups">
-                <p>{t.noGroups}</p>
-                <p>{t.joinFirst}</p>
-                <button onClick={() => navigate('/fan-groups')}>
-                  {t.findGroups}
+              <form className="chat-input-area" onSubmit={sendMessage}>
+                <textarea
+                  value={newMessage}
+                  onChange={(event) => handleTyping(event.target.value)}
+                  onKeyDown={handleComposerKeyDown}
+                  placeholder={t.placeholder}
+                  rows="3"
+                  maxLength="2000"
+                  required
+                />
+
+                <button
+                  type="submit"
+                  disabled={sending || !newMessage.trim()}
+                >
+                  {sending ? t.sending : t.send}
                 </button>
-              </div>
-            ) : filteredGroups.length === 0 ? (
-              <p className="discussion-empty">{t.noSearchResults}</p>
-            ) : (
-              <div className="discussion-groups-grid">
-                {filteredGroups.map((group) => (
-                  <article
-                    className="discussion-group-card"
-                    key={group.id}
-                  >
-                    <div className="discussion-group-icon">💚</div>
-                    <h3>{group.name}</h3>
-                    <p>{group.description || ''}</p>
+              </form>
+            </section>
+          ) : (
+            <>
+              <section className="active-groups-section">
+                <div className="discussion-section-heading">
+                  <h2>
+                    <span className="active-indicator"></span>
+                    {t.active}
+                  </h2>
+                </div>
 
-                    {unreadCounts[group.id] > 0 && (
-                      <span className="unread-count">
-                        {unreadCounts[group.id]} {t.unread}
-                      </span>
-                    )}
+                {activeGroups.length === 0 ? (
+                  <p className="discussion-empty">{t.noActive}</p>
+                ) : (
+                  <div className="discussion-groups-grid">
+                    {activeGroups.map((group) => (
+                      <article
+                        className="discussion-group-card active-group-card"
+                        key={group.id}
+                      >
+                        <div className="discussion-group-icon">💬</div>
+                        <span className="active-group-label">
+                          {t.minute}
+                        </span>
+                        <h3>{group.name}</h3>
+                        <p>{group.description || t.defaultDesc}</p>
 
-                    <button onClick={() => openGroup(group)}>
-                      {t.openChat}
+                        {unreadCounts[group.id] > 0 && (
+                          <span className="unread-count">
+                            {unreadCounts[group.id]} {t.unread}
+                          </span>
+                        )}
+
+                        <button
+                          className="discussion-enter-chat-btn"
+                          onClick={() => openGroup(group)}
+                        >
+                          {t.openChat}
+                        </button>
+                      </article>
+                    ))}
+                  </div>
+                )}
+              </section>
+
+              <section className="my-discussion-groups">
+                <div className="discussion-section-heading">
+                  <h2>{t.myGroups}</h2>
+                </div>
+
+                {loading ? (
+                  <p className="discussion-empty">{t.loading}</p>
+                ) : groups.length === 0 ? (
+                  <div className="no-discussion-groups">
+                    <p>{t.noGroups}</p>
+                    <p>{t.joinFirst}</p>
+                    <button onClick={() => navigate('/fan-groups')}>
+                      {t.findGroups}
                     </button>
-                  </article>
-                ))}
-              </div>
-            )}
-          </section>
+                  </div>
+                ) : (
+                  <div className="discussion-groups-grid">
+                    {groups.map((group) => (
+                      <article
+                        className="discussion-group-card"
+                        key={group.id}
+                      >
+                        <div className="discussion-group-icon">💚</div>
+                        <h3>{group.name}</h3>
+                        <p>{group.description || t.defaultDesc}</p>
+
+                        {unreadCounts[group.id] > 0 && (
+                          <span className="unread-count">
+                            {unreadCounts[group.id]} {t.unread}
+                          </span>
+                        )}
+
+                        <button
+                          className="discussion-enter-chat-btn"
+                          onClick={() => openGroup(group)}
+                        >
+                          {t.openChat}
+                        </button>
+                      </article>
+                    ))}
+                  </div>
+                )}
+              </section>
+            </>
+          )}
         </>
       )}
     </main>

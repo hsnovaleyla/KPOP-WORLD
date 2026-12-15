@@ -1,957 +1,563 @@
 
-/* ================================
-   KPOP WORLD - MAIN DESIGN
-================================ */
+/* K-POP INFORMATION LINK */
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+.kpop-info-link {
+  margin-top: 28px;
+  max-width: 550px;
 }
 
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: 'Noto Sans', Arial, sans-serif;
+.kpop-info-link p {
+  margin-bottom: 13px;
   color: #354c42;
-  background: #f7f3fc;
+  font-size: 16px;
+  line-height: 1.7;
 }
 
-button,
-input,
-textarea,
-select {
-  font: inherit;
-}
-
-button {
-  border: none;
-  cursor: pointer;
+.kpop-info-link a {
+  display: inline-block;
+  padding: 12px 22px;
+  border: 2px solid #214b39;
+  border-radius: 8px;
   background: #214b39;
   color: #ffffff;
+  font-size: 17px;
+  font-weight: 800;
+  text-decoration: underline;
+  cursor: pointer;
   transition: background 0.2s ease, transform 0.2s ease;
 }
 
-button:hover {
+.kpop-info-link a:hover {
   background: #32674c;
+  border-color: #32674c;
+  color: #ffffff;
   transform: translateY(-2px);
 }
 
-a {
-  text-decoration: none;
+/* ADDITIONAL SERVICES — PURPLE THEME & BALANCED ROWS */
+.app .services-section {
+  background: #ffffff !important;
+  max-width: 1460px !important;
+  margin: 0 auto !important;
+  padding: 52px 4% 84px !important;
+  text-align: center !important;
 }
 
-/* ================================
-   NAVIGATION
-================================ */
-
-.navbar {
-  width: 100%;
-  min-height: 90px;
-  padding: 20px 4%;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  background: #ffffff;
-  box-shadow: 0 3px 18px rgba(72, 52, 95, 0.07);
-  position: sticky;
-  top: 0;
-  z-index: 1000;
+.app .services-section .services-main-title {
+  font-size: clamp(38px, 4.4vw, 56px) !important;
+  font-weight: 800 !important;
+  color: #451c73 !important;
+  margin: 0 auto 14px !important;
+  line-height: 1.15 !important;
+  text-align: center !important;
 }
 
-.logo {
-  color: #214b39;
-  font-size: 25px;
-  font-weight: 800;
-  white-space: nowrap;
+.app .services-section .services-uppercase-sub {
+  max-width: 900px !important;
+  margin: 0 auto 42px !important;
+  font-size: 19px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1.4px !important;
+  color: #451c73 !important;
+  line-height: 1.6 !important;
+  text-align: center !important;
 }
 
-.navbar nav {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-wrap: wrap;
-  gap: 22px;
+.app .services-section .services-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 36px !important;
+  max-width: 1420px !important;
+  margin: 0 auto !important;
 }
 
-.navbar nav a {
-  color: #214b39;
-  font-size: 16px;
-  font-weight: 800;
-  white-space: nowrap;
-  transition: color 0.2s ease;
+.app .services-section .service-card {
+  position: relative !important;
+  flex: 0 1 410px !important;
+  width: 410px !important;
+  min-height: 365px !important;
+  padding: 36px 28px !important;
+  background: linear-gradient(155deg, #58288c 0%, #451c73 60%, #37155e 100%) !important;
+  border: 2px solid #7642b3 !important;
+  border-radius: 26px !important;
+  box-shadow: 0 16px 36px rgba(69, 28, 115, 0.25) !important;
+  color: #ffffff !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  text-align: center !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease !important;
 }
 
-.navbar nav a:hover {
-  color: #789b83;
+.app .services-section .service-card:hover {
+  transform: translateY(-7px) scale(1.015) !important;
+  border-color: #f3e8ff !important;
+  box-shadow: 0 22px 46px rgba(69, 28, 115, 0.36) !important;
 }
 
-.navbar-actions {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  flex-shrink: 0;
+.app .services-section .service-icon-box {
+  width: 90px !important;
+  height: 90px !important;
+  margin: 0 auto 14px !important;
+  border-radius: 24px !important;
+  background: linear-gradient(135deg, #ffffff 0%, #f3e8ff 100%) !important;
+  box-shadow: 0 0 0 7px rgba(216, 180, 254, 0.28), 0 12px 24px rgba(20, 8, 38, 0.35) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease !important;
 }
 
-.language-select-wrap {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  min-height: 45px;
-  padding: 0 10px;
-  border: 1px solid #e4dced;
-  border-radius: 12px;
-  background: #faf8fd;
+.app .services-section .service-card:hover .service-icon-box {
+  transform: scale(1.1) rotate(-4deg) !important;
+  box-shadow: 0 0 0 12px rgba(216, 180, 254, 0.38), 0 0 30px rgba(233, 213, 255, 0.9) !important;
 }
 
-.language-icon {
-  color: #604080;
-  font-size: 19px;
-  font-weight: 700;
+.app .services-section .service-icon-sticker {
+  font-size: 44px !important;
+  line-height: 1 !important;
 }
 
-.language-select {
-  max-width: 145px;
-  min-height: 40px;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: #354c42;
-  font-size: 14px;
-  font-weight: 700;
-  cursor: pointer;
+.app .services-section .service-card-title {
+  color: #ffffff !important;
+  font-size: 27px !important;
+  font-weight: 800 !important;
+  margin: 0 auto 10px !important;
+  line-height: 1.25 !important;
+  text-align: center !important;
 }
 
-.language-select:focus {
-  border: none;
-  outline: none;
-  box-shadow: none;
+.app .services-section .service-card-desc {
+  color: #ffffff !important;
+  font-size: 18.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.55 !important;
+  margin: 0 auto 22px !important;
+  flex-grow: 1 !important;
+  text-align: center !important;
 }
 
-.language-select option {
-  color: #354c42;
-  background: #ffffff;
+.app .services-section .service-action-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 168px !important;
+  min-height: 50px !important;
+  margin: 0 auto !important;
+  padding: 12px 30px !important;
+  border-radius: 14px !important;
+  background: #ffffff !important;
+  color: #451c73 !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 8px 20px rgba(20, 8, 38, 0.28) !important;
+  cursor: pointer !important;
 }
 
-.login-btn {
-  padding: 14px 22px;
-  border-radius: 25px;
-  font-size: 15px;
-  font-weight: 800;
-  white-space: nowrap;
+.app .services-section .service-action-btn:hover {
+  background: #f3e8ff !important;
+  color: #214b39 !important;
+  transform: translateY(-2px) scale(1.03) !important;
 }
 
-/* ================================
-   HERO SECTION
-================================ */
+@media (max-width: 860px) {
+  .app .services-section .services-uppercase-sub {
+    font-size: 16px !important;
+  }
 
-.hero {
-  min-height: 490px;
-  padding: 75px 8%;
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  align-items: center;
-  gap: 55px;
-  background: linear-gradient(135deg, #eee5fb, #f8f3fc 55%, #e8f1e9);
+  .app .services-section .service-card {
+    flex: 1 1 100% !important;
+    max-width: 440px !important;
+    width: 100% !important;
+    min-height: 325px !important;
+  }
 }
 
-.hero-content {
-  max-width: 650px;
+/* KPOP SERVICES PURPLE UPDATE */
+.app .services-section .section-label {
+  display: none !important;
 }
 
-.welcome-label,
-.section-label {
-  display: inline-block;
-  color: #66866f;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 2px;
-  margin-bottom: 18px;
+.app .services-section h2,
+.app .services-section .services-main-title {
+  font-size: clamp(38px, 4.4vw, 56px) !important;
+  font-weight: 800 !important;
+  color: #451c73 !important;
+  margin: 0 auto 14px !important;
+  line-height: 1.15 !important;
+  text-align: center !important;
 }
 
-.hero-content h1 {
-  color: #354c42;
-  font-size: clamp(36px, 4.5vw, 57px);
-  line-height: 1.18;
-  margin-bottom: 22px;
+.app .services-section .section-description,
+.app .services-section .services-uppercase-sub {
+  max-width: 900px !important;
+  margin: 0 auto 42px !important;
+  font-size: 19px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1.4px !important;
+  color: #451c73 !important;
+  line-height: 1.6 !important;
+  text-align: center !important;
 }
 
-.hero-content p {
-  max-width: 550px;
-  color: #68756e;
-  font-size: 17px;
-  line-height: 1.8;
+.app .services-section .feature-grid,
+.app .services-section .services-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  gap: 36px !important;
+  max-width: 1420px !important;
+  margin: 0 auto !important;
+  grid-template-columns: unset !important;
 }
 
-/* ================================
-   WELCOME CARD
-================================ */
-
-.welcome-card {
-  width: 100%;
-  max-width: 390px;
-  justify-self: center;
-  padding: 38px 32px;
-  text-align: center;
-  background: #ffffff;
-  border: 1px solid #eee5f7;
-  border-radius: 25px;
-  box-shadow: 0 12px 35px rgba(76, 53, 99, 0.10);
+.app .services-section .feature-card,
+.app .services-section .service-card {
+  position: relative !important;
+  flex: 0 1 410px !important;
+  width: 410px !important;
+  min-height: 365px !important;
+  padding: 36px 28px !important;
+  background: linear-gradient(155deg, #58288c 0%, #451c73 60%, #37155e 100%) !important;
+  border: 2px solid #7642b3 !important;
+  border-radius: 26px !important;
+  box-shadow: 0 16px 36px rgba(69, 28, 115, 0.25) !important;
+  color: #ffffff !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  text-align: center !important;
 }
 
-.music-icon {
-  width: 65px;
-  height: 65px;
-  margin: 0 auto 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 50%;
-  background: #eee7f8;
-  color: #66866f;
-  font-size: 35px;
+.app .services-section .feature-card:hover,
+.app .services-section .service-card:hover {
+  transform: translateY(-7px) scale(1.015) !important;
+  border-color: #f3e8ff !important;
+  box-shadow: 0 22px 46px rgba(69, 28, 115, 0.36) !important;
 }
 
-.welcome-card h2 {
-  color: #354c42;
-  font-size: 24px;
-  margin-bottom: 12px;
+.app .services-section .feature-icon,
+.app .services-section .service-icon-box {
+  width: 90px !important;
+  height: 90px !important;
+  margin: 0 auto 14px !important;
+  border-radius: 24px !important;
+  background: linear-gradient(135deg, #ffffff 0%, #f3e8ff 100%) !important;
+  color: #4c1d95 !important;
+  font-size: 44px !important;
+  box-shadow: 0 0 0 7px rgba(216, 180, 254, 0.28), 0 12px 24px rgba(20, 8, 38, 0.35) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
 }
 
-.welcome-card p {
-  color: #7c7c83;
-  font-size: 15px;
-  margin-bottom: 23px;
+.app .services-section .feature-card h3,
+.app .services-section .service-card-title {
+  color: #ffffff !important;
+  font-size: 27px !important;
+  font-weight: 800 !important;
+  margin: 0 auto 10px !important;
+  line-height: 1.25 !important;
+  text-align: center !important;
 }
 
-.welcome-card button {
-  display: block;
-  width: 100%;
-  min-height: 49px;
-  margin-top: 13px;
-  padding: 13px 18px;
-  border-radius: 13px;
-  font-size: 15px;
-  font-weight: 700;
+.app .services-section .feature-card p,
+.app .services-section .service-card-desc {
+  color: #ffffff !important;
+  font-size: 18.5px !important;
+  font-weight: 600 !important;
+  line-height: 1.55 !important;
+  margin: 0 auto 22px !important;
+  flex-grow: 1 !important;
+  text-align: center !important;
 }
 
-/* ================================
-   GENERAL SECTIONS
-================================ */
-
-.home-section {
-  padding: 85px 8%;
-  text-align: center;
+.app .services-section .card-action,
+.app .services-section .service-action-btn {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 168px !important;
+  min-height: 50px !important;
+  margin: 0 auto !important;
+  padding: 12px 30px !important;
+  border-radius: 14px !important;
+  background: #ffffff !important;
+  color: #451c73 !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 8px 20px rgba(20, 8, 38, 0.28) !important;
+  cursor: pointer !important;
 }
 
-.home-section h2 {
-  color: #354c42;
-  font-size: clamp(27px, 3vw, 36px);
-  margin-bottom: 15px;
+.app .services-section .card-action:hover,
+.app .services-section .service-action-btn:hover {
+  background: #f3e8ff !important;
+  color: #214b39 !important;
+  transform: translateY(-2px) scale(1.03) !important;
 }
 
-.section-description {
-  max-width: 650px;
-  margin: 0 auto 35px;
-  color: #777780;
-  font-size: 16px;
-  line-height: 1.7;
+@media (max-width: 860px) {
+  .app .services-section .feature-card,
+  .app .services-section .service-card {
+    flex: 1 1 100% !important;
+    max-width: 440px !important;
+    width: 100% !important;
+    min-height: 325px !important;
+  }
 }
 
-/* ================================
-   K-POP GROUP SEARCH
-================================ */
-
-.groups-section {
-  background: #ffffff;
-}
-
-.large-search {
-  width: 100%;
-  max-width: 620px;
-  min-height: 60px;
-  margin: 30px auto 18px;
-  padding: 0 20px;
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  background: #ffffff;
-  border: 2px solid #604080;
-  border-radius: 16px;
-  box-shadow: 0 5px 20px rgba(70, 50, 90, 0.06);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
-}
-
-.large-search:focus-within {
-  border-color: #45256d;
-  box-shadow: 0 0 0 4px rgba(96, 64, 128, 0.12);
-}
-
-.large-search span {
-  color: #604080;
-  font-size: 29px;
-}
-
-.large-search input {
-  width: 100%;
-  height: 54px;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: #354c42;
-  font-size: 16px;
-}
-
-.large-search input:focus {
-  border: none;
-  outline: none;
-  box-shadow: none;
-}
-
-.search-note {
-  color: #85818b;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-.wiki-results {
-  width: 100%;
-  max-width: 850px;
-  margin: 25px auto;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 18px;
-  text-align: left;
-}
-
-.wiki-result-card {
-  padding: 23px;
-  background: #faf8fd;
-  border: 1px solid #e8deef;
-  border-radius: 16px;
-}
-
-.wiki-result-card h3 {
-  color: #354c42;
-  font-size: 18px;
-  margin-bottom: 10px;
-}
-
-.wiki-result-card p {
-  color: #777780;
-  font-size: 14px;
-  line-height: 1.65;
-  margin-bottom: 16px;
-}
-
-.wiki-result-card a,
-.weverse-search-link a {
-  display: inline-block;
-  padding: 10px 17px;
-  border-radius: 10px;
-  background: #214b39;
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  transition: background 0.2s ease;
-}
-
-.wiki-result-card a:hover,
-.weverse-search-link a:hover {
-  background: #32674c;
-}
-
-.wiki-status {
-  margin: 22px auto;
-  color: #604080;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.wiki-error {
-  color: #a13f45;
-}
-
-.wiki-disclaimer {
-  max-width: 750px;
-  margin: 20px auto;
-  color: #8a8490;
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.weverse-search-link {
-  max-width: 650px;
-  margin: 30px auto 0;
-  padding: 22px;
-  background: #f7f3fc;
-  border-radius: 16px;
-}
-
-.weverse-search-link p {
-  margin-bottom: 15px;
-  color: #68756e;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
-/* ================================
-   FAN GROUPS AND SERVICE CARDS
-================================ */
-
-.fan-section {
-  background: #f7f3fc;
-}
-
+/* KPOP SERVICES PURE WHITE, LARGER TEXT, EXTRA SPACING & WATER RIPPLES */
+html,
+body,
+#root,
+.app,
+.app .services-section,
 .services-section {
-  background: #ffffff;
+  background-color: #ffffff !important;
+  background: #ffffff !important;
 }
 
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 25px;
-  max-width: 1150px;
-  margin: 40px auto 0;
+.app .services-section {
+  max-width: 1480px !important;
+  margin: 0 auto !important;
+  padding: 20px 4% 96px !important;
+  text-align: center !important;
 }
 
-.feature-card {
-  min-height: 270px;
-  padding: 32px 25px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  background: #ffffff;
-  border: 1px solid #eee7f5;
-  border-radius: 20px;
-  box-shadow: 0 7px 24px rgba(70, 50, 90, 0.06);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+.app .services-section .services-main-title,
+.app .services-section h2 {
+  font-size: clamp(44px, 5vw, 66px) !important;
+  font-weight: 800 !important;
+  color: #451c73 !important;
+  margin: 0 auto 14px !important;
+  padding-top: 0 !important;
+  line-height: 1.12 !important;
+  text-align: center !important;
 }
 
-.feature-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 12px 28px rgba(70, 50, 90, 0.11);
+.app .services-section .services-uppercase-sub,
+.app .services-section .section-description {
+  max-width: 980px !important;
+  margin: 0 auto 54px !important;
+  font-size: 22px !important;
+  font-weight: 800 !important;
+  text-transform: uppercase !important;
+  letter-spacing: 1.5px !important;
+  color: #451c73 !important;
+  line-height: 1.6 !important;
+  text-align: center !important;
 }
 
-.feature-icon {
-  width: 65px;
-  height: 65px;
-  margin: 0 auto 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #eee8f8;
-  border-radius: 18px;
-  color: #66866f;
-  font-size: 30px;
-  flex-shrink: 0;
+.app .services-section .services-grid,
+.app .services-section .feature-grid {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  justify-content: center !important;
+  align-items: center !important;
+  column-gap: 44px !important;
+  row-gap: 64px !important;
+  max-width: 1440px !important;
+  margin: 0 auto !important;
+  grid-template-columns: unset !important;
 }
 
-.feature-card h3 {
-  color: #354c42;
-  font-size: 20px;
-  margin-bottom: 13px;
+.app .services-section .service-card,
+.app .services-section .feature-card {
+  position: relative !important;
+  overflow: hidden !important;
+  flex: 0 1 415px !important;
+  width: 415px !important;
+  min-height: 375px !important;
+  padding: 38px 30px !important;
+  background: linear-gradient(155deg, #58288c 0%, #451c73 60%, #37155e 100%) !important;
+  border: 2px solid #7642b3 !important;
+  border-radius: 26px !important;
+  box-shadow: 0 16px 36px rgba(69, 28, 115, 0.24) !important;
+  color: #ffffff !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  text-align: center !important;
+  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease !important;
 }
 
-.feature-card p {
-  color: #777780;
-  font-size: 15px;
-  line-height: 1.7;
-  flex-grow: 1;
+.app .services-section .service-card:nth-child(4),
+.app .services-section .service-card:nth-child(5),
+.app .services-section .feature-card:nth-child(4),
+.app .services-section .feature-card:nth-child(5) {
+  margin-top: 12px !important;
 }
 
-.card-action {
-  min-width: 125px;
-  min-height: 43px;
-  margin-top: 22px;
-  padding: 11px 22px;
-  border-radius: 11px;
-  background: #214b39;
-  color: #ffffff;
-  font-size: 14px;
-  font-weight: 700;
+.app .services-section .service-card::before,
+.app .services-section .service-card::after,
+.app .services-section .feature-card::before,
+.app .services-section .feature-card::after {
+  content: '' !important;
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: 150px !important;
+  height: 150px !important;
+  border-radius: 50% !important;
+  transform: translate(-50%, -50%) scale(0.2) !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+  z-index: 0 !important;
 }
 
-.card-action:hover {
-  background: #32674c;
+.app .services-section .service-card::before,
+.app .services-section .feature-card::before {
+  border: 3px solid rgba(243, 232, 255, 0.82) !important;
+  background: radial-gradient(circle, rgba(233, 213, 255, 0.32) 0%, transparent 72%) !important;
 }
 
-/* ================================
-   ADDITIONAL SERVICES
-================================ */
-
-.services-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+.app .services-section .service-card::after,
+.app .services-section .feature-card::after {
+  border: 2.5px solid rgba(216, 180, 254, 0.72) !important;
 }
 
-.service-card {
-  background: #faf8fd;
+.app .services-section .service-card:hover,
+.app .services-section .feature-card:hover {
+  transform: translateY(-7px) scale(1.015) !important;
+  border-color: #f3e8ff !important;
+  box-shadow: 0 22px 46px rgba(69, 28, 115, 0.36) !important;
 }
 
-/* ================================
-   OFFICIAL APPS
-================================ */
-
-.apps-section {
-  background: #f1ebf9;
+.app .services-section .service-card:hover::before,
+.app .services-section .feature-card:hover::before {
+  animation: serviceWaterWaveA 1.35s ease-out infinite !important;
 }
 
-.apps-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  max-width: 800px;
+.app .services-section .service-card:hover::after,
+.app .services-section .feature-card:hover::after {
+  animation: serviceWaterWaveB 1.35s ease-out 0.45s infinite !important;
 }
 
-.app-card {
-  background: #ffffff;
-}
-
-.app-symbol {
-  width: 65px;
-  height: 65px;
-  margin: 0 auto 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 18px;
-  background: #e9e1f5;
-  color: #214b39;
-  font-size: 30px;
-  font-weight: 800;
-}
-
-.app-card a {
-  display: inline-block;
-  margin-top: 20px;
-  padding: 12px 24px;
-  border-radius: 12px;
-  background: #214b39;
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 700;
-}
-
-.app-card a:hover {
-  background: #32674c;
-}
-
-/* ================================
-   SPOTIFY SECTION
-================================ */
-
-#music {
-  padding: 65px 8%;
-  background: #f7f3fc;
-}
-
-#music h1,
-#music h2,
-#music h3 {
-  color: #354c42;
-}
-
-#music input {
-  min-height: 48px;
-  padding: 12px 16px;
-  border: 2px solid #604080;
-  border-radius: 12px;
-  background: #ffffff;
-  color: #354c42;
-  font-size: 15px;
-}
-
-#music input:focus {
-  border-color: #45256d;
-  outline: none;
-  box-shadow: 0 0 0 4px rgba(96, 64, 128, 0.12);
-}
-
-#music button {
-  min-height: 45px;
-  padding: 11px 20px;
-  border-radius: 12px;
-  font-weight: 700;
-}
-
-/* ================================
-   FEATURE INFORMATION MODAL
-================================ */
-
-.feature-modal-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 110;
-  padding: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: rgba(39, 35, 48, 0.55);
-  backdrop-filter: blur(5px);
-}
-
-.feature-modal-card {
-  position: relative;
-  width: 100%;
-  max-width: 430px;
-  padding: 42px 32px 32px;
-  text-align: center;
-  background: #ffffff;
-  border: 1px solid #eee5f7;
-  border-radius: 23px;
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
-}
-
-.feature-modal-icon {
-  width: 62px;
-  height: 62px;
-  margin: 0 auto 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-radius: 18px;
-  background: #eee8f8;
-  color: #66866f;
-  font-size: 30px;
-}
-
-.feature-modal-card h2 {
-  color: #354c42;
-  font-size: 24px;
-  margin-bottom: 14px;
-}
-
-.feature-modal-card p {
-  color: #777780;
-  font-size: 15px;
-  line-height: 1.7;
-}
-
-/* ================================
-   FOOTER
-================================ */
-
-.home-footer {
-  padding: 45px 20px;
-  text-align: center;
-  background: #eae2f5;
-  color: #66736a;
-}
-
-.home-footer h2 {
-  color: #214b39;
-  font-size: 25px;
-  margin-bottom: 12px;
-}
-
-.home-footer p {
-  margin-bottom: 18px;
-  font-size: 15px;
-}
-
-.home-footer span {
-  font-size: 13px;
-}
-
-/* ================================
-   LOGIN AND SIGNUP OVERLAY
-================================ */
-
-.auth-overlay {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  padding: 20px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow-y: auto;
-  background: rgba(39, 35, 48, 0.55);
-  backdrop-filter: blur(5px);
-}
-
-.auth-card {
-  position: relative;
-  width: 100%;
-  max-width: 440px;
-  max-height: 90vh;
-  overflow-y: auto;
-  padding: 38px 32px;
-  background: #ffffff;
-  border-radius: 23px;
-  box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
-}
-
-.auth-card h2 {
-  color: #354c42;
-  text-align: center;
-  font-size: 27px;
-  margin-bottom: 12px;
-}
-
-.auth-card > p {
-  color: #777780;
-  text-align: center;
-  font-size: 14px;
-  line-height: 1.6;
-  margin-bottom: 22px;
-}
-
-.close-btn {
-  position: absolute;
-  top: 13px;
-  right: 17px;
-  width: 35px;
-  height: 35px;
-  border-radius: 50%;
-  font-size: 24px;
-}
-
-.auth-card form {
-  display: flex;
-  flex-direction: column;
-  gap: 13px;
-}
-
-.auth-card input {
-  width: 100%;
-  min-height: 49px;
-  padding: 13px 15px;
-  border: 1px solid #ded6e8;
-  border-radius: 11px;
-  background: #ffffff;
-  color: #354c42;
-  font-size: 15px;
-}
-
-.auth-card input:focus {
-  border-color: #214b39;
-  outline: none;
-  box-shadow: 0 0 0 3px rgba(33, 75, 57, 0.13);
-}
-
-.auth-submit {
-  width: 100%;
-  min-height: 49px;
-  margin-top: 7px;
-  border-radius: 12px;
-  font-size: 16px;
-  font-weight: 700;
-}
-
-.auth-submit:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-  transform: none;
-}
-
-.auth-message {
-  color: #a13f45;
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.auth-switch {
-  margin-top: 22px;
-  text-align: center;
-  color: #777780;
-  font-size: 14px;
-}
-
-.auth-switch button {
-  padding: 4px;
-  background: transparent;
-  color: #214b39;
-  font-weight: 800;
-}
-
-.auth-switch button:hover {
-  background: transparent;
-  color: #66866f;
-  transform: none;
-}
-
-/* ================================
-   FOCUS AND INPUT COLORS
-================================ */
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible,
-select:focus-visible {
-  outline: 3px solid #66866f;
-  outline-offset: 3px;
-}
-
-input,
-textarea,
-select {
-  accent-color: #214b39;
-}
-
-input:focus,
-textarea:focus,
-select:focus {
-  border-color: #214b39;
-}
-
-/* Keep the language selector's own design */
-.language-select:focus {
-  border: none;
-  outline: none;
-  box-shadow: none;
-}
-
-/* ================================
-   RESPONSIVE DESIGN
-================================ */
-
-@media (max-width: 1150px) {
-  .navbar {
-    flex-wrap: wrap;
-    justify-content: center;
+@keyframes serviceWaterWaveA {
+  0% {
+    opacity: 0.95;
+    transform: translate(-50%, -50%) scale(0.35);
   }
-
-  .navbar nav {
-    order: 3;
-    width: 100%;
-    gap: 20px;
+  70% {
+    opacity: 0.5;
   }
-
-  .navbar-actions {
-    margin-left: auto;
-  }
-
-  .hero {
-    padding: 65px 6%;
-    gap: 30px;
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(4.4);
   }
 }
 
-@media (max-width: 760px) {
-  .navbar {
-    padding: 18px 5%;
+@keyframes serviceWaterWaveB {
+  0% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%) scale(0.25);
   }
-
-  .navbar nav {
-    gap: 16px;
+  75% {
+    opacity: 0.45;
   }
-
-  .navbar nav a {
-    font-size: 15px;
-  }
-
-  .navbar-actions {
-    margin: 0 auto;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    text-align: center;
-    padding: 55px 6%;
-  }
-
-  .hero-content {
-    margin: 0 auto;
-  }
-
-  .hero-content p {
-    margin: 0 auto;
-  }
-
-  .welcome-card {
-    max-width: 430px;
-  }
-
-  .home-section {
-    padding: 65px 6%;
-  }
-
-  .feature-grid,
-  .services-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .apps-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .wiki-results {
-    grid-template-columns: 1fr;
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(3.8);
   }
 }
 
-@media (max-width: 520px) {
-  .logo {
-    font-size: 21px;
-  }
-
-  .navbar {
-    gap: 15px;
-  }
-
-  .navbar nav {
-    gap: 13px;
-  }
-
-  .navbar nav a {
-    font-size: 14px;
-    font-weight: 800;
-  }
-
-  .navbar-actions {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .language-select {
-    max-width: 155px;
-  }
-
-  .login-btn {
-    padding: 11px 18px;
-  }
-
-  .hero {
-    padding: 45px 5%;
-  }
-
-  .hero-content h1 {
-    font-size: 35px;
-  }
-
-  .hero-content p {
-    font-size: 15px;
-  }
-
-  .welcome-card {
-    padding: 30px 22px;
-  }
-
-  .feature-grid,
-  .services-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .home-section {
-    padding: 55px 5%;
-  }
-
-  .auth-card {
-    padding: 35px 22px;
-  }
-
-  .feature-modal-card {
-    padding: 38px 22px 25px;
-  }
+.app .services-section .service-card > *,
+.app .services-section .feature-card > * {
+  position: relative !important;
+  z-index: 2 !important;
 }
 
-/* Visit Weverse button - larger size */
-.weverse-search-link a {
-  padding: 15px 30px;
-  min-height: 52px;
-  font-size: 16px;
-  font-weight: 800;
+.app .services-section .service-icon-box,
+.app .services-section .feature-icon {
+  width: 94px !important;
+  height: 94px !important;
+  margin: 0 auto 14px !important;
+  border-radius: 24px !important;
+  background: linear-gradient(135deg, #ffffff 0%, #f3e8ff 100%) !important;
+  color: #4c1d95 !important;
+  box-shadow: 0 0 0 7px rgba(216, 180, 254, 0.28), 0 12px 24px rgba(20, 8, 38, 0.35) !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease !important;
+}
+
+.app .services-section .service-card:hover .service-icon-box,
+.app .services-section .feature-card:hover .feature-icon {
+  transform: scale(1.1) rotate(-4deg) !important;
+  box-shadow: 0 0 0 12px rgba(216, 180, 254, 0.38), 0 0 30px rgba(233, 213, 255, 0.9) !important;
+}
+
+.app .services-section .service-icon-sticker,
+.app .services-section .feature-icon {
+  font-size: 46px !important;
+  line-height: 1 !important;
+}
+
+.app .services-section .service-card-title,
+.app .services-section .feature-card h3 {
+  color: #ffffff !important;
+  font-size: 28px !important;
+  font-weight: 800 !important;
+  margin: 0 auto 10px !important;
+  line-height: 1.25 !important;
+  text-align: center !important;
+}
+
+.app .services-section .service-card-desc,
+.app .services-section .feature-card p {
+  color: #ffffff !important;
+  font-size: 19px !important;
+  font-weight: 600 !important;
+  line-height: 1.55 !important;
+  margin: 0 auto 22px !important;
+  flex-grow: 1 !important;
+  text-align: center !important;
+}
+
+.app .services-section .service-action-btn,
+.app .services-section .card-action {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-width: 172px !important;
+  min-height: 52px !important;
+  margin: 0 auto !important;
+  padding: 12px 30px !important;
+  border-radius: 14px !important;
+  background: #ffffff !important;
+  color: #451c73 !important;
+  font-size: 18px !important;
+  font-weight: 800 !important;
+  box-shadow: 0 8px 20px rgba(20, 8, 38, 0.28) !important;
+  cursor: pointer !important;
+}
+
+.app .services-section .service-action-btn:hover,
+.app .services-section .card-action:hover {
+  background: #f3e8ff !important;
+  color: #214b39 !important;
+  transform: translateY(-2px) scale(1.03) !important;
+}
+
+@media (max-width: 860px) {
+  .app .services-section .services-uppercase-sub,
+  .app .services-section .section-description {
+    font-size: 17px !important;
+  }
+
+  .app .services-section .service-card,
+  .app .services-section .feature-card {
+    flex: 1 1 100% !important;
+    max-width: 440px !important;
+    width: 100% !important;
+    min-height: 330px !important;
+  }
 }

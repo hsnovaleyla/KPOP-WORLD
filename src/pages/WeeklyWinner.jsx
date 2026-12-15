@@ -1,294 +1,329 @@
-
 import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../supabaseClient'
 import './WeeklyWinner.css'
 
-const translations = {
+const LOCAL_SCORES_KEY = 'kpop_world_weekly_scores_v1'
+
+const i18n = {
   az: {
     back: '← Geri',
-    title: 'Həftənin qalibləri',
-    loading: 'Nəticələr yüklənir...',
-    congratulations: 'Təbrik edirik!',
-    winner: 'Həftənin qalibi',
-    points: 'xal',
-    shareTitle: 'Fan Discussions ilə paylaş',
-    chooseGroups: 'Fan qruplarını seç',
-    selected: 'qrup seçilib',
-    share: 'Paylaş',
-    sharing: 'Paylaşılır...',
-    noWinner: 'Bu həftə hələ qalib yoxdur.',
-    noGroups: 'Siz heç bir fan qrupunun üzvü deyilsiniz. Nəticə paylaşmaq üçün əvvəlcə qrupa qoşulun.',
-    noSelection: 'Paylaşmaq üçün ən azı bir qrup seçin.',
-    login: 'Paylaşmaq üçün əvvəlcə hesabınıza daxil olun.',
-    notEligible: 'Bu həftə qalib nəticəsi olmadığı üçün paylaşma mümkün deyil.',
-    notMember: 'Siz seçdiyiniz fan qrupunun üzvü deyilsiniz.',
-    success: 'Qalibin nəticəsi seçilmiş qruplarda uğurla paylaşıldı!',
-    error: 'Qalibin nəticəsini paylaşmaq mümkün olmadı.',
-    loadError: 'Qalibin nəticəsini yükləmək mümkün olmadı.',
-    noGroupOptions: 'Əlçatan fan qrupu yoxdur.',
-    winnerPost: '🏆 Həftənin qalibi: ',
-    winnerCongratulations: '! Təbrik edirik! 🎉',
-    tiedWinners: 'Həftənin qalibləri'
+    titleText: 'Həftənin qalibləri',
+    sundayNote: 'Hər həftənin qalibi bazar günü təyin olunur.',
+    notWinnerSunday: 'Bu həftənin qalibi siz olmadınız.',
+    loading: 'Yüklənir...',
+    congrats: 'Təbriklər!',
+    shareBtn: 'Paylaş',
+    sharingBtn: 'Paylaşılır...',
+    shareWithGroups: 'Fan qrupları ilə paylaş',
+    groupInputPlaceholder: 'Hansı fan qrupu ilə paylaşmaq istəyirsən? Qrup adını yaz...',
+    addGroupBtn: 'Əlavə et',
+    noMatchingGroups: 'Uyğun fan qrupu tapılmadı.',
+    selectedCount: (n) => `${n} qrup seçildi`,
+    loadError: 'Qalibi yükləmək mümkün olmadı.',
+    loginFirst: 'Zəhmət olmasa əvvəlcə daxil ol.',
+    shareError: (msg) => `Paylaşmaq mümkün olmadı: ${msg}`,
+    shareSuccess: (n) => `Qalib ${n} fan qrupunda uğurla paylaşıldı!`,
+    pointsUnit: 'xal'
   },
   en: {
     back: '← Back',
-    title: 'Weekly Winners',
-    loading: 'Loading results...',
-    congratulations: 'Congratulations!',
-    winner: 'Weekly Winner',
-    points: 'points',
-    shareTitle: 'Share with Fan Discussions',
-    chooseGroups: 'Choose fan groups',
-    selected: 'group(s) selected',
-    share: 'Share',
-    sharing: 'Sharing...',
-    noWinner: 'There is no winner this week yet.',
-    noGroups: 'You are not a member of any fan group. Join a group before sharing results.',
-    noSelection: 'Select at least one group to share.',
-    login: 'Please log in before sharing.',
-    notEligible: 'Sharing is unavailable because there is no eligible winner this week.',
-    notMember: 'You are not a member of the selected fan group.',
-    success: 'The winner result was successfully shared in the selected groups!',
-    error: 'Could not share the winner result.',
-    loadError: 'Could not load the winner result.',
-    noGroupOptions: 'No accessible fan groups.',
-    winnerPost: '🏆 Weekly Winner: ',
-    winnerCongratulations: '! Congratulations! 🎉',
-    tiedWinners: 'Weekly Winners'
-  },
-  ru: {
-    back: '← Назад',
-    title: 'Победители недели',
-    loading: 'Загрузка результатов...',
-    congratulations: 'Поздравляем!',
-    winner: 'Победитель недели',
-    points: 'баллов',
-    shareTitle: 'Поделиться в Fan Discussions',
-    chooseGroups: 'Выберите фан-группы',
-    selected: 'групп выбрано',
-    share: 'Поделиться',
-    sharing: 'Публикация...',
-    noWinner: 'На этой неделе победителя пока нет.',
-    noGroups: 'Вы не состоите ни в одной фан-группе. Вступите в группу, чтобы делиться результатами.',
-    noSelection: 'Выберите хотя бы одну группу для публикации.',
-    login: 'Сначала войдите в свой аккаунт.',
-    notEligible: 'Публикация недоступна, так как на этой неделе нет подходящего победителя.',
-    notMember: 'Вы не состоите в выбранной фан-группе.',
-    success: 'Результат победителя успешно опубликован в выбранных группах!',
-    error: 'Не удалось опубликовать результат победителя.',
-    loadError: 'Не удалось загрузить результат победителя.',
-    noGroupOptions: 'Нет доступных фан-групп.',
-    winnerPost: '🏆 Победитель недели: ',
-    winnerCongratulations: '! Поздравляем! 🎉',
-    tiedWinners: 'Победители недели'
-  },
-  es: {
-    back: '← Volver',
-    title: 'Ganadores de la semana',
-    loading: 'Cargando resultados...',
-    congratulations: '¡Felicidades!',
-    winner: 'Ganador de la semana',
-    points: 'puntos',
-    shareTitle: 'Compartir en Fan Discussions',
-    chooseGroups: 'Elegir grupos de fans',
-    selected: 'grupo(s) seleccionado(s)',
-    share: 'Compartir',
-    sharing: 'Compartiendo...',
-    noWinner: 'Todavía no hay ganador esta semana.',
-    noGroups: 'No eres miembro de ningún grupo de fans. Únete a un grupo antes de compartir resultados.',
-    noSelection: 'Selecciona al menos un grupo para compartir.',
-    login: 'Inicia sesión antes de compartir.',
-    notEligible: 'No se puede compartir porque no hay un ganador válido esta semana.',
-    notMember: 'No eres miembro del grupo de fans seleccionado.',
-    success: '¡El resultado del ganador se compartió correctamente en los grupos seleccionados!',
-    error: 'No se pudo compartir el resultado del ganador.',
-    loadError: 'No se pudo cargar el resultado del ganador.',
-    noGroupOptions: 'No hay grupos de fans disponibles.',
-    winnerPost: '🏆 Ganador de la semana: ',
-    winnerCongratulations: '! ¡Felicidades! 🎉',
-    tiedWinners: 'Ganadores de la semana'
+    titleText: 'Weekly Winner',
+    sundayNote: 'Each week’s winner is determined on Sunday.',
+    notWinnerSunday: 'You were not this week’s winner.',
+    loading: 'Loading...',
+    congrats: 'Congratulations!',
+    shareBtn: 'Share',
+    sharingBtn: 'Sharing...',
+    shareWithGroups: 'Share with Fan Groups',
+    groupInputPlaceholder: 'Which fan group do you want to share with? Type a group name...',
+    addGroupBtn: 'Add',
+    noMatchingGroups: 'No matching fan groups found.',
+    selectedCount: (n) => `${n} group(s) selected`,
+    loadError: 'Could not load the winner.',
+    loginFirst: 'Please log in first.',
+    shareError: (msg) => `Could not share the winner: ${msg}`,
+    shareSuccess: (n) => `Winner shared successfully in ${n} fan group(s)!`,
+    pointsUnit: 'points'
   },
   ko: {
     back: '← 뒤로',
-    title: '주간 우승자',
-    loading: '결과를 불러오는 중...',
-    congratulations: '축하합니다!',
-    winner: '이번 주 우승자',
-    points: '포인트',
-    shareTitle: 'Fan Discussions에 공유하기',
-    chooseGroups: '팬 그룹 선택',
-    selected: '개 그룹 선택됨',
-    share: '공유하기',
-    sharing: '공유 중...',
-    noWinner: '이번 주에는 아직 우승자가 없습니다.',
-    noGroups: '가입한 팬 그룹이 없습니다. 결과를 공유하려면 먼저 그룹에 가입하세요.',
-    noSelection: '공유할 그룹을 하나 이상 선택하세요.',
-    login: '공유하려면 먼저 로그인하세요.',
-    notEligible: '이번 주에 적격한 우승자가 없어 공유할 수 없습니다.',
-    notMember: '선택한 팬 그룹의 회원이 아닙니다.',
-    success: '선택한 그룹에 우승자 결과가 성공적으로 공유되었습니다!',
-    error: '우승자 결과를 공유할 수 없습니다.',
-    loadError: '우승자 결과를 불러올 수 없습니다.',
-    noGroupOptions: '이용할 수 있는 팬 그룹이 없습니다.',
-    winnerPost: '🏆 이번 주 우승자: ',
-    winnerCongratulations: '! 축하합니다! 🎉',
-    tiedWinners: '이번 주 공동 우승자'
+    titleText: '주간 우승자',
+    sundayNote: '매주 우승자는 일요일에 결정됩니다.',
+    notWinnerSunday: '이번 주 우승자가 아닙니다.',
+    loading: '불러오는 중...',
+    congrats: '축하합니다!',
+    shareBtn: '공유',
+    sharingBtn: '공유 중...',
+    shareWithGroups: '팬 그룹과 공유하기',
+    groupInputPlaceholder: '어떤 팬 그룹과 공유할까요? 그룹 이름을 입력하세요...',
+    addGroupBtn: '추가',
+    noMatchingGroups: '일치하는 팬 그룹이 없습니다.',
+    selectedCount: (n) => `${n}개 그룹 선택됨`,
+    loadError: '우승자를 불러올 수 없습니다.',
+    loginFirst: '먼저 로그인해 주세요.',
+    shareError: (msg) => `공유할 수 없습니다: ${msg}`,
+    shareSuccess: (n) => `${n}개 팬 그룹에 우승자가 공유되었습니다!`,
+    pointsUnit: '점'
+  },
+  es: {
+    back: '← Atrás',
+    titleText: 'Ganador semanal',
+    sundayNote: 'El ganador de cada semana se determina el domingo.',
+    notWinnerSunday: 'No fuiste el ganador de esta semana.',
+    loading: 'Cargando...',
+    congrats: '¡Felicidades!',
+    shareBtn: 'Compartir',
+    sharingBtn: 'Compartiendo...',
+    shareWithGroups: 'Compartir con grupos de fans',
+    groupInputPlaceholder: '¿Con qué grupo de fans quieres compartir? Escribe el nombre...',
+    addGroupBtn: 'Añadir',
+    noMatchingGroups: 'No se encontraron grupos de fans.',
+    selectedCount: (n) => `${n} grupo(s) seleccionado(s)`,
+    loadError: 'No se pudo cargar el ganador.',
+    loginFirst: 'Inicia sesión primero.',
+    shareError: (msg) => `No se pudo compartir al ganador: ${msg}`,
+    shareSuccess: (n) => `¡Ganador compartido en ${n} grupo(s) de fans!`,
+    pointsUnit: 'puntos'
+  },
+  ru: {
+    back: '← Назад',
+    titleText: 'Победитель недели',
+    sundayNote: 'Победитель каждой недели определяется в воскресенье.',
+    notWinnerSunday: 'Вы не стали победителем этой недели.',
+    loading: 'Загрузка...',
+    congrats: 'Поздравляем!',
+    shareBtn: 'Поделиться',
+    sharingBtn: 'Публикация...',
+    shareWithGroups: 'Поделиться с фан-группами',
+    groupInputPlaceholder: 'С какой фан-группой хотите поделиться? Введите название...',
+    addGroupBtn: 'Добавить',
+    noMatchingGroups: 'Подходящие фан-группы не найдены.',
+    selectedCount: (n) => `Выбрано групп: ${n}`,
+    loadError: 'Не удалось загрузить победителя.',
+    loginFirst: 'Сначала войдите в аккаунт.',
+    shareError: (msg) => `Не удалось поделиться победителем: ${msg}`,
+    shareSuccess: (n) => `Победитель опубликован в фан-группах (${n})!`,
+    pointsUnit: 'очков'
   }
 }
 
-// Same Monday-based week key used by Games.jsx.
-function getCurrentWeekKey() {
-  const today = new Date()
-  const monday = new Date(
-    today.getFullYear(),
-    today.getMonth(),
-    today.getDate()
-  )
+const detectLanguage = () => {
+  const selectEl = document.querySelector('select.language-select, select[aria-label*="language" i], select')
+  const candidates = [
+    selectEl?.value,
+    localStorage.getItem('kpop-world-language'),
+    localStorage.getItem('lang'),
+    localStorage.getItem('language'),
+    localStorage.getItem('kpop_lang'),
+    localStorage.getItem('selectedLanguage'),
+    localStorage.getItem('appLanguage'),
+    document.documentElement.lang
+  ].filter(Boolean)
 
-  const day = monday.getDay()
-  const difference = day === 0 ? -6 : 1 - day
+  for (const val of candidates) {
+    const code = String(val).trim().slice(0, 2).toLowerCase()
+    if (i18n[code]) return code
+  }
+  return 'az'
+}
 
-  monday.setDate(monday.getDate() + difference)
+const getWeekCycleInfo = () => {
+  const now = new Date()
+  const day = now.getDay() // 0 = Sunday
+  const isSunday = day === 0
+
+  const monday = new Date(now)
+  monday.setDate(now.getDate() - (isSunday ? 6 : day - 1))
+  monday.setHours(0, 0, 0, 0)
 
   const year = monday.getFullYear()
   const month = String(monday.getMonth() + 1).padStart(2, '0')
   const date = String(monday.getDate()).padStart(2, '0')
+  const currentWeekKey = `${year}-${month}-${date}`
 
-  return `${year}-${month}-${date}`
+  return { currentWeekKey, isSunday }
+}
+
+const readAllLocalScores = () => {
+  try {
+    const raw = JSON.parse(localStorage.getItem(LOCAL_SCORES_KEY) || '{}')
+    const rows = []
+    Object.entries(raw).forEach(([uid, list]) => {
+      if (Array.isArray(list)) {
+        list.forEach(item => {
+          rows.push({ ...item, user_id: item.user_id || uid })
+        })
+      }
+    })
+    return rows
+  } catch {
+    return []
+  }
 }
 
 export default function WeeklyWinner() {
   const navigate = useNavigate()
-
-  const [winners, setWinners] = useState([])
+  const [lang, setLang] = useState(detectLanguage)
+  const [isSunday, setIsSunday] = useState(() => getWeekCycleInfo().isSunday)
+  const [isCurrentUserWinner, setIsCurrentUserWinner] = useState(false)
+  const [winner, setWinner] = useState(null)
   const [groups, setGroups] = useState([])
   const [selectedGroups, setSelectedGroups] = useState([])
-  const [dropdownOpen, setDropdownOpen] = useState(false)
+  const [groupQuery, setGroupQuery] = useState('')
   const [loading, setLoading] = useState(true)
   const [sharing, setSharing] = useState(false)
   const [message, setMessage] = useState('')
-  const [messageType, setMessageType] = useState('')
-  const [language, setLanguage] = useState(() => {
-    const savedLanguage = localStorage.getItem('kpop-world-language')
-    return translations[savedLanguage] ? savedLanguage : 'en'
-  })
+  const [fireworkBurst, setFireworkBurst] = useState(false)
 
-  const t = translations[language] || translations.en
+  const t = i18n[lang] || i18n.az
 
   useEffect(() => {
-    loadWinnerAndGroups()
-
-    const handleLanguageChange = () => {
-      const savedLanguage = localStorage.getItem('kpop-world-language')
-      setLanguage(
-        translations[savedLanguage] ? savedLanguage : 'en'
-      )
+    const syncLang = () => {
+      const next = detectLanguage()
+      setLang(prev => (prev === next ? prev : next))
+      setIsSunday(getWeekCycleInfo().isSunday)
     }
 
-    window.addEventListener('storage', handleLanguageChange)
-    window.addEventListener('languageChanged', handleLanguageChange)
+    syncLang()
+    window.addEventListener('storage', syncLang)
+    window.addEventListener('change', syncLang)
+    window.addEventListener('languagechange', syncLang)
+    window.addEventListener('langchange', syncLang)
+
+    const observer = new MutationObserver(syncLang)
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ['lang']
+    })
+
+    const timer = setInterval(syncLang, 250)
 
     return () => {
-      window.removeEventListener('storage', handleLanguageChange)
-      window.removeEventListener('languageChanged', handleLanguageChange)
+      window.removeEventListener('storage', syncLang)
+      window.removeEventListener('change', syncLang)
+      window.removeEventListener('languagechange', syncLang)
+      window.removeEventListener('langchange', syncLang)
+      observer.disconnect()
+      clearInterval(timer)
     }
   }, [])
 
   async function loadWinnerAndGroups() {
     setLoading(true)
     setMessage('')
-    setMessageType('')
+    setIsCurrentUserWinner(false)
+    setWinner(null)
 
-    const weekKey = getCurrentWeekKey()
+    const { currentWeekKey, isSunday: sundayNow } = getWeekCycleInfo()
+    setIsSunday(sundayNow)
 
-    // Load only scores from the current week.
-    const { data: profiles, error: profileError } = await supabase
-      .from('member_profiles')
-      .select('user_id, display_name')
+    const { data: authData } = await supabase.auth.getUser()
+    const user = authData?.user || null
 
-    const { data: scores, error: scoreError } = await supabase
-      .from('game_scores')
-      .select('user_id, score, week_key')
-      .eq('week_key', weekKey)
+    const { data: profileRows, error: profileError } = await supabase
+      .from('profiles')
+      .select('auth_user_id, username')
 
-    if (profileError || scoreError) {
+    if (profileError) {
       setMessage(t.loadError)
-      setMessageType('error')
       setLoading(false)
       return
     }
 
-    // Calculate current-week totals only.
-    const totals = {}
-
-    ;(scores || []).forEach((item) => {
-      totals[item.user_id] =
-        (totals[item.user_id] || 0) + Number(item.score || 0)
+    const usernameMap = new Map()
+    ;(profileRows || []).forEach((row) => {
+      const uid = row.auth_user_id
+      const uname = String(row.username || '').trim()
+      if (uid && uname) {
+        usernameMap.set(uid, uname)
+      }
     })
 
-    const ranking = (profiles || [])
-      .filter((profile) => totals[profile.user_id] !== undefined)
-      .map((profile) => ({
-        ...profile,
-        points: totals[profile.user_id] || 0,
-        hasPlayed: true
-      }))
-      .sort((a, b) => b.points - a.points)
+    if (user?.id && !usernameMap.has(user.id)) {
+      const { data: ownProfile } = await supabase
+        .from('profiles')
+        .select('username')
+        .eq('auth_user_id', user.id)
+        .maybeSingle()
 
-    if (ranking.length > 0) {
-      const highestScore = ranking[0].points
-
-      // Include everyone tied for first place.
-      const weeklyWinners = ranking.filter(
-        (member) => member.points === highestScore
-      )
-
-      // A winner must have played and must qualify for Big Fan.
-      // First-place winners automatically meet the top-three threshold.
-      setWinners(
-        weeklyWinners.filter((member) => member.hasPlayed)
-      )
-    } else {
-      setWinners([])
+      const ownName = String(ownProfile?.username || '').trim()
+      if (ownName) {
+        usernameMap.set(user.id, ownName)
+      }
     }
 
-    // Load the logged-in user's actual group memberships.
-    const { data: authData } = await supabase.auth.getUser()
-    const user = authData?.user
+    let dbScores = []
+    try {
+      const { data: scoreData } = await supabase
+        .from('game_scores')
+        .select('user_id, game_id, week_key, score')
+      if (Array.isArray(scoreData)) {
+        dbScores = scoreData
+      }
+    } catch {}
 
-    if (user) {
-      const { data: memberships, error: membershipError } = await supabase
+    const localScores = readAllLocalScores()
+    const mergedMap = new Map()
+
+    ;[...dbScores, ...localScores]
+      .filter((s) => (s.week_key || currentWeekKey) === currentWeekKey)
+      .forEach((s, idx) => {
+        const key = `${s.user_id}_${s.week_key || currentWeekKey}_${s.game_id || idx}`
+        mergedMap.set(key, {
+          user_id: s.user_id,
+          score: Number(s.score || 0)
+        })
+      })
+
+    const totals = new Map()
+    for (const row of mergedMap.values()) {
+      totals.set(row.user_id, (totals.get(row.user_id) || 0) + row.score)
+    }
+
+    const ranking = Array.from(totals.entries())
+      .map(([uid, points]) => ({
+        user_id: uid,
+        username: usernameMap.get(uid) || '',
+        points
+      }))
+      .filter((item) => item.points > 0)
+      .sort((a, b) => b.points - a.points)
+
+    const topWinner = ranking[0] || null
+    const userIsFirst = Boolean(sundayNow && user?.id && topWinner && topWinner.user_id === user.id)
+
+    setWinner(userIsFirst ? topWinner : null)
+    setIsCurrentUserWinner(userIsFirst)
+
+    if (userIsFirst) {
+      setFireworkBurst(true)
+      setTimeout(() => setFireworkBurst(false), 2600)
+    }
+
+    if (user && userIsFirst) {
+      const { data: memberships } = await supabase
         .from('fan_group_members')
         .select('group_id')
         .eq('user_id', user.id)
 
-      const { data: ownedGroups, error: ownedGroupsError } = await supabase
+      const { data: ownedGroups } = await supabase
         .from('fan_groups')
-        .select('id')
+        .select('id, name')
         .eq('owner_id', user.id)
 
-      if (membershipError || ownedGroupsError) {
-        setGroups([])
-      } else {
-        const groupIds = [
-          ...new Set([
-            ...(memberships || []).map((item) => item.group_id),
-            ...(ownedGroups || []).map((item) => item.id)
-          ])
-        ]
+      const groupIds = new Set([
+        ...(memberships || []).map((item) => item.group_id),
+        ...(ownedGroups || []).map((item) => item.id)
+      ])
 
-        if (groupIds.length > 0) {
-          const { data: accessibleGroups } = await supabase
-            .from('fan_groups')
-            .select('id, name')
-            .in('id', groupIds)
+      const { data: allGroups } = await supabase
+        .from('fan_groups')
+        .select('id, name')
 
-          setGroups(accessibleGroups || [])
-        } else {
-          setGroups([])
-        }
-      }
+      setGroups(
+        (allGroups || []).filter((group) => groupIds.has(group.id))
+      )
     } else {
       setGroups([])
     }
@@ -296,7 +331,11 @@ export default function WeeklyWinner() {
     setLoading(false)
   }
 
-  function toggleGroup(groupId) {
+  useEffect(() => {
+    loadWinnerAndGroups()
+  }, [lang])
+
+  function toggleGroupSelection(groupId) {
     setSelectedGroups((previous) =>
       previous.includes(groupId)
         ? previous.filter((id) => id !== groupId)
@@ -304,64 +343,51 @@ export default function WeeklyWinner() {
     )
   }
 
-  async function shareWinner() {
-    setMessage('')
-    setMessageType('')
+  function handleSelectFromSearch(groupId) {
+    setSelectedGroups((previous) =>
+      previous.includes(groupId) ? previous : [...previous, groupId]
+    )
+    setGroupQuery('')
+  }
 
-    if (winners.length === 0) {
-      setMessage(t.notEligible)
-      setMessageType('error')
-      return
+  function handleAddTypedGroups() {
+    const parts = groupQuery
+      .split(',')
+      .map((s) => s.trim().toLowerCase())
+      .filter(Boolean)
+
+    if (parts.length === 0) return
+
+    const matchedIds = groups
+      .filter((g) => parts.some((p) => String(g.name || '').toLowerCase().includes(p)))
+      .map((g) => g.id)
+
+    if (matchedIds.length > 0) {
+      setSelectedGroups((prev) => Array.from(new Set([...prev, ...matchedIds])))
+      setGroupQuery('')
     }
+  }
+
+  async function shareWinner() {
+    if (selectedGroups.length === 0 || !winner || !isCurrentUserWinner || !isSunday) return
+
+    setSharing(true)
+    setMessage('')
+    setFireworkBurst(true)
+    setTimeout(() => setFireworkBurst(false), 2600)
 
     const { data: authData } = await supabase.auth.getUser()
     const user = authData?.user
 
     if (!user) {
-      setMessage(t.login)
-      setMessageType('error')
+      setMessage(t.loginFirst)
+      setSharing(false)
       return
     }
 
-    if (groups.length === 0) {
-      setMessage(t.noGroups)
-      setMessageType('error')
-      return
-    }
+    const postText = `🏆 ${winner.username} — ${t.congrats} (${winner.points} ${t.pointsUnit}) 🎆`
 
-    if (selectedGroups.length === 0) {
-      setMessage(t.noSelection)
-      setMessageType('error')
-      return
-    }
-
-    // Verify selected groups against the user's actual memberships again.
-    const accessibleGroupIds = new Set(
-      groups.map((group) => group.id)
-    )
-
-    const validSelectedGroups = selectedGroups.filter(
-      (groupId) => accessibleGroupIds.has(groupId)
-    )
-
-    if (validSelectedGroups.length !== selectedGroups.length) {
-      setMessage(t.notMember)
-      setMessageType('error')
-      return
-    }
-
-    setSharing(true)
-
-    const winnerNames = winners
-      .map((winner) => winner.display_name || 'Community member')
-      .join(', ')
-
-    const winnerPoints = winners[0].points
-
-    const postText =
-      `${t.winnerPost}${winnerNames}${t.winnerCongratulations} ⭐ ${winnerPoints} ${t.points}`
-
-    const messages = validSelectedGroups.map((groupId) => ({
+    const messages = selectedGroups.map((groupId) => ({
       group_id: groupId,
       user_id: user.id,
       content: postText
@@ -372,134 +398,149 @@ export default function WeeklyWinner() {
       .insert(messages)
 
     if (error) {
-      setMessage(`${t.error} ${error.message}`)
-      setMessageType('error')
+      setMessage(t.shareError(error.message))
     } else {
-      setMessage(t.success)
-      setMessageType('success')
+      setMessage(t.shareSuccess(selectedGroups.length))
       setSelectedGroups([])
-      setDropdownOpen(false)
+      setGroupQuery('')
     }
 
     setSharing(false)
   }
 
-  const selectedGroupNames = groups
-    .filter((group) => selectedGroups.includes(group.id))
-    .map((group) => group.name)
+  const trimmedQuery = groupQuery.trim().toLowerCase()
+  const matchingGroups = trimmedQuery
+    ? groups.filter((g) => String(g.name || '').toLowerCase().includes(trimmedQuery))
+    : []
 
-  const shareDisabled =
-    loading ||
-    sharing ||
-    winners.length === 0 ||
-    groups.length === 0 ||
-    selectedGroups.length === 0
+  const selectedGroupObjects = groups.filter((g) => selectedGroups.includes(g.id))
 
   return (
     <div className="weekly-winner-page">
-      <button
-        type="button"
-        onClick={() => navigate(-1)}
-      >
+      <div className="winner-ambient-stage" aria-hidden="true">
+        <span className="giant-anim giant-anim-1">🎇</span>
+        <span className="giant-anim giant-anim-2">🎆</span>
+        <span className="giant-anim giant-anim-3">✨</span>
+        <span className="giant-anim giant-anim-4">🎉</span>
+      </div>
+
+      {(isCurrentUserWinner || fireworkBurst) && (
+        <div
+          className={`fireworks-overlay ${fireworkBurst ? 'fireworks-active' : ''}`}
+          aria-hidden="true"
+        >
+          <span className="firework-spark spark-1">🎆</span>
+          <span className="firework-spark spark-2">🎇</span>
+          <span className="firework-spark spark-3">🎆</span>
+          <span className="firework-spark spark-4">🎇</span>
+          <span className="firework-spark spark-5">✨</span>
+          <span className="firework-spark spark-6">🎉</span>
+        </div>
+      )}
+
+      <button type="button" onClick={() => navigate(-1)}>
         {t.back}
       </button>
 
-      <h1>🏆 {t.title}</h1>
+      <h1>
+        <span className="trophy-inline" aria-hidden="true">🏆</span>
+        {` ${t.titleText} `}
+        <span className="trophy-inline" aria-hidden="true">🏆</span>
+      </h1>
+
+      {!isSunday && (
+        <p className="winner-sunday-hero">{t.sundayNote}</p>
+      )}
 
       {loading ? (
         <p>{t.loading}</p>
-      ) : winners.length > 0 ? (
+      ) : !isSunday ? null : isCurrentUserWinner && winner ? (
         <div className="winner-card">
-          <h2>
-            {winners.length > 1 ? t.tiedWinners : t.winner}
-          </h2>
+          {winner.username && <h2>{winner.username}</h2>}
+          <h3>{t.congrats}</h3>
+          <p className="winner-share-heading">{t.shareWithGroups}</p>
 
-          {winners.map((winner) => (
-            <div key={winner.user_id} className="weekly-winner-person">
-              <h2>{winner.display_name || 'Community member'}</h2>
-              <p>⭐ {winner.points} {t.points}</p>
-            </div>
-          ))}
-
-          <h3>{t.congratulations}</h3>
-          <p>{t.shareTitle}</p>
-
-          {groups.length === 0 && (
-            <p className="winner-share-warning">
-              {t.noGroups}
-            </p>
-          )}
-
-          <div className="winner-group-dropdown">
+          <div className="winner-group-search-box">
+            <input
+              type="text"
+              className="winner-group-search-input"
+              value={groupQuery}
+              onChange={(e) => setGroupQuery(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  e.preventDefault()
+                  handleAddTypedGroups()
+                }
+              }}
+              placeholder={t.groupInputPlaceholder}
+            />
             <button
               type="button"
-              className="winner-group-trigger"
-              onClick={() => setDropdownOpen(!dropdownOpen)}
-              aria-expanded={dropdownOpen}
-              disabled={groups.length === 0}
+              className="winner-group-add-btn"
+              onClick={handleAddTypedGroups}
             >
-              <span>
-                {selectedGroupNames.length > 0
-                  ? selectedGroupNames.join(', ')
-                  : t.chooseGroups}
-              </span>
-
-              <span className="winner-dropdown-arrow">
-                {dropdownOpen ? '▲' : '▼'}
-              </span>
+              {t.addGroupBtn}
             </button>
-
-            {dropdownOpen && (
-              <div className="winner-group-menu">
-                {groups.length > 0 ? (
-                  groups.map((group) => (
-                    <label
-                      key={group.id}
-                      className="winner-group-option"
-                    >
-                      <input
-                        type="checkbox"
-                        checked={selectedGroups.includes(group.id)}
-                        onChange={() => toggleGroup(group.id)}
-                      />
-
-                      <span>{group.name}</span>
-                    </label>
-                  ))
-                ) : (
-                  <p>{t.noGroupOptions}</p>
-                )}
-              </div>
-            )}
           </div>
 
+          {trimmedQuery.length > 0 && (
+            <div className="winner-group-results">
+              {matchingGroups.length > 0 ? (
+                matchingGroups.map((group) => {
+                  const isChecked = selectedGroups.includes(group.id)
+                  return (
+                    <button
+                      type="button"
+                      key={group.id}
+                      className={`winner-group-suggestion ${isChecked ? 'is-selected' : ''}`}
+                      onClick={() => handleSelectFromSearch(group.id)}
+                    >
+                      <span>{group.name}</span>
+                      {isChecked && <span className="winner-check-mark">✓</span>}
+                    </button>
+                  )
+                })
+              ) : (
+                <p className="winner-no-groups-msg">{t.noMatchingGroups}</p>
+              )}
+            </div>
+          )}
+
+          {selectedGroupObjects.length > 0 && (
+            <div className="winner-selected-chips">
+              {selectedGroupObjects.map((group) => (
+                <button
+                  type="button"
+                  key={group.id}
+                  className="winner-selected-chip"
+                  onClick={() => toggleGroupSelection(group.id)}
+                >
+                  <span>{group.name}</span>
+                  <span>×</span>
+                </button>
+              ))}
+            </div>
+          )}
+
           <p className="winner-selection-count">
-            {selectedGroups.length} {t.selected}
+            {t.selectedCount(selectedGroups.length)}
           </p>
 
           <button
             type="button"
             onClick={shareWinner}
-            disabled={shareDisabled}
+            disabled={selectedGroups.length === 0 || sharing}
           >
-            {sharing ? t.sharing : t.share}
+            {sharing ? t.sharingBtn : t.shareBtn}
           </button>
-
-          {groups.length > 0 && selectedGroups.length === 0 && (
-            <p className="winner-share-warning">
-              {t.noSelection}
-            </p>
-          )}
         </div>
       ) : (
-        <p>{t.noWinner}</p>
+        <div className="winner-not-winner-box">
+          <p>{t.notWinnerSunday}</p>
+        </div>
       )}
 
-      {message && (
-        <p className={`winner-share-message ${messageType}`}>
-          {message}
-        </p>
-      )}
+      {message && <p className="winner-status-message">{message}</p>}
     </div>
   )
 }

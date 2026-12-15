@@ -1,106 +1,125 @@
-
-import { useEffect, useState } from 'react'
+import { useState, useEffect } from 'react'
 import { supabase } from '../supabaseClient'
 import './FeedbackWidget.css'
 
-const translations = {
+const FEEDBACK_TEXTS = {
   az: {
     button: 'Rəy bildir',
-    title: 'Rəyini bizimlə bölüş',
-    subtitle: 'Fikirlərini eşitmək istərdik!',
-    rating: 'Təcrübəni necə qiymətləndirərdin?',
+    title: 'Rəyini bizimlə paylaş',
+    description: 'Fikirlərini eşitmək bizim üçün çox xoşdur!',
+    rating: 'Təcrübəmizi necə qiymətləndirərdin?',
     comments: 'Şərhlərin',
-    placeholder: 'KPOP WORLD haqqında fikirlərini bizimlə bölüş...',
-    submitting: 'Göndərilir...',
+    placeholder: 'KPOP WORLD haqqında fikirlərini yaz...',
+    closeFeedback: 'Rəy bölməsini bağla',
     submit: 'Rəyi göndər',
-    privacy: 'Rəyin və hesab e-poçtun yalnız mesajına cavab vermək üçün istifadə olunacaq.',
-    loginError: 'Rəy göndərməzdən əvvəl hesabına daxil ol.',
-    ratingError: 'Zəhmət olmasa, qiymətləndirmə seç.',
-    commentError: 'Zəhmət olmasa, rəyini yaz.',
+    submitting: 'Göndərilir...',
+    loginFeedback: 'Rəy göndərməzdən əvvəl hesabına daxil ol.',
+    selectRating: 'Zəhmət olmasa, qiymət seç.',
+    writeFeedback: 'Zəhmət olmasa, rəyini yaz.',
     emailError: 'Rəyin yadda saxlanıldı, lakin e-poçt bildirişi göndərilə bilmədi.',
     success: 'Təşəkkürlər! Rəyin uğurla göndərildi.',
-    submitError: 'Rəyin göndərilə bilmədi. Yenidən cəhd et.',
-    close: 'Rəy pəncərəsini bağla'
+    error: 'Rəyini göndərmək mümkün olmadı. Yenidən cəhd et.',
+    privacy: 'Rəyin və hesab e-poçtun yalnız mesajına cavab vermək üçün istifadə olunacaq.',
+    star: 'ulduz',
+    stars: 'ulduz'
   },
-
   en: {
     button: 'Feedback',
     title: 'Share Your Feedback',
-    subtitle: 'We would love to hear your thoughts!',
+    description: 'We would love to hear your thoughts!',
     rating: 'How would you rate your experience?',
     comments: 'Your comments',
     placeholder: 'Tell us what you think about KPOP WORLD...',
-    submitting: 'Submitting...',
+    closeFeedback: 'Close feedback',
     submit: 'Submit Feedback',
-    privacy: 'Your feedback and account email will only be used to respond to your message.',
-    loginError: 'Please log in before submitting feedback.',
-    ratingError: 'Please select a rating.',
-    commentError: 'Please write your feedback.',
+    submitting: 'Submitting...',
+    loginFeedback: 'Please log in before submitting feedback.',
+    selectRating: 'Please select a rating.',
+    writeFeedback: 'Please write your feedback.',
     emailError: 'Feedback saved, but email notification could not be sent.',
     success: 'Thank you! Your feedback has been submitted successfully.',
-    submitError: 'Your feedback could not be submitted. Please try again.',
-    close: 'Close feedback'
+    error: 'Your feedback could not be submitted. Please try again.',
+    privacy: 'Your feedback and account email will only be used to respond to your message.',
+    star: 'star',
+    stars: 'stars'
   },
-
-  ru: {
-    button: 'Отзывы',
-    title: 'Поделитесь своим мнением',
-    subtitle: 'Нам важно узнать ваши мысли!',
-    rating: 'Как вы оцениваете свой опыт?',
-    comments: 'Ваш комментарий',
-    placeholder: 'Расскажите, что вы думаете о KPOP WORLD...',
-    submitting: 'Отправка...',
-    submit: 'Отправить отзыв',
-    privacy: 'Ваш отзыв и электронная почта аккаунта будут использоваться только для ответа на ваше сообщение.',
-    loginError: 'Войдите в аккаунт, прежде чем отправлять отзыв.',
-    ratingError: 'Пожалуйста, выберите оценку.',
-    commentError: 'Пожалуйста, напишите свой отзыв.',
-    emailError: 'Отзыв сохранён, но уведомление по электронной почте не удалось отправить.',
-    success: 'Спасибо! Ваш отзыв успешно отправлен.',
-    submitError: 'Не удалось отправить отзыв. Попробуйте ещё раз.',
-    close: 'Закрыть окно отзывов'
+  ko: {
+    button: '의견 보내기',
+    title: '여러분의 의견을 공유해 주세요',
+    description: '여러분의 소중한 의견을 듣고 싶어요!',
+    rating: '이용 경험을 어떻게 평가하시나요?',
+    comments: '의견',
+    placeholder: 'KPOP WORLD에 대한 생각을 들려주세요...',
+    closeFeedback: '의견 창 닫기',
+    submit: '의견 보내기',
+    submitting: '전송 중...',
+    loginFeedback: '의견을 보내려면 먼저 로그인해 주세요.',
+    selectRating: '평점을 선택해 주세요.',
+    writeFeedback: '의견을 작성해 주세요.',
+    emailError: '의견은 저장되었지만 이메일 알림을 보내지 못했습니다.',
+    success: '감사합니다! 의견이 성공적으로 전송되었습니다.',
+    error: '의견을 전송하지 못했습니다. 다시 시도해 주세요.',
+    privacy: '의견과 계정 이메일은 메시지에 답변하기 위한 용도로만 사용됩니다.',
+    star: '별',
+    stars: '별'
   },
-
   es: {
-    button: 'Opiniones',
+    button: 'Enviar opinión',
     title: 'Comparte tu opinión',
-    subtitle: '¡Nos encantaría conocer tus pensamientos!',
+    description: '¡Nos encantaría conocer tus pensamientos!',
     rating: '¿Cómo calificarías tu experiencia?',
     comments: 'Tus comentarios',
     placeholder: 'Cuéntanos qué piensas sobre KPOP WORLD...',
-    submitting: 'Enviando...',
+    closeFeedback: 'Cerrar comentarios',
     submit: 'Enviar opinión',
-    privacy: 'Tu opinión y el correo electrónico de tu cuenta solo se utilizarán para responder a tu mensaje.',
-    loginError: 'Inicia sesión antes de enviar tu opinión.',
-    ratingError: 'Por favor, selecciona una valoración.',
-    commentError: 'Por favor, escribe tu opinión.',
-    emailError: 'La opinión se guardó, pero no se pudo enviar la notificación por correo electrónico.',
+    submitting: 'Enviando...',
+    loginFeedback: 'Inicia sesión antes de enviar tu opinión.',
+    selectRating: 'Por favor, selecciona una valoración.',
+    writeFeedback: 'Por favor, escribe tu opinión.',
+    emailError: 'La opinión se guardó, pero no se pudo enviar la notificación por correo.',
     success: '¡Gracias! Tu opinión se ha enviado correctamente.',
-    submitError: 'No se pudo enviar tu opinión. Inténtalo de nuevo.',
-    close: 'Cerrar ventana de opiniones'
+    error: 'No se pudo enviar tu opinión. Inténtalo de nuevo.',
+    privacy: 'Tu opinión y el correo de tu cuenta solo se utilizarán para responder a tu mensaje.',
+    star: 'estrella',
+    stars: 'estrellas'
   },
-
-  ko: {
-    button: '피드백',
-    title: '의견을 공유해 주세요',
-    subtitle: '여러분의 생각을 듣고 싶어요!',
-    rating: '이용 경험은 어떠셨나요?',
-    comments: '의견',
-    placeholder: 'KPOP WORLD에 대한 생각을 알려주세요...',
-    submitting: '전송 중...',
-    submit: '피드백 보내기',
-    privacy: '피드백과 계정 이메일은 메시지에 답변하기 위한 용도로만 사용됩니다.',
-    loginError: '피드백을 보내려면 먼저 로그인해 주세요.',
-    ratingError: '평점을 선택해 주세요.',
-    commentError: '피드백 내용을 작성해 주세요.',
-    emailError: '피드백은 저장되었지만 이메일 알림을 보내지 못했습니다.',
-    success: '감사합니다! 피드백이 성공적으로 전송되었습니다.',
-    submitError: '피드백을 전송하지 못했습니다. 다시 시도해 주세요.',
-    close: '피드백 창 닫기'
+  ru: {
+    button: 'Оставить отзыв',
+    title: 'Поделитесь своим мнением',
+    description: 'Нам очень важно ваше мнение!',
+    rating: 'Как бы вы оценили свой опыт?',
+    comments: 'Ваш комментарий',
+    placeholder: 'Расскажите, что вы думаете о KPOP WORLD...',
+    closeFeedback: 'Закрыть окно отзывов',
+    submit: 'Отправить отзыв',
+    submitting: 'Отправка...',
+    loginFeedback: 'Войдите в аккаунт, прежде чем отправлять отзыв.',
+    selectRating: 'Пожалуйста, выберите оценку.',
+    writeFeedback: 'Пожалуйста, напишите свой отзыв.',
+    emailError: 'Отзыв сохранён, но уведомление по электронной почте отправить не удалось.',
+    success: 'Спасибо! Ваш отзыв успешно отправлен.',
+    error: 'Не удалось отправить отзыв. Попробуйте ещё раз.',
+    privacy: 'Ваш отзыв и электронная почта аккаунта будут использоваться только для ответа на ваше сообщение.',
+    star: 'звезда',
+    stars: 'звёзд'
   }
 }
 
-function FeedbackWidget({ user }) {
+function resolveLanguage(candidate) {
+  if (typeof candidate === 'string') {
+    const cleaned = candidate.toLowerCase().trim()
+    if (Object.prototype.hasOwnProperty.call(FEEDBACK_TEXTS, cleaned)) {
+      return cleaned
+    }
+    const shortCode = cleaned.slice(0, 2)
+    if (Object.prototype.hasOwnProperty.call(FEEDBACK_TEXTS, shortCode)) {
+      return shortCode
+    }
+  }
+  return null
+}
+
+function FeedbackWidget({ user, language }) {
   const [isOpen, setIsOpen] = useState(false)
   const [rating, setRating] = useState(0)
   const [comment, setComment] = useState('')
@@ -108,57 +127,86 @@ function FeedbackWidget({ user }) {
   const [message, setMessage] = useState('')
   const [messageType, setMessageType] = useState('')
 
-  const [language, setLanguage] = useState(() => {
-    const savedLanguage =
-      localStorage.getItem('kpop-world-language') || 'en'
-
-    return translations[savedLanguage] ? savedLanguage : 'en'
+  const [activeLang, setActiveLang] = useState(() => {
+    return (
+      resolveLanguage(language) ||
+      resolveLanguage(localStorage.getItem('kpop-world-language')) ||
+      resolveLanguage(localStorage.getItem('language')) ||
+      'az'
+    )
   })
 
-  const t = translations[language] || translations.en
+  useEffect(() => {
+    const fromProp = resolveLanguage(language)
+    if (fromProp) {
+      setActiveLang((prev) => (prev === fromProp ? prev : fromProp))
+    }
+  }, [language])
 
   useEffect(() => {
-    function updateLanguage() {
-      const savedLanguage =
-        localStorage.getItem('kpop-world-language') || 'en'
-
-      setLanguage(
-        translations[savedLanguage] ? savedLanguage : 'en'
-      )
+    const readStoredLang = () => {
+      const fromStorage =
+        resolveLanguage(localStorage.getItem('kpop-world-language')) ||
+        resolveLanguage(localStorage.getItem('language')) ||
+        resolveLanguage(localStorage.getItem('lang'))
+      if (fromStorage) {
+        setActiveLang((prev) => (prev === fromStorage ? prev : fromStorage))
+      }
     }
 
-    window.addEventListener('languageChanged', updateLanguage)
-    window.addEventListener('storage', updateLanguage)
+    const handleCustomLangEvent = (e) => {
+      const fromEvent = resolveLanguage(e?.detail)
+      if (fromEvent) {
+        setActiveLang(fromEvent)
+      } else {
+        readStoredLang()
+      }
+    }
+
+    readStoredLang()
+    window.addEventListener('storage', readStoredLang)
+    window.addEventListener('kpop-language-change', handleCustomLangEvent)
+
+    const pollInterval = setInterval(readStoredLang, 250)
 
     return () => {
-      window.removeEventListener('languageChanged', updateLanguage)
-      window.removeEventListener('storage', updateLanguage)
+      window.removeEventListener('storage', readStoredLang)
+      window.removeEventListener('kpop-language-change', handleCustomLangEvent)
+      clearInterval(pollInterval)
     }
   }, [])
+
+  const t = FEEDBACK_TEXTS[activeLang] || FEEDBACK_TEXTS.az
+
+  useEffect(() => {
+    setMessage('')
+    setMessageType('')
+  }, [activeLang])
 
   const submitFeedback = async (event) => {
     event.preventDefault()
 
     if (!user) {
-      setMessage(t.loginError)
+      setMessage(t.loginFeedback)
       setMessageType('error')
       return
     }
 
     if (rating === 0) {
-      setMessage(t.ratingError)
+      setMessage(t.selectRating)
       setMessageType('error')
       return
     }
 
     if (!comment.trim()) {
-      setMessage(t.commentError)
+      setMessage(t.writeFeedback)
       setMessageType('error')
       return
     }
 
     setLoading(true)
     setMessage('')
+    setMessageType('')
 
     try {
       const feedbackComment = comment.trim()
@@ -198,7 +246,7 @@ function FeedbackWidget({ user }) {
       setComment('')
     } catch (error) {
       console.error('Feedback submission error:', error)
-      setMessage(t.submitError)
+      setMessage(t.error)
       setMessageType('error')
     } finally {
       setLoading(false)
@@ -206,36 +254,34 @@ function FeedbackWidget({ user }) {
   }
 
   return (
-    <div className="feedback-widget">
+    <div className="feedback-widget" lang={activeLang}>
       <button
         type="button"
         className="feedback-floating-button"
         onClick={() => {
-          setIsOpen(!isOpen)
+          setIsOpen((previous) => !previous)
           setMessage('')
+          setMessageType('')
         }}
       >
         <span>✉</span>
-        {t.button}
+        {t.button} ({activeLang})
       </button>
 
       {isOpen && (
         <section className="feedback-panel">
           <div className="feedback-panel-header">
             <div>
-              <span className="feedback-small-label">
-                KPOP WORLD
-              </span>
-
+              <span className="feedback-small-label">KPOP WORLD</span>
               <h2>{t.title}</h2>
-              <p>{t.subtitle}</p>
+              <p>{t.description}</p>
             </div>
 
             <button
               type="button"
               className="feedback-close-button"
               onClick={() => setIsOpen(false)}
-              aria-label={t.close}
+              aria-label={t.closeFeedback}
             >
               ×
             </button>
@@ -257,7 +303,7 @@ function FeedbackWidget({ user }) {
                       : 'feedback-star'
                   }
                   onClick={() => setRating(star)}
-                  aria-label={`${star} ${star === 1 ? 'star' : 'stars'}`}
+                  aria-label={`${star} ${star === 1 ? t.star : t.stars}`}
                 >
                   ★
                 </button>

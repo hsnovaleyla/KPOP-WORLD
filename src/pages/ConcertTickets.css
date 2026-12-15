@@ -1,21 +1,94 @@
+@keyframes triangleFlowerDance {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  25% {
+    transform: translate3d(26px, -28px, 0) rotate(115deg) scale(1.12);
+  }
+  50% {
+    transform: translate3d(-22px, 24px, 0) rotate(230deg) scale(0.95);
+  }
+  75% {
+    transform: translate3d(20px, 18px, 0) rotate(310deg) scale(1.08);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(360deg) scale(1);
+  }
+}
 
 .concert-tickets-page {
+  position: relative;
+  overflow-x: clip;
   min-height: 100vh;
-  padding: 35px 7%;
-  background: linear-gradient(135deg, #f8f3ff, #eee5ff, #f2f8ef);
-  color: #443653;
-  font-family: inherit;
+  padding: 36px 7% 90px;
+  background: linear-gradient(145deg, #fcfaff, #f7f4fc, #ffffff);
+  color: #285943;
+  font-family: 'Segoe UI', 'Inter', 'Arial', sans-serif;
+}
+
+.concert-tickets-page > *:not(.concert-side-stage) {
+  position: relative;
+  z-index: 2;
+}
+
+.concert-side-stage {
+  position: fixed;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 210px;
+  height: 340px;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.concert-side-left {
+  left: clamp(8px, 2.2vw, 38px);
+}
+
+.concert-side-right {
+  right: clamp(8px, 2.2vw, 38px);
+}
+
+/* ÜÇ YEKƏ YAŞIL GÜL — ÜÇBUCAQ DÜZÜLÜŞÜNDƏ RƏQS EDƏN */
+.concert-green-flower {
+  position: absolute;
+  color: #285943;
+  font-size: 92px;
+  line-height: 1;
+  user-select: none;
+  text-shadow: 0 8px 20px rgba(40, 89, 67, 0.22);
+  animation: triangleFlowerDance 6.5s ease-in-out infinite;
+}
+
+.flower-top {
+  top: 0;
+  left: 58px;
+  animation-delay: 0s;
+}
+
+.flower-bottom-a {
+  bottom: 12px;
+  left: 4px;
+  animation-delay: -2.1s;
+}
+
+.flower-bottom-b {
+  bottom: 12px;
+  right: 4px;
+  animation-delay: -4.2s;
 }
 
 .concert-back-button {
-  padding: 14px 30px;
+  padding: 15px 32px;
   border: none;
-  border-radius: 13px;
+  border-radius: 14px;
   background: #285943;
-  color: #fff;
-  font-size: 17px;
+  color: #ffffff;
+  font-size: 19px;
   font-weight: 800;
+  font-family: 'Segoe UI', 'Inter', 'Arial', sans-serif;
   cursor: pointer;
+  box-shadow: 0 5px 16px rgba(40, 89, 67, 0.18);
   transition: 0.25s ease;
 }
 
@@ -26,102 +99,118 @@
 
 .concert-hero {
   text-align: center;
-  max-width: 900px;
-  margin: 55px auto 45px;
+  max-width: 980px;
+  margin: 26px auto 34px;
 }
 
-.concert-eyebrow {
-  display: inline-block;
-  color: #648c70;
-  font-size: 13px;
-  font-weight: 800;
-  letter-spacing: 3px;
-  margin-bottom: 16px;
-}
-
+.concert-eyebrow,
 .concert-hero h1 {
-  font-size: clamp(40px, 6vw, 66px);
-  color: #594276;
+  display: block;
+  color: #285943;
+  font-size: clamp(42px, 5.6vw, 64px);
+  font-weight: 900;
+  line-height: 1.15;
   margin: 0 0 18px;
-  font-weight: 850;
 }
 
-.concert-hero p {
-  color: #776b83;
-  font-size: 19px;
-  line-height: 1.8;
+.concert-inspiration-text {
+  color: #285943;
+  font-size: clamp(23px, 2.8vw, 32px);
+  font-weight: 800;
+  line-height: 1.42;
+  margin: 14px auto 0;
+  max-width: 880px;
 }
 
 .concert-search-section {
   max-width: 900px;
   margin: 0 auto;
-  padding: 45px;
-  background: rgba(255, 255, 255, 0.92);
-  border: 1px solid #e5d8f5;
-  border-radius: 27px;
-  box-shadow: 0 18px 50px rgba(91, 66, 120, 0.11);
+  padding: 46px 42px;
+  background: #ffffff;
+  border: 2px solid #285943;
+  border-radius: 28px;
+  box-shadow: 0 16px 42px rgba(40, 89, 67, 0.12);
   text-align: center;
 }
 
 .concert-search-section h2 {
-  color: #594276;
-  font-size: 30px;
-  margin: 0 0 12px;
-}
-
-.concert-search-section > p {
-  color: #82758c;
-  font-size: 16px;
-  line-height: 1.7;
-  margin-bottom: 28px;
+  color: #285943;
+  font-size: clamp(26px, 3.2vw, 35px);
+  font-weight: 900;
+  line-height: 1.35;
+  margin: 0 0 26px;
 }
 
 .concert-search-box {
   display: flex;
   align-items: center;
-  gap: 15px;
-  background: #faf7ff;
-  border: 2px solid #e5d8f5;
-  border-radius: 17px;
-  padding: 0 22px;
-  min-height: 70px;
-  transition: 0.25s ease;
+  gap: 16px;
+  background: #f4faf6;
+  border: 3px solid #285943;
+  border-radius: 18px;
+  padding: 0 24px;
+  min-height: 82px;
+  transition: 0.2s ease;
 }
 
 .concert-search-box:focus-within {
-  border-color: #78a987;
-  box-shadow: 0 0 0 4px rgba(120, 169, 135, 0.15);
+  background: #ffffff;
+  box-shadow: 0 0 0 4px rgba(40, 89, 67, 0.16);
 }
 
 .concert-search-box span {
-  color: #648c70;
-  font-size: 34px;
+  color: #285943;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1;
 }
 
-.concert-search-box input {
+.concert-search-box input,
+.concert-search-box input:focus,
+.concert-search-box input:focus-visible,
+.concert-search-box input:active {
   width: 100%;
-  border: none;
-  outline: none;
-  background: transparent;
-  color: #443653;
-  font-size: 17px;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  color: #285943;
+  font-size: 21px;
+  font-weight: 700;
+  font-family: 'Segoe UI', 'Inter', 'Arial', sans-serif;
+  -webkit-appearance: none;
+  appearance: none;
 }
 
 .concert-search-box input::placeholder {
-  color: #a49aaf;
+  color: #285943;
+  opacity: 0.72;
+  font-weight: 600;
+}
+
+.concert-error {
+  color: #1d4532;
+  background: #e6f2e8;
+  border: 1px solid #285943;
+  border-radius: 12px;
+  padding: 12px 18px;
+  font-size: 18px;
+  font-weight: 800;
+  margin-top: 18px;
 }
 
 .concert-search-button {
   display: block;
   width: 100%;
-  margin-top: 25px;
-  min-height: 64px;
+  margin-top: 26px;
+  min-height: 68px;
   border: none;
-  border-radius: 15px;
+  border-radius: 16px;
   background: #285943;
-  color: #fff;
-  font-size: 19px;
+  color: #ffffff;
+  font-size: 21px;
   font-weight: 800;
+  font-family: 'Segoe UI', 'Inter', 'Arial', sans-serif;
   cursor: pointer;
   transition: 0.25s ease;
   box-shadow: 0 8px 20px rgba(40, 89, 67, 0.18);
@@ -129,87 +218,47 @@
 
 .concert-search-button:hover {
   background: #1d4532;
-  transform: translateY(-3px);
-  box-shadow: 0 12px 25px rgba(40, 89, 67, 0.24);
+  transform: translateY(-2px);
 }
 
-.concert-error {
-  color: #b43b55;
-  font-size: 14px;
-  font-weight: 700;
-  margin-top: 14px;
+@media (max-width: 1280px) {
+  .concert-side-stage {
+    width: 150px;
+    height: 260px;
+  }
+
+  .concert-green-flower {
+    font-size: 68px;
+  }
+
+  .flower-top {
+    left: 40px;
+  }
 }
 
-.concert-information,
-.concert-fan-message {
-  max-width: 900px;
-  margin: 55px auto;
-  padding: 42px;
-  text-align: center;
-  background: rgba(255, 255, 255, 0.78);
-  border-radius: 25px;
-  border: 1px solid #e5d8f5;
-  box-shadow: 0 10px 30px rgba(91, 66, 120, 0.06);
-}
-
-.concert-info-icon,
-.concert-fan-message > span {
-  display: block;
-  font-size: 48px;
-  margin-bottom: 18px;
-}
-
-.concert-information h2,
-.concert-fan-message h2 {
-  color: #594276;
-  font-size: 27px;
-  line-height: 1.4;
-  margin: 0 0 15px;
-}
-
-.concert-information p,
-.concert-fan-message p {
-  color: #786d82;
-  font-size: 16px;
-  line-height: 1.9;
-  max-width: 750px;
-  margin: 0 auto;
-}
-
-.concert-fan-message {
-  background: linear-gradient(135deg, #f0e7ff, #edf7ed);
-}
-
-.concert-footer {
-  text-align: center;
-  padding: 30px 10px;
-  border-top: 1px solid #dfd3eb;
-  color: #776b83;
-}
-
-.concert-footer p {
-  font-weight: 800;
-  color: #594276;
-  margin-bottom: 9px;
-  font-size: 16px;
-}
-
-.concert-footer small {
-  font-size: 13px;
-  line-height: 1.6;
+@media (max-width: 1050px) {
+  .concert-side-stage {
+    display: none;
+  }
 }
 
 @media (max-width: 650px) {
   .concert-tickets-page {
-    padding: 22px 5%;
+    padding: 24px 5% 65px;
   }
 
-  .concert-hero {
-    margin-top: 42px;
+  .concert-back-button {
+    padding: 13px 24px;
+    font-size: 17px;
   }
 
-  .concert-hero p {
-    font-size: 16px;
+  .concert-eyebrow,
+  .concert-hero h1 {
+    font-size: 34px;
+  }
+
+  .concert-inspiration-text {
+    font-size: 20px;
   }
 
   .concert-search-section {
@@ -217,30 +266,20 @@
   }
 
   .concert-search-section h2 {
-    font-size: 25px;
+    font-size: 22px;
   }
 
   .concert-search-box {
-    min-height: 62px;
-    padding: 0 14px;
+    min-height: 70px;
+    padding: 0 16px;
   }
 
   .concert-search-box input {
-    font-size: 15px;
-  }
-
-  .concert-search-button {
     font-size: 17px;
   }
 
-  .concert-information,
-  .concert-fan-message {
-    padding: 30px 20px;
-    margin: 35px auto;
-  }
-
-  .concert-information h2,
-  .concert-fan-message h2 {
-    font-size: 23px;
+  .concert-search-button {
+    font-size: 18px;
+    min-height: 60px;
   }
 }
