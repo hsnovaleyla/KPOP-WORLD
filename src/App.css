@@ -1,4 +1,4 @@
-﻿@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700;800&display=swap');
 
 * {
   margin: 0;
@@ -2475,8 +2475,7 @@ select:focus {
 
 .feedback-floating-button,
 .feedback-widget .feedback-floating-button,
-.app .feedback-widget .feedback-floating-button,
-button[class*="feedback"] {
+.app .feedback-widget .feedback-floating-button {
   position: fixed !important;
   right: 8px !important;
   bottom: 8px !important;
