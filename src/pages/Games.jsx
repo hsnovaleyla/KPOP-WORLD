@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../supabaseClient'
 
@@ -876,7 +876,7 @@ function Games() {
           return
         }
 
-        let accessibleGroups = [{ id: 'default-group', name: 'K-pop Fan Group' }]
+        let accessibleGroups = []
         try {
           const { data: allGroups } = await supabase
             .from('fan_groups')
@@ -935,8 +935,6 @@ function Games() {
       score: Number(newScore) || 0
     }
 
-    writeLocalScore(user.id, entry)
-
     try {
       const payload = {
         user_id: user.id,
@@ -944,9 +942,12 @@ function Games() {
         week_key: weekKey,
         score: Number(newScore) || 0
       }
-      if (selectedGroup && selectedGroup !== 'default-group') {
-        payload.group_id = selectedGroup
+      if (!selectedGroup || selectedGroup === 'default-group') {
+        setScoreError(t.loadGroupsError)
+        setSavingScore(false)
+        return false
       }
+      payload.group_id = selectedGroup
 
       const { error: insertError } = await supabase
         .from('game_scores')
@@ -963,6 +964,7 @@ function Games() {
       return false
     }
 
+    writeLocalScore(user.id, entry)
     await loadScoresForUser(user, selectedGroup)
     setSavingScore(false)
     return true
@@ -998,7 +1000,8 @@ function Games() {
       score + (selectedAnswer === currentQuestion.answer ? POINTS_PER_QUESTION : 0)
 
     if (questionIndex === activeGame.questions.length - 1) {
-      await saveGameScore(activeGame.id, updatedScore)
+      const saved = await saveGameScore(activeGame.id, updatedScore)
+      if (!saved) return
       setScore(updatedScore)
       setFinished(true)
       return

@@ -1,16 +1,17 @@
-import { useEffect, useState } from 'react'
+﻿import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { supabase } from '../supabaseClient'
 import './WeeklyWinner.css'
 
-const LOCAL_SCORES_KEY = 'kpop_world_weekly_scores_v1'
+
 
 const i18n = {
   az: {
     back: '← Geri',
     titleText: 'Həftənin qalibləri',
     sundayNote: 'Hər həftənin qalibi bazar günü təyin olunur.',
-    notWinnerSunday: 'Bu həftənin qalibi siz olmadınız.',
+    notWinnerSunday: 'Bu həftə üçün hələ qalib müəyyən edilməyib.',
+    noPlayers: 'Bu həftə hələ heç kim oyun oynamayıb.',
     loading: 'Yüklənir...',
     congrats: 'Təbriklər!',
     shareBtn: 'Paylaş',
@@ -30,7 +31,8 @@ const i18n = {
     back: '← Back',
     titleText: 'Weekly Winner',
     sundayNote: 'Each week’s winner is determined on Sunday.',
-    notWinnerSunday: 'You were not this week’s winner.',
+    notWinnerSunday: 'No winner has been determined for this week yet.',
+    noPlayers: 'Nobody has played a game this week yet.',
     loading: 'Loading...',
     congrats: 'Congratulations!',
     shareBtn: 'Share',
@@ -50,7 +52,8 @@ const i18n = {
     back: '← 뒤로',
     titleText: '주간 우승자',
     sundayNote: '매주 우승자는 일요일에 결정됩니다.',
-    notWinnerSunday: '이번 주 우승자가 아닙니다.',
+    notWinnerSunday: '이번 주 우승자는 아직 결정되지 않았습니다.',
+    noPlayers: '이번 주에는 아직 아무도 게임을 하지 않았습니다.',
     loading: '불러오는 중...',
     congrats: '축하합니다!',
     shareBtn: '공유',
@@ -70,7 +73,8 @@ const i18n = {
     back: '← Atrás',
     titleText: 'Ganador semanal',
     sundayNote: 'El ganador de cada semana se determina el domingo.',
-    notWinnerSunday: 'No fuiste el ganador de esta semana.',
+    notWinnerSunday: 'Aún no se ha determinado el ganador de esta semana.',
+    noPlayers: 'Nadie ha jugado todavía esta semana.',
     loading: 'Cargando...',
     congrats: '¡Felicidades!',
     shareBtn: 'Compartir',
@@ -90,7 +94,8 @@ const i18n = {
     back: '← Назад',
     titleText: 'Победитель недели',
     sundayNote: 'Победитель каждой недели определяется в воскресенье.',
-    notWinnerSunday: 'Вы не стали победителем этой недели.',
+    notWinnerSunday: 'Победитель этой недели ещё не определён.',
+    noPlayers: 'На этой неделе ещё никто не играл.',
     loading: 'Загрузка...',
     congrats: 'Поздравляем!',
     shareBtn: 'Поделиться',
@@ -145,22 +150,7 @@ const getWeekCycleInfo = () => {
   return { currentWeekKey, isSunday }
 }
 
-const readAllLocalScores = () => {
-  try {
-    const raw = JSON.parse(localStorage.getItem(LOCAL_SCORES_KEY) || '{}')
-    const rows = []
-    Object.entries(raw).forEach(([uid, list]) => {
-      if (Array.isArray(list)) {
-        list.forEach(item => {
-          rows.push({ ...item, user_id: item.user_id || uid })
-        })
-      }
-    })
-    return rows
-  } catch {
-    return []
-  }
-}
+
 
 export default function WeeklyWinner() {
   const navigate = useNavigate()
@@ -168,6 +158,7 @@ export default function WeeklyWinner() {
   const [isSunday, setIsSunday] = useState(() => getWeekCycleInfo().isSunday)
   const [isCurrentUserWinner, setIsCurrentUserWinner] = useState(false)
   const [winner, setWinner] = useState(null)
+  const [hasPlayers, setHasPlayers] = useState(false)
   const [groups, setGroups] = useState([])
   const [selectedGroups, setSelectedGroups] = useState([])
   const [groupQuery, setGroupQuery] = useState('')
@@ -215,122 +206,125 @@ export default function WeeklyWinner() {
     setIsCurrentUserWinner(false)
     setWinner(null)
 
-    const { currentWeekKey, isSunday: sundayNow } = getWeekCycleInfo()
-    setIsSunday(sundayNow)
-
-    const { data: authData } = await supabase.auth.getUser()
-    const user = authData?.user || null
-
-    const { data: profileRows, error: profileError } = await supabase
-      .from('profiles')
-      .select('auth_user_id, username')
-
-    if (profileError) {
-      setMessage(t.loadError)
-      setLoading(false)
-      return
-    }
-
-    const usernameMap = new Map()
-    ;(profileRows || []).forEach((row) => {
-      const uid = row.auth_user_id
-      const uname = String(row.username || '').trim()
-      if (uid && uname) {
-        usernameMap.set(uid, uname)
-      }
-    })
-
-    if (user?.id && !usernameMap.has(user.id)) {
-      const { data: ownProfile } = await supabase
-        .from('profiles')
-        .select('username')
-        .eq('auth_user_id', user.id)
-        .maybeSingle()
-
-      const ownName = String(ownProfile?.username || '').trim()
-      if (ownName) {
-        usernameMap.set(user.id, ownName)
-      }
-    }
-
-    let dbScores = []
     try {
-      const { data: scoreData } = await supabase
-        .from('game_scores')
-        .select('user_id, game_id, week_key, score')
-      if (Array.isArray(scoreData)) {
-        dbScores = scoreData
+      const { currentWeekKey, isSunday: sundayNow } = getWeekCycleInfo()
+      setIsSunday(sundayNow)
+
+      const { data: authData } = await supabase.auth.getUser()
+      const user = authData?.user || null
+
+      if (sundayNow && user) {
+        const { error: announcementError } = await supabase.rpc(
+          'announce_weekly_winner',
+          { p_week_key: currentWeekKey }
+        )
+
+        if (announcementError) {
+          console.error(
+            'Weekly winner notification error:',
+            announcementError
+          )
+        }
       }
-    } catch {}
 
-    const localScores = readAllLocalScores()
-    const mergedMap = new Map()
+      const { data: scoreData, error: scoreError } = await supabase
+        .from('game_scores')
+        .select('user_id, group_id, game_id, week_key, score')
+        .eq('week_key', currentWeekKey)
 
-    ;[...dbScores, ...localScores]
-      .filter((s) => (s.week_key || currentWeekKey) === currentWeekKey)
-      .forEach((s, idx) => {
-        const key = `${s.user_id}_${s.week_key || currentWeekKey}_${s.game_id || idx}`
-        mergedMap.set(key, {
-          user_id: s.user_id,
-          score: Number(s.score || 0)
+      if (scoreError) throw scoreError
+
+      const dbScores = Array.isArray(scoreData) ? scoreData : []
+      setHasPlayers(dbScores.length > 0)
+      let topWinner = null
+
+      if (dbScores.length > 0) {
+        const userIds = [...new Set(dbScores.map((s) => s.user_id).filter(Boolean))]
+
+        const { data: profileRows, error: profileError } = await supabase
+          .from('profiles')
+          .select('auth_user_id, username')
+          .in('auth_user_id', userIds)
+
+        if (profileError) throw profileError
+
+        const usernameMap = new Map()
+        ;(profileRows || []).forEach((row) => {
+          if (row.auth_user_id && row.username) {
+            usernameMap.set(row.auth_user_id, String(row.username).trim())
+          }
         })
-      })
 
-    const totals = new Map()
-    for (const row of mergedMap.values()) {
-      totals.set(row.user_id, (totals.get(row.user_id) || 0) + row.score)
-    }
+        const mergedMap = new Map()
 
-    const ranking = Array.from(totals.entries())
-      .map(([uid, points]) => ({
-        user_id: uid,
-        username: usernameMap.get(uid) || '',
-        points
-      }))
-      .filter((item) => item.points > 0)
-      .sort((a, b) => b.points - a.points)
+        dbScores.forEach((s, idx) => {
+          const key = `${s.user_id}_${s.group_id}_${s.week_key}_${s.game_id || idx}`
+          mergedMap.set(key, {
+            user_id: s.user_id,
+            score: Number(s.score || 0)
+          })
+        })
 
-    const topWinner = ranking[0] || null
-    const userIsFirst = Boolean(sundayNow && user?.id && topWinner && topWinner.user_id === user.id)
+        const totals = new Map()
+        for (const row of mergedMap.values()) {
+          totals.set(row.user_id, (totals.get(row.user_id) || 0) + row.score)
+        }
 
-    setWinner(userIsFirst ? topWinner : null)
-    setIsCurrentUserWinner(userIsFirst)
+        const ranking = Array.from(totals.entries())
+          .map(([uid, points]) => ({
+            user_id: uid,
+            username: usernameMap.get(uid) || '',
+            points
+          }))
+          .filter((item) => item.points > 0)
+          .sort((a, b) => b.points - a.points)
 
-    if (userIsFirst) {
-      setFireworkBurst(true)
-      setTimeout(() => setFireworkBurst(false), 2600)
-    }
+        topWinner = ranking[0] || null
+      }
 
-    if (user && userIsFirst) {
-      const { data: memberships } = await supabase
-        .from('fan_group_members')
-        .select('group_id')
-        .eq('user_id', user.id)
-
-      const { data: ownedGroups } = await supabase
-        .from('fan_groups')
-        .select('id, name')
-        .eq('owner_id', user.id)
-
-      const groupIds = new Set([
-        ...(memberships || []).map((item) => item.group_id),
-        ...(ownedGroups || []).map((item) => item.id)
-      ])
-
-      const { data: allGroups } = await supabase
-        .from('fan_groups')
-        .select('id, name')
-
-      setGroups(
-        (allGroups || []).filter((group) => groupIds.has(group.id))
+      const userIsFirst = Boolean(
+        sundayNow && user?.id && topWinner && topWinner.user_id === user.id
       )
-    } else {
-      setGroups([])
+
+      setWinner(sundayNow ? topWinner : null)
+      setIsCurrentUserWinner(userIsFirst)
+
+      if (userIsFirst) {
+        setFireworkBurst(true)
+        setTimeout(() => setFireworkBurst(false), 2600)
+      }
+
+      if (user) {
+        const { data: memberships } = await supabase
+          .from('fan_group_members')
+          .select('group_id')
+          .eq('user_id', user.id)
+
+        const { data: ownedGroups } = await supabase
+          .from('fan_groups')
+          .select('id, name')
+          .eq('created_by', user.id)
+
+        const groupIds = new Set([
+          ...(memberships || []).map((item) => item.group_id),
+          ...(ownedGroups || []).map((item) => item.id)
+        ])
+
+        const { data: allGroups } = await supabase
+          .from('fan_groups')
+          .select('id, name')
+
+        setGroups((allGroups || []).filter((group) => groupIds.has(group.id)))
+      } else {
+        setGroups([])
+      }
+    } catch (error) {
+      console.error('Weekly winner loading error:', error)
+      setMessage(t.loadError)
+    } finally {
+      setLoading(false)
     }
-
-    setLoading(false)
   }
-
   useEffect(() => {
     loadWinnerAndGroups()
   }, [lang])
@@ -369,7 +363,7 @@ export default function WeeklyWinner() {
   }
 
   async function shareWinner() {
-    if (selectedGroups.length === 0 || !winner || !isCurrentUserWinner || !isSunday) return
+    if (selectedGroups.length === 0 || !winner || !isSunday) return
 
     setSharing(true)
     setMessage('')
@@ -454,7 +448,7 @@ export default function WeeklyWinner() {
 
       {loading ? (
         <p>{t.loading}</p>
-      ) : !isSunday ? null : isCurrentUserWinner && winner ? (
+      ) : !isSunday ? (!hasPlayers ? (<div className="winner-not-winner-box"><p>{t.noPlayers}</p></div>) : null) : winner ? (
         <div className="winner-card">
           {winner.username && <h2>{winner.username}</h2>}
           <h3>{t.congrats}</h3>
@@ -544,3 +538,12 @@ export default function WeeklyWinner() {
     </div>
   )
 }
+
+
+
+
+
+
+
+
+

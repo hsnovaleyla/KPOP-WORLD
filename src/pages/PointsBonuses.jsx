@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback } from 'react'
+﻿import { useEffect, useState, useCallback } from 'react'
 import { supabase } from '../supabaseClient'
 import './PointsBonuses.css'
 
@@ -123,41 +123,29 @@ function PointsBonuses() {
     setLoading(true)
     setError('')
 
+    const monday = new Date()
+    const day = monday.getDay()
+    monday.setDate(monday.getDate() - (day === 0 ? 6 : day - 1))
+    monday.setHours(0, 0, 0, 0)
+
+    const year = monday.getFullYear()
+    const month = String(monday.getMonth() + 1).padStart(2, '0')
+    const date = String(monday.getDate()).padStart(2, '0')
+    const weekKey = `${year}-${month}-${date}`
+
     const { data: scores, error: scoreError } = await supabase
       .from('game_scores')
       .select('user_id, score')
+      .eq('week_key', weekKey)
 
     if (scoreError) {
-      setError(t.loginRequired)
+      setError(scoreError.message)
       setLoading(false)
       return
     }
 
-    let localScores = []
-    try {
-      const saved = JSON.parse(
-        localStorage.getItem('kpop_world_weekly_scores_v1') || '{}'
-      )
-      localScores = Object.entries(saved).flatMap(([userId, entries]) =>
-        (Array.isArray(entries) ? entries : []).map((item) => ({
-          user_id: userId,
-          score: Number(item.score) || 0
-        }))
-      )
-    } catch {
-      localScores = []
-    }
-
-    const allScores = [...(scores || [])]
-    localScores.forEach((localItem) => {
-      const exists = allScores.some(
-        (item) => item.user_id === localItem.user_id
-      )
-      if (!exists) allScores.push(localItem)
-    })
-
     const playedUserIds = [
-      ...new Set(allScores.map((item) => item.user_id).filter(Boolean))
+      ...new Set((scores || []).map(item => item.user_id).filter(Boolean))
     ]
 
     if (playedUserIds.length === 0) {
@@ -172,7 +160,7 @@ function PointsBonuses() {
       .in('auth_user_id', playedUserIds)
 
     if (profileError) {
-      setError(t.loginRequired)
+      setError(profileError.message)
       setLoading(false)
       return
     }
@@ -183,34 +171,21 @@ function PointsBonuses() {
       .in('user_id', playedUserIds)
 
     if (badgeError) {
-      setError(t.loginRequired)
+      setError(badgeError.message)
       setLoading(false)
       return
     }
 
-    const result = playedUserIds.map((userId) => {
-      const profile = (profiles || []).find(
-        (item) => item.auth_user_id === userId
-      )
-
-      const memberScores = allScores.filter(
-        (item) => item.user_id === userId
-      )
-
-      const memberBadges = (badges || []).filter(
-        (item) => item.user_id === userId
-      )
+    const result = playedUserIds.map(userId => {
+      const profile = (profiles || []).find(item => item.auth_user_id === userId)
+      const memberScores = (scores || []).filter(item => item.user_id === userId)
+      const memberBadges = (badges || []).filter(item => item.user_id === userId)
 
       return {
         user_id: userId,
         name: profile?.username || t.defaultFan,
-        points: memberScores.reduce(
-          (total, item) => total + Number(item.score || 0),
-          0
-        ),
-        badges: memberBadges
-          .map((item) => item.badge_name)
-          .filter(Boolean)
+        points: memberScores.reduce((total, item) => total + Number(item.score || 0), 0),
+        badges: memberBadges.map(item => item.badge_name).filter(Boolean)
       }
     })
 
@@ -270,7 +245,7 @@ function PointsBonuses() {
               <div className="points-member-info">
                 <h2>
                   {member.name}
-                  {index < 3 && <span className="big-fan">{t.bigFan}</span>}
+                  {index < 3 && <span className={`big-fan ${index < 3 ? "big-fan-top" : ""}`}>{t.bigFan}</span>}
                 </h2>
 
                 <p className="points-total">
@@ -295,3 +270,4 @@ function PointsBonuses() {
 }
 
 export default PointsBonuses
+

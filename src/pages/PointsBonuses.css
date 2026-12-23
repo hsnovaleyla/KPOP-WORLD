@@ -225,3 +225,9 @@
     animation: none;
   }
 }
+
+.big-fan-top {
+  background: #ffe1e1;
+  color: #b42318;
+  border-color: #b42318;
+}

@@ -1,5 +1,5 @@
-import { useCallback, useEffect, useMemo, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+﻿import { useCallback, useEffect, useMemo, useState } from 'react'
+import { useLocation, useNavigate } from 'react-router-dom'
 import { supabase } from '../supabaseClient'
 import './FanPosts.css'
 
@@ -291,8 +291,10 @@ function ColumnOrnateFlower({ variantClass = '' }) {
 
 function FanPosts() {
   const navigate = useNavigate()
+  const location = useLocation()
   const [user, setUser] = useState(null)
   const [groups, setGroups] = useState([])
+  const [allGroups, setAllGroups] = useState([])
   const [posts, setPosts] = useState([])
   const [likes, setLikes] = useState([])
   const [comments, setComments] = useState([])
@@ -412,29 +414,38 @@ function FanPosts() {
         ])
       ]
 
-      if (groupIds.length === 0) {
-        setGroups([])
-        setPosts([])
-        setLikes([])
-        setComments([])
-        setAuthorNames({})
-        setLoading(false)
-        return
+      let groupData = []
+
+      if (groupIds.length > 0) {
+        const { data, error: groupError } = await supabase
+          .from('fan_groups')
+          .select('id, name, created_by')
+          .in('id', groupIds)
+
+        if (groupError) throw groupError
+        groupData = data || []
       }
 
-      const { data: groupData, error: groupError } = await supabase
+      setGroups(groupData)
+
+      const { data: publicGroups, error: publicGroupsError } = await supabase
         .from('fan_groups')
         .select('id, name, created_by')
-        .in('id', groupIds)
+        .eq('is_private', false)
 
-      if (groupError) throw groupError
+      if (publicGroupsError) throw publicGroupsError
 
-      setGroups(groupData || [])
+      const allGroupData = [
+        ...new Map(
+          [...(publicGroups || []), ...groupData].map((group) => [group.id, group])
+        ).values()
+      ]
+
+      setAllGroups(allGroupData)
 
       const { data: postData, error: postError } = await supabase
         .from('fan_posts')
         .select('*')
-        .in('group_id', groupIds)
         .order('created_at', { ascending: false })
 
       if (postError) throw postError
@@ -854,7 +865,7 @@ function FanPosts() {
       if (customGroupInput.trim()) {
         const typedMine = customGroupInput.trim().toLowerCase()
         baseList = baseList.filter((post) => {
-          const g = groups.find((item) => item.id === post.group_id)
+          const g = allGroups.find((item) => item.id === post.group_id)
           return (g?.name || '').toLowerCase().includes(typedMine)
         })
       }
@@ -863,13 +874,50 @@ function FanPosts() {
     const topQuery = groupSearchQuery.trim().toLowerCase()
     if (topQuery) {
       baseList = baseList.filter((post) => {
-        const g = groups.find((item) => item.id === post.group_id)
+        const g = allGroups.find((item) => item.id === post.group_id)
         return (g?.name || '').toLowerCase().includes(topQuery)
       })
     }
 
     return baseList
-  }, [posts, postScope, user, customGroupInput, groupSearchQuery, groups])
+  }, [posts, postScope, user, customGroupInput, groupSearchQuery, allGroups])
+
+  useEffect(() => {
+    const openPostId = location.state?.openPostId
+
+    if (!openPostId || loading) return
+
+    setPostScope('all')
+    setGroupSearchQuery('')
+    setCustomGroupInput('')
+
+    const targetPost = visiblePosts.find(
+      (post) => String(post.id) === String(openPostId)
+    )
+
+    if (!targetPost) return
+
+    if (location.state?.expandComments) {
+      setExpandedComments((previous) => ({
+        ...previous,
+        [openPostId]: true
+      }))
+    }
+
+    const postElement = document.getElementById(`fan-post-${openPostId}`)
+
+    if (postElement) {
+      postElement.scrollIntoView({
+        behavior: 'smooth',
+        block: 'center'
+      })
+
+      navigate(location.pathname, {
+        replace: true,
+        state: null
+      })
+    }
+  }, [location.state, location.pathname, loading, visiblePosts, navigate])
 
   return (
     <main className="fan-posts-page">
@@ -1067,7 +1115,7 @@ function FanPosts() {
             ) : (
               <section className="fan-post-feed">
                 {visiblePosts.map((post) => {
-                  const group = groups.find((item) => item.id === post.group_id)
+                  const group = allGroups.find((item) => item.id === post.group_id)
                   const postLikes = likes.filter((like) => like.post_id === post.id)
                   const postComments = comments.filter((comment) => comment.post_id === post.id)
                   const liked = postLikes.some((like) => like.user_id === user.id)
@@ -1075,7 +1123,7 @@ function FanPosts() {
                   const postOwner = authorNames[post.user_id] || t.defaultFan
 
                   return (
-                    <article className="fan-post-card" key={post.id}>
+                    <article className="fan-post-card" key={post.id} id={`fan-post-${post.id}`}>
                       <div className="fan-post-card-header">
                         <div className="fan-post-avatar">♡</div>
                         <div className="fan-post-author">
@@ -1184,3 +1232,5 @@ function FanPosts() {
 }
 
 export default FanPosts
+
+
